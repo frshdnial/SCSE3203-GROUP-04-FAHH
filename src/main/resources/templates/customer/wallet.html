@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('My eWallet')}"></head>
+
+<body>
+    <th:block th:replace="~{fragments/layout :: icons}"></th:block>
+    <div class="app">
+        <th:block th:replace="~{fragments/layout :: side('wallet')}"></th:block>
+        <main class="main main-dash">
+            <section class="wave-header">
+                <div class="wave-bg" aria-hidden="true">
+                    <svg viewBox="0 0 1200 320" preserveAspectRatio="none">
+                        <path d="M0,150 C340,40 620,250 1200,90 L1200,0 L0,0 Z" fill="rgba(255,255,255,0.12)" />
+                    </svg>
+                </div>
+                <div class="greet-row">
+                    <div>
+                        <span class="greet-sub" th:text="${wallet.walletId} + ' • ' + ${wallet.tier}">EW-104829</span>
+                        <h1 class="greet-name display">Etiqa eWallet</h1>
+                    </div>
+                    <a href="/customer/payouts" class="promo-cta" style="margin-top:0">Withdraw Payout &rarr;</a>
+                </div>
+                <article class="ewallet-card">
+                    <div class="ewallet-top">
+                        <div class="ewallet-title">
+                            <span class="ewallet-icon"><svg class="i"><use href="#wallet" /></svg></span>
+                            <b>Available Balance</b>
+                        </div>
+                        <span class="ewallet-status" th:text="${wallet.status}">Active</span>
+                    </div>
+                    <div class="ewallet-body">
+                        <div>
+                            <div class="ewallet-lbl-row">
+                                <span>Balance :</span>
+                                <button type="button" class="eye-toggle" id="walletEyeBtn" aria-label="Toggle balance visibility">
+                                    <svg class="i"><use href="#eye" /></svg>
+                                </button>
+                            </div>
+                            <div class="ewallet-bal display" id="walletBalanceText"
+                                 th:attr="data-raw=${'RM ' + #numbers.formatDecimal(wallet.balance, 1, 'COMMA', 2, 'POINT')}"
+                                 th:text="${'RM ' + #numbers.formatDecimal(wallet.balance, 1, 'COMMA', 2, 'POINT')}">RM 50.00</div>
+                        </div>
+                        <a href="/customer/dashboard" class="ewallet-view">
+                            <span>Home</span>
+                            <svg class="i"><use href="#chevron-right" /></svg>
+                        </a>
+                    </div>
+                </article>
+            </section>
+
+            <div class="card">
+                <div class="head">
+                    <h2>Recent eWallet activity</h2>
+                    <span class="chip approved" th:text="${#lists.size(wallet.transactions)} + ' entries'">3 entries</span>
+                </div>
+                <div class="empty" th:if="${#lists.isEmpty(wallet.transactions)}">No wallet transactions yet.</div>
+                <ul class="reqs" th:unless="${#lists.isEmpty(wallet.transactions)}">
+                    <li th:each="tx : ${wallet.transactions}">
+                        <div class="row">
+                            <div class="pi" th:classappend="${tx.credit} ? 't-ok' : 't-warn'">
+                                <svg class="i"><use th:href="${tx.credit} ? '#wallet' : '#card'" /></svg>
+                            </div>
+                            <div class="grow">
+                                <b th:text="${tx.title}">Transaction</b>
+                                <small th:text="${tx.category + ' • ' + tx.date}">Category</small>
+                            </div>
+                            <div class="right">
+                                <b th:style="${tx.credit} ? 'color:var(--ok)' : 'color:var(--ink)'"
+                                   th:text="${(tx.credit ? '+RM ' : '-RM ') + #numbers.formatDecimal(tx.amount, 1, 'COMMA', 2, 'POINT')}">RM 50.00</b>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <footer th:replace="~{fragments/layout :: footer}"></footer>
+        </main>
+    </div>
+    <th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+
+</html>

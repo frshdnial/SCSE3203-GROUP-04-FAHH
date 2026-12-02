@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Insights')}"></head>
+
+<body>
+    <th:block th:replace="~{fragments/layout :: icons}"></th:block>
+    <div class="app">
+        <th:block th:replace="~{fragments/layout :: side('insights')}"></th:block>
+        <main class="main">
+            <header class="top">
+                <h1>Protection Insights</h1>
+                <p>Live summary of your coverage, claims, and cashback rewards.</p>
+            </header>
+
+            <section class="stats3">
+                <div class="card stat" style="--c:var(--info)">
+                    <span>Total coverage</span>
+                    <b th:text="'RM ' + ${#numbers.formatDecimal(totalCoverage, 1, 'COMMA', 0, 'POINT')}">RM 0</b>
+                    <small th:text="${#lists.size(policies)} + ' active plans'">0 plans</small>
+                </div>
+                <div class="card stat" style="--c:var(--ok)">
+                    <span>eWallet balance</span>
+                    <b th:text="'RM ' + ${#numbers.formatDecimal(wallet.balance, 1, 'COMMA', 2, 'POINT')}">RM 50.00</b>
+                    <small th:text="${wallet.status}">Active</small>
+                </div>
+                <div class="card stat" style="--c:var(--warn)">
+                    <span>Claims filed</span>
+                    <b th:text="${#lists.size(claims)}">0</b>
+                    <small th:text="${eligibleCount} + ' eligible for withdrawal'">0 eligible</small>
+                </div>
+            </section>
+
+            <div class="card" style="margin-top:18px">
+                <div class="head">
+                    <h2>Claim history</h2>
+                    <a href="/customer/payouts" class="link">Withdraw payouts</a>
+                </div>
+                <ul class="reqs">
+                    <li th:each="c : ${claims}" th:classappend="'p-' + ${c.productKey}">
+                        <div class="row">
+                            <i class="dot"></i>
+                            <div class="grow">
+                                <b th:text="${c.id + ' - ' + c.product}">CLM</b>
+                                <small th:text="${c.description}">Description</small>
+                            </div>
+                            <div class="right">
+                                <b th:if="${c.approvedAmount > 0}"
+                                   th:text="'RM ' + ${#numbers.formatDecimal(c.approvedAmount, 1, 'COMMA', 2, 'POINT')}">RM 0</b>
+                                <span class="chip" th:classappend="${c.status == 'APPROVED'} ? 'approved' : 'pending'"
+                                      th:text="${c.status}">STATUS</span>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <footer th:replace="~{fragments/layout :: footer}"></footer>
+        </main>
+    </div>
+    <th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+
+</html>

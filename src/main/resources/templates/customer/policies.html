@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('My Policies')}"></head>
+
+<body>
+    <th:block th:replace="~{fragments/layout :: icons}"></th:block>
+    <div class="app">
+        <th:block th:replace="~{fragments/layout :: side('policies')}"></th:block>
+        <main class="main">
+            <header class="top flex">
+                <div>
+                    <h1>My Policies</h1>
+                    <p th:text="'Total active protection: RM ' + ${#numbers.formatDecimal(totalCoverage, 1, 'COMMA', 0, 'POINT')}">Protection</p>
+                </div>
+                <div class="sp"></div>
+                <a href="/customer/payouts" class="btn">Withdraw payout</a>
+            </header>
+
+            <section class="pols">
+                <article class="card pol" th:each="pol : ${policies}" th:classappend="'p-' + ${pol.productKey}">
+                    <div class="bar"></div>
+                    <div class="pbody">
+                        <div class="row">
+                            <div class="pi"><svg class="i"><use href="#shield" /></svg></div>
+                            <span class="chip" th:classappend="${pol.statusTone}" th:text="${pol.statusLabel}">Active</span>
+                        </div>
+                        <div>
+                            <h3 th:text="${pol.title}">Policy</h3>
+                            <small th:text="${pol.subtitle}">Subtitle</small>
+                        </div>
+                        <div class="prog" th:classappend="${pol.statusTone == 't-ok'} ? 't-ok' : ${pol.statusTone}">
+                            <i th:style="'width:' + ${pol.progressPercent} + '%'"></i>
+                        </div>
+                        <div class="pkv"><span th:text="${pol.primaryLabel}">Expires</span><b th:text="${pol.primaryValue}">Date</b></div>
+                        <div class="pkv"><span th:text="${pol.secondaryLabel}">Sum insured</span><b th:text="${pol.secondaryValue}">RM 0</b></div>
+                        <button type="button" class="view"
+                                th:attr="data-service=${pol.title},data-desc=${pol.subtitle + ' • Policy ID: ' + pol.id},data-cta='Request Claim Payout',data-href='/customer/payouts'">
+                            Manage policy
+                        </button>
+                    </div>
+                </article>
+            </section>
+
+            <footer th:replace="~{fragments/layout :: footer}"></footer>
+        </main>
+    </div>
+    <th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+
+</html>

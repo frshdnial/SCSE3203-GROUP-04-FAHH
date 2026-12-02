@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Profile')}"></head>
+
+<body>
+    <th:block th:replace="~{fragments/layout :: icons}"></th:block>
+    <div class="app">
+        <th:block th:replace="~{fragments/layout :: side('profile')}"></th:block>
+        <main class="main">
+            <header class="top">
+                <h1>My Profile</h1>
+                <p>Account identity, Etiqa eWallet status, and session controls.</p>
+            </header>
+
+            <section class="grid2" style="margin-top:0">
+                <div class="card">
+                    <div class="row" style="margin-bottom:16px">
+                        <div class="me" style="width:56px;height:56px;font-size:18px" th:text="${currentUser.initials}">AR</div>
+                        <div>
+                            <h2 th:text="${currentUser.name}">Aisyah Rahman</h2>
+                            <small th:text="${currentUser.title + ' • ' + currentUser.email}">Customer</small>
+                        </div>
+                    </div>
+                    <div class="kv"><span>eWallet ID</span><b th:text="${wallet.walletId}">EW-104829</b></div>
+                    <div class="kv"><span>eWallet Status</span><b style="color:var(--ok)" th:text="${wallet.status}">Active</b></div>
+                    <div class="kv"><span>Active Policies</span><b th:text="${#lists.size(policies)}">4</b></div>
+                    <div class="kv"><span>Protection Tier</span><b th:text="${wallet.tier}">Elite Coverage For You</b></div>
+                </div>
+
+                <div class="card">
+                    <div class="head">
+                        <h2>Preferences &amp; Security</h2>
+                    </div>
+                    <p style="color:var(--muted);margin-bottom:14px">Manage how your eWallet balance and notifications sync between desktop and mobile.</p>
+                    <div class="btnrow">
+                        <button type="button" class="btn" data-open-settings="true">Display Preferences</button>
+                        <a href="/logout" class="btn dark">Log out</a>
+                    </div>
+                </div>
+            </section>
+
+            <footer th:replace="~{fragments/layout :: footer}"></footer>
+        </main>
+    </div>
+    <th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+
+</html>
