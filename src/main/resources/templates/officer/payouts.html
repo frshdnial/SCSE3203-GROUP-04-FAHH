@@ -53,21 +53,29 @@
                     </thead>
                     <tbody>
                         <tr th:each="r : ${payouts}" th:classappend="'p-' + ${r.productKey}">
-                            <td><b th:text="${r.id}">PR-1</b></td>
-                            <td><b th:text="${r.customerName}">Name</b><small th:text="${r.customerEmail}">email</small>
+                            <td data-label="Request"><b th:text="${r.id}">PR-1</b></td>
+                            <td data-label="Customer">
+                                <span><b th:text="${r.customerName}">Name</b><small
+                                        th:text="${r.customerEmail}">email</small></span>
                             </td>
-                            <td>
-                                <div class="row"><i class="dot"></i><span><span
-                                            th:text="${r.product}">Motor</span><small
-                                            th:text="${r.claimId}">CLM</small></span></div>
+                            <td data-label="Claim">
+                                <div class="row"><i class="dot"></i>
+                                    <span><span th:text="${r.product}">Motor</span><small
+                                            th:text="${r.claimId}">CLM</small></span>
+                                </div>
                             </td>
-                            <td><b th:text="'RM ' + ${#numbers.formatDecimal(r.amount,1,'COMMA',2,'POINT')}">RM 0</b>
-                                <span class="chip pending"
-                                    th:if="${r.pending and r.amount > currentUser.approvalLimit}">Senior approval</span>
+                            <td data-label="Amount">
+                                <span>
+                                    <b th:text="'RM ' + ${#numbers.formatDecimal(r.amount,1,'COMMA',2,'POINT')}">RM
+                                        0</b>
+                                    <span class="chip pending"
+                                        th:if="${r.pending and r.amount > currentUser.approvalLimit}">Senior
+                                        approval</span>
+                                </span>
                             </td>
-                            <td th:text="${r.submittedOn}">date</td>
-                            <td><span class="chip" th:classappend="${r.css}" th:text="${r.statusLabel}">Status</span>
-                            </td>
+                            <td data-label="Submitted" th:text="${r.submittedOn}">date</td>
+                            <td data-label="Status"><span class="chip" th:classappend="${r.css}"
+                                    th:text="${r.statusLabel}">Status</span></td>
                             <td><a class="btn sm" th:href="@{/officer/payouts/{id}(id=${r.id})}"
                                     th:text="${r.pending} ? 'Review' : 'View'">Review</a></td>
                         </tr>
