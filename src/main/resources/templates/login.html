@@ -26,6 +26,7 @@
                 <div class="tabs" role="group" aria-label="Account type">
                     <button type="button" class="tab on" data-role="CUSTOMER">Customer</button>
                     <button type="button" class="tab" data-role="OFFICER">Claims officer</button>
+                    <button type="button" class="tab" data-role="ADMIN">Admin</button>
                 </div>
                 <div class="flash bad" th:if="${error}" th:text="${error}" style="margin-top:14px">Error</div>
                 <form method="post" action="/login">

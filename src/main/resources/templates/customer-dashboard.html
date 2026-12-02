@@ -30,27 +30,13 @@
             <circle cx="7" cy="18" r="2" />
             <circle cx="17" cy="18" r="2" />
         </symbol>
-        <symbol id="bell" viewBox="0 0 24 24">
-            <path d="M6 17V11a6 6 0 1112 0v6l2 2H4zM10 21h4" />
-        </symbol>
     </svg>
 
     <div class="app">
         <th:block th:replace="~{fragments/layout :: side('dashboard')}"></th:block>
 
         <main class="main">
-            <header class="top flex">
-                <div>
-                    <h1 th:text="'Selamat pagi, ' + ${currentUser.firstName}">Selamat pagi, Aisyah</h1>
-                    <p><span th:text="${#dates.format(#dates.createNow(), 'EEEE, d MMMM yyyy')}">Monday, 30 November
-                            2026</span> - here is where your protection stands today.</p>
-                </div>
-                <div class="sp"></div>
-                <button class="ic" aria-label="Notifications" data-go="Notifications"><svg class="i">
-                        <use href="#bell" />
-                    </svg><i></i></button>
-                <div class="me" th:text="${currentUser.initials}" th:aria-label="${currentUser.name}">AR</div>
-            </header>
+            <header th:replace="~{fragments/layout :: topbar(${'Selamat pagi, ' + currentUser.firstName}, ${#dates.format(#dates.createNow(), 'EEEE, d MMMM yyyy') + ' - here is where your protection stands today.'})}"></header>
 
             <section class="g-top">
                 <div class="card hero">
@@ -255,25 +241,10 @@
                 </div>
             </section>
 
-            <p class="proto">Prototype with sample data. Buttons show where each flow will lead.</p>
+            <footer th:replace="~{fragments/layout :: footer}"></footer>
         </main>
     </div>
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-    <script>
-        (function () {
-            var toast = document.getElementById('toast'), timer;
-            document.addEventListener('click', function (e) {
-                var el = e.target.closest('[data-go]');
-                if (!el) return;
-                e.preventDefault();
-                toast.innerHTML = 'Next page: <b>' + el.getAttribute('data-go') + '</b> (coming soon)';
-                toast.classList.add('show');
-                clearTimeout(timer);
-                timer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
-            });
-        })();
-    </script>
+    <th:block th:replace="~{fragments/layout :: scripts}"></th:block>
 </body>
 
 </html>

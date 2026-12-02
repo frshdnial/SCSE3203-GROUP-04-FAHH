@@ -19,7 +19,7 @@ public class AuthController {
 	public AuthController(DataStore store) { this.store = store; }
 
 	public static String homeFor(User u) {
-		return u.isCustomer() ? "/customer/dashboard" : "/officer/payouts";
+		return u.getRole().getHome();
 	}
 
 	@GetMapping("/")
@@ -46,8 +46,8 @@ public class AuthController {
 			return "redirect:/login";
 		}
 		if (!u.getRole().name().equals(role)) {
-			ra.addFlashAttribute("error", "This is " + (u.isCustomer() ? "a customer" : "an officer")
-					+ " account. Switch to the " + (u.isCustomer() ? "Customer" : "Claims officer") + " tab.");
+			ra.addFlashAttribute("error", "This is " + u.getRole().getArticle()
+					+ " account. Switch to the " + u.getRole().getTabLabel() + " tab.");
 			ra.addFlashAttribute("email", email);
 			return "redirect:/login";
 		}

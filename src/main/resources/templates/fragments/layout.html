@@ -35,6 +35,42 @@
         <symbol id="logout" viewBox="0 0 24 24">
             <path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9" />
         </symbol>
+        <symbol id="bell" viewBox="0 0 24 24">
+            <path d="M6 17V11a6 6 0 1112 0v6l2 2H4zM10 21h4" />
+        </symbol>
+        <symbol id="wallet" viewBox="0 0 24 24">
+            <path d="M4 7h14a2 2 0 012 2v9a2 2 0 01-2 2H5a1 1 0 01-1-1z" />
+            <path d="M4 7V6a2 2 0 012-2h10v3M16 13.5h1" />
+        </symbol>
+        <symbol id="search" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-4-4" />
+        </symbol>
+        <symbol id="folder" viewBox="0 0 24 24">
+            <path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+        </symbol>
+        <symbol id="user" viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21c1-4 4.5-6 8-6s7 2 8 6" />
+        </symbol>
+        <symbol id="settings" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3" />
+            <circle cx="12" cy="12" r="7" />
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" />
+        </symbol>
+        <symbol id="lock" viewBox="0 0 24 24">
+            <rect x="5" y="11" width="14" height="10" rx="2" />
+            <path d="M8 11V8a4 4 0 018 0v3" />
+        </symbol>
+        <symbol id="close" viewBox="0 0 24 24">
+            <path d="M6 6l12 12M18 6L6 18" />
+        </symbol>
+        <symbol id="download" viewBox="0 0 24 24">
+            <path d="M12 4v12M7 11l5 5 5-5M4 20h16" />
+        </symbol>
+        <symbol id="arrow-left" viewBox="0 0 24 24">
+            <path d="M19 12H5M11 6l-6 6 6 6" />
+        </symbol>
     </svg>
 
     <aside th:fragment="side(active)" class="side">
@@ -44,26 +80,46 @@
                 <a href="/customer/dashboard" th:classappend="${active == 'dashboard'} ? 'on'"><svg class="i">
                         <use href="#home" />
                     </svg><span>Dashboard</span></a>
+                <a href="/customer/wallet" th:classappend="${active == 'wallet'} ? 'on'"><svg class="i">
+                        <use href="#wallet" />
+                    </svg><span>My wallet</span></a>
+                <a href="/customer/insights" th:classappend="${active == 'insights'} ? 'on'"><svg class="i">
+                        <use href="#chart" />
+                    </svg><span>Insights</span></a>
                 <a href="/customer/payouts" th:classappend="${active == 'payouts'} ? 'on'"><svg class="i">
                         <use href="#card" />
                     </svg><span>Payouts</span></a>
-                <a href="#" class="soon"><svg class="i">
+                <a href="/customer/profile" th:classappend="${active == 'profile'} ? 'on'"><svg class="i">
+                        <use href="#user" />
+                    </svg><span>Profile</span></a>
+                <a href="/customer/policies" class="soon" th:classappend="${active == 'policies'} ? 'on'"><svg class="i">
                         <use href="#shield" />
                     </svg><span>My policies</span></a>
-                <a href="#" class="soon"><svg class="i">
+                <a href="/customer/claims" class="soon" th:classappend="${active == 'claims'} ? 'on'"><svg class="i">
                         <use href="#claim" />
                     </svg><span>Claims</span></a>
             </th:block>
-            <th:block th:unless="${currentUser.customer}">
+            <th:block th:if="${currentUser.officer}">
                 <a href="/officer/payouts" th:classappend="${active == 'payouts'} ? 'on'"><svg class="i">
                         <use href="#card" />
                     </svg><span>Payout queue</span></a>
-                <a href="#" class="soon"><svg class="i">
+                <a href="/officer/wallet-lookup" th:classappend="${active == 'wallet-lookup'} ? 'on'"><svg class="i">
+                        <use href="#search" />
+                    </svg><span>Wallet lookup</span></a>
+                <a href="/officer/claims" class="soon" th:classappend="${active == 'claims'} ? 'on'"><svg class="i">
                         <use href="#claim" />
                     </svg><span>Claim assessment</span></a>
-                <a href="#" class="soon"><svg class="i">
+            </th:block>
+            <th:block th:if="${currentUser.admin}">
+                <a href="/admin/wallets" th:classappend="${active == 'wallets'} ? 'on'"><svg class="i">
+                        <use href="#wallet" />
+                    </svg><span>Wallet directory</span></a>
+                <a href="/admin/analytics" th:classappend="${active == 'analytics'} ? 'on'"><svg class="i">
                         <use href="#chart" />
-                    </svg><span>Reports</span></a>
+                    </svg><span>Analytics</span></a>
+                <a href="/admin/access" th:classappend="${active == 'access'} ? 'on'"><svg class="i">
+                        <use href="#lock" />
+                    </svg><span>Access &amp; limits</span></a>
             </th:block>
             <a href="/logout" class="out"><svg class="i">
                     <use href="#logout" />
@@ -75,6 +131,25 @@
                     href="/logout">Log out</a></div>
         </div>
     </aside>
+
+    <header th:fragment="topbar(title, subtitle)" class="top flex">
+        <div>
+            <h1 th:text="${title}">Page title</h1>
+            <p th:text="${subtitle}">Subtitle</p>
+        </div>
+        <div class="sp"></div>
+        <button class="ic" aria-label="Notifications" data-go="Notifications"><svg class="i">
+                <use href="#bell" />
+            </svg><i></i></button>
+        <div class="me" th:text="${currentUser.initials}" th:aria-label="${currentUser.name}">AR</div>
+    </header>
+
+    <footer th:fragment="footer" class="proto">Prototype with sample data. Buttons show where each flow will lead.</footer>
+
+    <th:block th:fragment="scripts">
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        <script src="/js/app.js" defer></script>
+    </th:block>
 </body>
 
 </html>
