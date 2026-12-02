@@ -3,22 +3,31 @@ package my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.service;
 import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.model.Claim;
 import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.model.PayoutRequest;
 import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.model.PayoutRequest.Status;
+import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.model.Policy;
 import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.model.User;
 import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.model.User.Role;
+import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.model.WalletSummary;
+import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.model.WalletSummary.Transaction;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 /** In-memory dummy data. Resets every time the app restarts. Replace with a database later. */
 @Service
 public class DataStore {
 
+	public record NotificationItem(String id, String title, String detail, String tone, String icon) {}
+
 	private final List<User> users = new ArrayList<>();
 	private final List<Claim> claims = new ArrayList<>();
 	private final List<PayoutRequest> payouts = new ArrayList<>();
+	private final List<Policy> policies = new ArrayList<>();
+	private final Map<String, WalletSummary> wallets = new HashMap<>();
 	private int seq = 1004;
 
 	public DataStore() {
@@ -35,6 +44,28 @@ public class DataStore {
 		claims.add(new Claim("CLM-2291", a, "Motor", "motor", "Accident repair", 0, "ASSESSMENT"));
 		claims.add(new Claim("CLM-2300", d, "Motor", "motor", "Rear bumper repair", 2100, "APPROVED"));
 		claims.add(new Claim("CLM-2310", d, "Personal Accident", "takaful", "Outpatient treatment", 8500, "APPROVED"));
+
+		policies.add(new Policy("POL-MOT-4821", a, "Motor Comprehensive", "Perodua Myvi - WA 4821 K", "motor",
+				"Expiring soon", "t-bad", 96, "Expires", "12 Dec 2026", "Sum insured", "RM 38,000", 38000));
+		policies.add(new Policy("MC-0098127", a, "Medical Card Plus", "MC-0098127 - Self & spouse", "health",
+				"Payment due", "t-warn", 62, "Annual limit", "RM 500,000", "Next premium", "RM 186.40", 500000));
+		policies.add(new Policy("TRV-5530021", a, "Travel Annual Cover", "TRV-5530021 - Worldwide", "travel",
+				"Active", "t-ok", 38, "Expires", "3 Aug 2027", "Medical cover", "RM 150,000", 150000));
+		policies.add(new Policy("FTK-7710452", a, "Family Takaful", "FTK-7710452 - Participant", "takaful",
+				"Active", "t-ok", 21, "Benefit", "RM 300,000", "Next contribution", "RM 120.00, 1 Jan", 300000));
+
+		policies.add(new Policy("POL-MOT-9104", d, "Motor Comprehensive", "Honda City - VBN 9104", "motor",
+				"Active", "t-ok", 44, "Expires", "19 May 2027", "Sum insured", "RM 72,000", 72000));
+		policies.add(new Policy("FTK-8820190", d, "Personal Accident Plus", "PA-8820190 - Individual", "takaful",
+				"Active", "t-ok", 28, "Benefit", "RM 250,000", "Next contribution", "RM 95.00, 10 Dec", 250000));
+
+		wallets.put(a, new WalletSummary("EW-104829", a, 50.00, "Active", "Elite Coverage For You", List.of(
+				new Transaction("TX-901", "Drive Less Save More Rebate", "Cashback", "2 Dec 2026", 50.00, true),
+				new Transaction("TX-884", "Travel Claim PR-1000", "Bank Payout", "24 Nov 2026", 1260.00, true),
+				new Transaction("TX-861", "Medical Card Auto-Debit", "Premium", "5 Nov 2026", 186.40, false))));
+		wallets.put(d, new WalletSummary("EW-209341", d, 145.50, "Active", "Elite Coverage For You", List.of(
+				new Transaction("TX-912", "NCD Loyalty Reward", "Cashback", "1 Dec 2026", 145.50, true),
+				new Transaction("TX-870", "Motor Renewal", "Premium", "15 Nov 2026", 890.00, false))));
 
 		LocalDate t = LocalDate.now();
 		PayoutRequest p0 = new PayoutRequest("PR-1000", "CLM-1990", "Travel", "travel", a, "Aisyah Rahman", 1260, "Maybank", "5143221098", t.minusDays(9));
@@ -91,5 +122,39 @@ public class DataStore {
 			throw new IllegalArgumentException("Enter a reason before rejecting the request.");
 		p.decide(approve ? Status.APPROVED : Status.REJECTED, officer.getName(), remarks, LocalDate.now());
 		return p;
+	}
+
+	public WalletSummary walletFor(String email) {
+		return wallets.getOrDefault(email,
+				new WalletSummary("EW-000000", email, 50.00, "Active", "Elite Coverage For You", List.of()));
+	}
+
+	public List<Policy> policiesFor(String email) {
+		return policies.stream().filter(p -> p.getOwnerEmail().equals(email)).toList();
+	}
+
+	public List<Claim> claimsFor(String email) {
+		return claims.stream().filter(c -> c.getOwnerEmail().equals(email)).toList();
+	}
+
+	public double totalCoverageFor(String email) {
+		return policiesFor(email).stream().mapToDouble(Policy::getSumInsured).sum();
+	}
+
+	public List<NotificationItem> notificationsFor(String email) {
+		List<NotificationItem> items = new ArrayList<>();
+		long pendingPayouts = payoutsFor(email).stream().filter(PayoutRequest::isPending).count();
+		if (pendingPayouts > 0) {
+			items.add(new NotificationItem("N-1", "Payout request under review",
+					pendingPayouts + " payout request waiting for claims officer verification", "t-warn", "clock"));
+		}
+		policiesFor(email).stream().filter(p -> !p.getStatusTone().equals("t-ok")).forEach(p ->
+				items.add(new NotificationItem("N-" + p.getId(), p.getTitle() + " - " + p.getStatusLabel(),
+						p.getPrimaryLabel() + " " + p.getPrimaryValue(), p.getStatusTone(), "alert")));
+		if (items.isEmpty()) {
+			items.add(new NotificationItem("N-0", "All policies are up to date",
+					"Your Etiqa eWallet and protection plans are active", "t-ok", "shield"));
+		}
+		return items;
 	}
 }
