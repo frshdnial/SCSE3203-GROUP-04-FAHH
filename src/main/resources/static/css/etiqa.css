@@ -1828,3 +1828,8 @@ html{-webkit-text-size-adjust:100%}
   .svc-circle{width:62px;height:62px}
   .svc-item{font-size:11.5px;padding:2px}
 }
+
+/* ================= HARMONIZED CARD SURFACES ================= */
+.card{box-shadow:0 6px 20px rgba(38,35,28,.04);transition:box-shadow .2s ease}
+.pol:hover{box-shadow:0 12px 28px rgba(38,35,28,.08)}
+.sec h2{font-weight:800;letter-spacing:-.015em}

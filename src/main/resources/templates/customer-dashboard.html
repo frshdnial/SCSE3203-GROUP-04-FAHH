@@ -263,78 +263,34 @@
             </section>
 
             <div class="sec">
-                <h2>My policies</h2><a href="#" class="link" data-go="My policies">View all</a>
+                <h2>My policies</h2><a href="/customer/policies" class="link">View all</a>
             </div>
             <section class="pols">
-                <article class="card pol p-motor">
+                <article class="card pol" th:each="pol : ${policies}" th:classappend="'p-' + ${pol.productKey}">
                     <div class="bar"></div>
                     <div class="pbody">
                         <div class="row">
-                            <div class="pi"><svg class="i">
-                                    <use href="#car" />
-                                </svg></div><span class="chip t-bad">Expiring soon</span>
+                            <div class="pi">
+                                <svg class="i" th:if="${pol.productKey == 'motor'}"><use href="#car" /></svg>
+                                <svg class="i" th:if="${pol.productKey == 'health'}"><use href="#heart" /></svg>
+                                <svg class="i" th:if="${pol.productKey == 'travel'}"><use href="#plane" /></svg>
+                                <svg class="i" th:if="${pol.productKey == 'takaful'}"><use href="#shield" /></svg>
+                            </div>
+                            <span class="chip" th:classappend="${pol.statusTone}" th:text="${pol.statusLabel}">Active</span>
                         </div>
                         <div>
-                            <h3>Motor Comprehensive</h3><small>Perodua Myvi - WA 4821 K</small>
+                            <h3 th:text="${pol.title}">Policy</h3>
+                            <small th:text="${pol.subtitle}">Subtitle</small>
                         </div>
-                        <div class="prog t-bad"><i style="width:96%"></i></div>
-                        <div class="pkv"><span>Expires</span><b>12 Dec 2026</b></div>
-                        <div class="pkv"><span>Sum insured</span><b>RM 38,000</b></div>
-                        <button class="view" data-go="Policy details">View details</button>
-                    </div>
-                </article>
-
-                <article class="card pol p-health">
-                    <div class="bar"></div>
-                    <div class="pbody">
-                        <div class="row">
-                            <div class="pi"><svg class="i">
-                                    <use href="#heart" />
-                                </svg></div><span class="chip t-warn">Payment due</span>
+                        <div class="prog" th:classappend="${pol.statusTone == 't-ok'} ? 't-ok' : ${pol.statusTone}">
+                            <i th:style="'width:' + ${pol.progressPercent} + '%'"></i>
                         </div>
-                        <div>
-                            <h3>Medical Card Plus</h3><small>MC-0098127 - Self &amp; spouse</small>
-                        </div>
-                        <div class="prog t-ok"><i style="width:62%"></i></div>
-                        <div class="pkv"><span>Annual limit</span><b>RM 500,000</b></div>
-                        <div class="pkv"><span>Next premium</span><b>RM 186.40</b></div>
-                        <button class="view" data-go="Policy details">View details</button>
-                    </div>
-                </article>
-
-                <article class="card pol p-travel">
-                    <div class="bar"></div>
-                    <div class="pbody">
-                        <div class="row">
-                            <div class="pi"><svg class="i">
-                                    <use href="#plane" />
-                                </svg></div><span class="chip t-ok">Active</span>
-                        </div>
-                        <div>
-                            <h3>Travel Annual Cover</h3><small>TRV-5530021 - Worldwide</small>
-                        </div>
-                        <div class="prog t-ok"><i style="width:38%"></i></div>
-                        <div class="pkv"><span>Expires</span><b>3 Aug 2027</b></div>
-                        <div class="pkv"><span>Medical cover</span><b>RM 150,000</b></div>
-                        <button class="view" data-go="Policy details">View details</button>
-                    </div>
-                </article>
-
-                <article class="card pol p-takaful">
-                    <div class="bar"></div>
-                    <div class="pbody">
-                        <div class="row">
-                            <div class="pi"><svg class="i">
-                                    <use href="#shield" />
-                                </svg></div><span class="chip t-ok">Active</span>
-                        </div>
-                        <div>
-                            <h3>Family Takaful</h3><small>FTK-7710452 - Participant</small>
-                        </div>
-                        <div class="prog t-ok"><i style="width:21%"></i></div>
-                        <div class="pkv"><span>Benefit</span><b>RM 300,000</b></div>
-                        <div class="pkv"><span>Next contribution</span><b>RM 120.00, 1 Jan</b></div>
-                        <button class="view" data-go="Policy details">View details</button>
+                        <div class="pkv"><span th:text="${pol.primaryLabel}">Expires</span><b th:text="${pol.primaryValue}">Date</b></div>
+                        <div class="pkv"><span th:text="${pol.secondaryLabel}">Sum insured</span><b th:text="${pol.secondaryValue}">RM 0</b></div>
+                        <button type="button" class="view"
+                                th:attr="data-service=${pol.title},data-desc=${pol.subtitle + ' • ' + pol.primaryLabel + ': ' + pol.primaryValue + ' • ' + pol.secondaryLabel + ': ' + pol.secondaryValue},data-cta='Manage in Policies',data-href='/customer/policies'">
+                            View details
+                        </button>
                     </div>
                 </article>
             </section>
@@ -342,59 +298,59 @@
             <section class="g-mid">
                 <div class="card">
                     <div class="head">
-                        <h2>Claim in progress</h2><span class="chip t-info">Under assessment</span>
+                        <h2>Claim &amp; payout tracker</h2>
+                        <a href="/customer/payouts" class="chip t-info" style="text-decoration:none"
+                           th:text="${eligibleCount > 0} ? ${eligibleCount + ' ready for withdrawal'} : 'Under assessment'">Under assessment</a>
                     </div>
                     <div class="claim-top p-motor t-info">
-                        <div class="pi"><svg class="i">
-                                <use href="#car" />
-                            </svg></div>
-                        <div><b>CLM-2291 - Motor accident</b><small>Filed 21 Nov 2026 - Perodua Myvi, WA 4821 K</small>
+                        <div class="pi"><svg class="i"><use href="#car" /></svg></div>
+                        <div>
+                            <b>CLM-2291 - Motor accident</b>
+                            <small>Filed 21 Nov 2026 - Perodua Myvi, WA 4821 K</small>
                         </div>
                     </div>
                     <div class="steps">
-                        <div class="step done">
-                            <div class="d">&#10003;</div>Submitted
-                        </div>
-                        <div class="step done">
-                            <div class="d">&#10003;</div>Verified
-                        </div>
-                        <div class="step now">
-                            <div class="d">3</div>Assessment
-                        </div>
-                        <div class="step">
-                            <div class="d">4</div>Decision
-                        </div>
-                        <div class="step">
-                            <div class="d">5</div>Payout
-                        </div>
+                        <div class="step done"><div class="d">&#10003;</div>Submitted</div>
+                        <div class="step done"><div class="d">&#10003;</div>Verified</div>
+                        <div class="step now"><div class="d">3</div>Assessment</div>
+                        <div class="step"><div class="d">4</div>Decision</div>
+                        <div class="step"><div class="d">5</div>Payout</div>
                     </div>
-                    <div class="cnote"><b>Next step for you:</b> upload your workshop repair estimate so the adjuster
-                        can finish the assessment.</div>
-                    <button class="paybtn yellow" data-go="Track claim">Track this claim</button>
+                    <div class="cnote">
+                        <b>Next step for you:</b> upload your workshop repair estimate or withdraw your already-approved claims directly.
+                    </div>
+                    <a class="paybtn yellow" style="display:block;text-align:center;text-decoration:none" href="/customer/payouts">
+                        Go to Withdraw &amp; Payouts
+                    </a>
                 </div>
 
                 <div class="card">
                     <div class="head">
-                        <h2>Upcoming payments</h2><a href="#" class="link" data-go="Payments">History</a>
+                        <h2>Upcoming payments</h2><a href="/customer/wallet" class="link">Wallet history</a>
                     </div>
                     <ul class="pay">
                         <li class="t-warn">
                             <div class="dt">5<small>DEC</small></div>
-                            <div class="t"><b>Medical Card Plus</b><small>Monthly premium</small></div><span
-                                class="amt">RM 186.40</span>
+                            <div class="t"><b>Medical Card Plus</b><small>Monthly premium</small></div>
+                            <span class="amt">RM 186.40</span>
                         </li>
                         <li class="t-info">
                             <div class="dt">12<small>DEC</small></div>
-                            <div class="t"><b>Motor renewal</b><small>Estimated, incl. NCD</small></div><span
-                                class="amt">RM 1,042.00</span>
+                            <div class="t"><b>Motor renewal</b><small>Estimated, incl. NCD</small></div>
+                            <span class="amt">RM 1,042.00</span>
                         </li>
                         <li class="p-takaful">
                             <div class="dt">1<small>JAN</small></div>
-                            <div class="t"><b>Family Takaful</b><small>Monthly contribution</small></div><span
-                                class="amt">RM 120.00</span>
+                            <div class="t"><b>Family Takaful</b><small>Monthly contribution</small></div>
+                            <span class="amt">RM 120.00</span>
                         </li>
                     </ul>
-                    <button class="paybtn" data-go="Pay premium">Pay RM 186.40 now</button>
+                    <button type="button" class="paybtn"
+                            data-service="Quick Premium Payment"
+                            data-desc="Medical Card Plus monthly premium (RM 186.40) is due on 5 Dec 2026. Pay via Etiqa eWallet or FPX online banking."
+                            data-cta="Open eWallet" data-href="/customer/wallet">
+                        Pay RM 186.40 now
+                    </button>
                 </div>
             </section>
 
