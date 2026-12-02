@@ -135,6 +135,71 @@
                 </div>
             </section>
 
+            <section class="promo-carousel" aria-label="Featured highlights" data-carousel>
+                <div class="promo-track" id="promoTrack">
+                    <article class="promo-slide promo-gold is-active">
+                        <div class="promo-copy">
+                            <span class="promo-eyebrow">Trusted Protection</span>
+                            <h2 class="promo-big display">1,000,000 <span>Users</span></h2>
+                            <p>Protected across Malaysia with instant digital claims &amp; eWallet payouts.</p>
+                            <a href="/customer/policies" class="promo-cta">Explore plans &rarr;</a>
+                        </div>
+                        <div class="promo-art" aria-hidden="true">
+                            <div class="mini-phone">
+                                <div class="mini-phone-top">eTiQa+</div>
+                                <div class="mini-phone-card">
+                                    <small>eWallet</small>
+                                    <b>Active</b>
+                                </div>
+                            </div>
+                            <span class="promo-badge b-heart"><svg class="i"><use href="#heart-pulse" /></svg></span>
+                            <span class="promo-badge b-plane"><svg class="i"><use href="#globe-plane" /></svg></span>
+                            <span class="promo-tag">24/7 Care</span>
+                        </div>
+                    </article>
+
+                    <article class="promo-slide promo-ink">
+                        <div class="promo-copy">
+                            <span class="promo-eyebrow">Fast Claim Payouts</span>
+                            <h2 class="promo-big display">Withdraw <span>Directly</span></h2>
+                            <p th:text="${eligibleCount > 0} ? ${eligibleCount + ' approved claim(s) ready to withdraw into your bank account.'} : 'Track every claim payout step by step from approval to bank transfer.'">Track claim payouts</p>
+                            <a href="/customer/payouts" class="promo-cta">Withdraw now &rarr;</a>
+                        </div>
+                        <div class="promo-art" aria-hidden="true">
+                            <div class="mini-card-stack">
+                                <div class="mini-pill-ok">Approved</div>
+                                <b>RM 17,150</b>
+                                <small>Instant e-Transfer</small>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="promo-slide promo-teal">
+                        <div class="promo-copy">
+                            <span class="promo-eyebrow">Drive Less Save More</span>
+                            <h2 class="promo-big display">Cashback <span>Rebates</span></h2>
+                            <p>Earn up to 30% motor cashback credited straight to your Etiqa eWallet.</p>
+                            <a href="/customer/wallet" class="promo-cta">View eWallet &rarr;</a>
+                        </div>
+                        <div class="promo-art" aria-hidden="true">
+                            <div class="mini-card-stack">
+                                <div class="mini-pill-ok">eWallet Credit</div>
+                                <b>+RM 50.00</b>
+                                <small>Monthly Rebate</small>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <button type="button" class="promo-nav prev" aria-label="Previous highlight" data-carousel-prev>&lsaquo;</button>
+                <button type="button" class="promo-nav next" aria-label="Next highlight" data-carousel-next>&rsaquo;</button>
+                <div class="promo-dots" role="tablist" aria-label="Highlight slides">
+                    <button type="button" class="is-active" data-carousel-dot="0" aria-label="Slide 1"></button>
+                    <button type="button" data-carousel-dot="1" aria-label="Slide 2"></button>
+                    <button type="button" data-carousel-dot="2" aria-label="Slide 3"></button>
+                </div>
+            </section>
+
             <section class="qa" aria-label="Quick actions">
                 <button class="qi t-bad" data-go="File a claim"><span class="b"><svg class="i">
                             <use href="#claim" />
