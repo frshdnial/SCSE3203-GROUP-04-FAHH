@@ -80,54 +80,58 @@
                 </div>
 
                 <div class="hero-sync-grid">
-                    <section class="g-top" style="margin-bottom:0">
-                <div class="card hero">
-                    <div>
-                        <p class="lbl">Total coverage across 4 active policies</p>
-                        <div class="big display"><small>RM</small>1,284,000</div>
-                    </div>
-                    <div class="split" role="img" aria-label="Coverage split by product">
-                        <i style="width:34%;background:var(--motor)"></i><i
-                            style="width:12%;background:var(--travel)"></i>
-                        <i style="width:30%;background:var(--health)"></i><i
-                            style="width:24%;background:var(--takaful)"></i>
-                    </div>
-                    <div class="hlegend">
-                        <span style="--c:var(--motor)">Motor</span><span style="--c:var(--travel)">Travel</span>
-                        <span style="--c:var(--health)">Medical &amp; PA</span><span
-                            style="--c:var(--takaful)">Takaful</span>
-                    </div>
-                    <div class="hstats">
-                        <div class="hstat"><b>4</b><span>Active policies</span></div>
-                        <div class="hstat"><b>RM 186.40</b><span>Next premium, 5 Dec</span></div>
-                        <div class="hstat"><b>1</b><span>Claim in progress</span></div>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="head">
-                        <h2>Needs your attention</h2><a href="#" class="link" data-go="All alerts">See all</a>
-                    </div>
-                    <ul class="att">
-                        <li class="t-bad"><svg class="i">
-                                <use href="#alert" />
-                            </svg>
-                            <div><b>Motor policy expires in 12 days</b><small>Renew by 12 Dec to avoid a lapse</small>
+                    <article class="ewallet-card" aria-label="Etiqa eWallet">
+                        <div class="ewallet-top">
+                            <div class="ewallet-title">
+                                <span class="ewallet-icon"><svg class="i"><use href="#wallet" /></svg></span>
+                                <b>Etiqa eWallet</b>
                             </div>
-                        </li>
-                        <li class="t-warn"><svg class="i">
-                                <use href="#clock" />
-                            </svg>
-                            <div><b>Premium due in 5 days</b><small>RM 186.40 - Medical card</small></div>
-                        </li>
-                        <li class="t-info"><svg class="i">
-                                <use href="#upload" />
-                            </svg>
-                            <div><b>Document requested for CLM-2291</b><small>Upload the repair estimate</small></div>
-                        </li>
-                    </ul>
-                </div>
-                    </section>
+                            <span class="ewallet-status" th:text="${wallet.status}">Active</span>
+                        </div>
+                        <div class="ewallet-body">
+                            <div>
+                                <div class="ewallet-lbl-row">
+                                    <span>Balance :</span>
+                                    <button type="button" class="eye-toggle" id="walletEyeBtn" aria-label="Toggle balance visibility">
+                                        <svg class="i"><use href="#eye" /></svg>
+                                    </button>
+                                </div>
+                                <div class="ewallet-bal display" id="walletBalanceText"
+                                     th:attr="data-raw=${'RM ' + #numbers.formatDecimal(wallet.balance, 1, 'COMMA', 2, 'POINT')}"
+                                     th:text="${'RM ' + #numbers.formatDecimal(wallet.balance, 1, 'COMMA', 2, 'POINT')}">RM 50.00</div>
+                            </div>
+                            <a href="/customer/wallet" class="ewallet-view">
+                                <span>View</span>
+                                <svg class="i"><use href="#chevron-right" /></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="desktop-protection-card">
+                        <div class="dp-top">
+                            <div>
+                                <p class="lbl" th:text="'Total protection across ' + ${#lists.size(policies)} + ' active plans'">Total protection</p>
+                                <div class="dp-big display">
+                                    <small>RM</small><span th:text="${#numbers.formatDecimal(totalCoverage, 1, 'COMMA', 0, 'POINT')}">988,000</span>
+                                </div>
+                            </div>
+                            <a href="/customer/payouts" class="dp-payout-pill" th:if="${eligibleCount > 0}">
+                                <b th:text="${eligibleCount} + ' ready'">2 ready</b>
+                                <span>Withdraw &rarr;</span>
+                            </a>
+                        </div>
+                        <div class="split" role="img" aria-label="Coverage split by product">
+                            <i style="width:34%;background:var(--motor)"></i>
+                            <i style="width:12%;background:var(--travel)"></i>
+                            <i style="width:30%;background:var(--health)"></i>
+                            <i style="width:24%;background:var(--takaful)"></i>
+                        </div>
+                        <div class="dp-stats">
+                            <div><b th:text="${#lists.size(policies)}">4</b><span>Policies</span></div>
+                            <div><b th:text="${assessmentCount}">1</b><span>In review</span></div>
+                            <div><b th:text="${#lists.size(payouts)}">2</b><span>Payouts</span></div>
+                        </div>
+                    </article>
                 </div>
             </section>
 
