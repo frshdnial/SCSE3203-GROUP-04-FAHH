@@ -238,6 +238,66 @@
     <footer th:fragment="footer" class="proto">Prototype with sample data. Buttons show where each flow will lead.</footer>
 
     <th:block th:fragment="scripts">
+        <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+
+        <aside class="app-sheet" id="appSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+            <div class="sheet-handle" aria-hidden="true"></div>
+            <div class="sheet-head">
+                <h3 class="display" id="sheetTitle">Service details</h3>
+                <button type="button" class="sheet-close" data-close-sheets aria-label="Close"><svg class="i"><use href="#close" /></svg></button>
+            </div>
+            <p class="sheet-desc" id="sheetDesc"></p>
+            <div class="sheet-extra" id="sheetExtra"></div>
+            <div class="sheet-actions">
+                <a href="#" class="btn" id="sheetCta">Continue</a>
+            </div>
+        </aside>
+
+        <aside class="app-sheet" id="notifDrawer" role="dialog" aria-modal="true" aria-labelledby="notifTitle" hidden>
+            <div class="sheet-handle" aria-hidden="true"></div>
+            <div class="sheet-head">
+                <h3 class="display" id="notifTitle">Notifications</h3>
+                <button type="button" class="sheet-close" data-close-sheets aria-label="Close"><svg class="i"><use href="#close" /></svg></button>
+            </div>
+            <ul class="notif-list">
+                <li th:each="n : ${notifications}" th:classappend="${n.tone}">
+                    <svg class="i"><use th:href="'#' + ${n.icon}" /></svg>
+                    <div>
+                        <b th:text="${n.title}">Alert</b>
+                        <small th:text="${n.detail}">Details</small>
+                    </div>
+                </li>
+                <li class="t-info" th:if="${notifications == null}">
+                    <svg class="i"><use href="#bell" /></svg>
+                    <div><b>Welcome to Etiqa+</b><small>All your protection alerts appear here.</small></div>
+                </li>
+            </ul>
+            <button type="button" class="btn dark" id="markReadBtn">Mark all as read</button>
+        </aside>
+
+        <aside class="app-sheet chat-drawer" id="chatDrawer" role="dialog" aria-modal="true" aria-labelledby="chatTitle" hidden>
+            <div class="sheet-handle" aria-hidden="true"></div>
+            <div class="sheet-head">
+                <div>
+                    <h3 class="display" id="chatTitle">Etiqa+ Care Chat</h3>
+                    <small>Instant support &bull; 24/7 Advisor</small>
+                </div>
+                <button type="button" class="sheet-close" data-close-sheets aria-label="Close"><svg class="i"><use href="#close" /></svg></button>
+            </div>
+            <div class="chat-log" id="chatLog">
+                <div class="chat-msg bot">Hi! I'm your Etiqa+ assistant. Ask about eWallet payouts, panel clinics, or roadside assistance.</div>
+            </div>
+            <div class="chat-chips">
+                <button type="button" data-chat-q="How do I withdraw my approved claim?">Withdraw payout</button>
+                <button type="button" data-chat-q="What is covered by my Medical Card?">Medical cover</button>
+                <button type="button" data-chat-q="Connect me to roadside assistance">Roadside 24/7</button>
+            </div>
+            <form class="chat-form" id="chatForm">
+                <input type="text" id="chatInput" placeholder="Type your question..." autocomplete="off">
+                <button type="submit" class="btn">Send</button>
+            </form>
+        </aside>
+
         <div class="toast" id="toast" role="status" aria-live="polite"></div>
         <script src="/js/app.js" defer></script>
     </th:block>
