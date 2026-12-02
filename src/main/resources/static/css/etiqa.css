@@ -1531,3 +1531,44 @@ html{-webkit-text-size-adjust:100%}
 }
 /* ================= LOGIN: THREE ROLE TABS ================= */
 .tabs{grid-template-columns:repeat(3,1fr)}
+
+/* ================= SYNCED SIDEBAR & MOBILE BOTTOM BAR ================= */
+.logo-sub{color:#CFC9B6;font-size:11px;font-weight:500;line-height:1.1}
+.nav .nav-btn{
+  display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;
+  color:#CFC9B6;background:none;border:0;width:100%;text-align:left;font-weight:600
+}
+.nav .nav-btn:hover{background:#383328}
+
+.mbar{display:none}
+@media(max-width:820px){
+  .side.customer-side{display:none}
+  .mbar{
+    position:fixed;inset:auto 0 0 0;z-index:30;
+    display:grid;grid-template-columns:repeat(5,1fr);align-items:end;
+    background:#fff;border-top:1px solid #EFECE2;
+    padding:6px 8px calc(8px + env(safe-area-inset-bottom));
+    box-shadow:0 -8px 28px rgba(38,35,28,.1)
+  }
+  .mbar-item{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    text-decoration:none;color:#4B4636;font-size:11.5px;font-weight:600;
+    background:none;border:0;padding:4px 2px;min-height:50px
+  }
+  .mbar-item svg.i{width:22px;height:22px}
+  .mbar-item.on{color:#E59B00}
+  .mbar-center{position:relative;padding-top:26px}
+  .mbar-fab{
+    position:absolute;top:-26px;left:50%;transform:translateX(-50%);
+    width:56px;height:54px;border-radius:16px;
+    background:linear-gradient(160deg,#FFE28A 0%,#FFD054 100%);
+    color:#E07B00;display:grid;place-items:center;
+    box-shadow:0 8px 18px rgba(229,155,0,.32);border:2px solid #FFF7DF;
+    transition:transform .18s ease, box-shadow .18s ease
+  }
+  .mbar-center.on .mbar-fab{
+    background:linear-gradient(160deg,#FFC20E 0%,#F59E0B 100%);
+    color:var(--ink);transform:translateX(-50%) translateY(-2px)
+  }
+  .mbar-fab svg.i{width:24px;height:24px;stroke-width:2.1}
+}

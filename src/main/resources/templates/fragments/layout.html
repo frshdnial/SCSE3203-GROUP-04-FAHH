@@ -133,64 +133,95 @@
         </symbol>
     </svg>
 
-    <aside th:fragment="side(active)" class="side">
-        <div class="logo"><b class="display">e+</b><span class="display">Etiqa+</span></div>
-        <nav class="nav" aria-label="Main">
-            <th:block th:if="${currentUser.customer}">
-                <a href="/customer/dashboard" th:classappend="${active == 'dashboard'} ? 'on'"><svg class="i">
-                        <use href="#home" />
-                    </svg><span>Dashboard</span></a>
-                <a href="/customer/wallet" th:classappend="${active == 'wallet'} ? 'on'"><svg class="i">
-                        <use href="#wallet" />
-                    </svg><span>My wallet</span></a>
-                <a href="/customer/insights" th:classappend="${active == 'insights'} ? 'on'"><svg class="i">
-                        <use href="#chart" />
-                    </svg><span>Insights</span></a>
-                <a href="/customer/payouts" th:classappend="${active == 'payouts'} ? 'on'"><svg class="i">
-                        <use href="#card" />
-                    </svg><span>Payouts</span></a>
-                <a href="/customer/profile" th:classappend="${active == 'profile'} ? 'on'"><svg class="i">
-                        <use href="#user" />
-                    </svg><span>Profile</span></a>
-                <a href="/customer/policies" class="soon" th:classappend="${active == 'policies'} ? 'on'"><svg class="i">
-                        <use href="#shield" />
-                    </svg><span>My policies</span></a>
-                <a href="/customer/claims" class="soon" th:classappend="${active == 'claims'} ? 'on'"><svg class="i">
-                        <use href="#claim" />
-                    </svg><span>Claims</span></a>
-            </th:block>
-            <th:block th:if="${currentUser.officer}">
-                <a href="/officer/payouts" th:classappend="${active == 'payouts'} ? 'on'"><svg class="i">
-                        <use href="#card" />
-                    </svg><span>Payout queue</span></a>
-                <a href="/officer/wallet-lookup" th:classappend="${active == 'wallet-lookup'} ? 'on'"><svg class="i">
-                        <use href="#search" />
-                    </svg><span>Wallet lookup</span></a>
-                <a href="/officer/claims" class="soon" th:classappend="${active == 'claims'} ? 'on'"><svg class="i">
-                        <use href="#claim" />
-                    </svg><span>Claim assessment</span></a>
-            </th:block>
-            <th:block th:if="${currentUser.admin}">
-                <a href="/admin/wallets" th:classappend="${active == 'wallets'} ? 'on'"><svg class="i">
-                        <use href="#wallet" />
-                    </svg><span>Wallet directory</span></a>
-                <a href="/admin/analytics" th:classappend="${active == 'analytics'} ? 'on'"><svg class="i">
-                        <use href="#chart" />
-                    </svg><span>Analytics</span></a>
-                <a href="/admin/access" th:classappend="${active == 'access'} ? 'on'"><svg class="i">
-                        <use href="#lock" />
-                    </svg><span>Access &amp; limits</span></a>
-            </th:block>
-            <a href="/logout" class="out"><svg class="i">
-                    <use href="#logout" />
-                </svg><span>Log out</span></a>
+    <th:block th:fragment="side(active)">
+        <aside class="side" th:classappend="${currentUser.customer} ? 'customer-side'">
+            <div class="logo">
+                <b class="display">e+</b>
+                <div>
+                    <span class="display">eTiQa+</span>
+                    <small class="logo-sub">Elite Coverage</small>
+                </div>
+            </div>
+            <nav class="nav" aria-label="Main">
+                <th:block th:if="${currentUser.customer}">
+                    <a href="/customer/dashboard" th:classappend="${active == 'dashboard'} ? 'on'"><svg class="i">
+                            <use href="#home" />
+                        </svg><span>Home</span></a>
+                    <a href="/customer/policies" th:classappend="${active == 'policies'} ? 'on'"><svg class="i">
+                            <use href="#policy-doc" />
+                        </svg><span>Policy</span></a>
+                    <a href="/customer/payouts" class="nav-withdraw" th:classappend="${active == 'payouts'} ? 'on'"><svg class="i">
+                            <use href="#withdraw" />
+                        </svg><span>Withdraw</span></a>
+                    <a href="/customer/wallet" th:classappend="${active == 'wallet'} ? 'on'"><svg class="i">
+                            <use href="#wallet" />
+                        </svg><span>My eWallet</span></a>
+                    <a href="/customer/insights" th:classappend="${active == 'insights'} ? 'on'"><svg class="i">
+                            <use href="#chart" />
+                        </svg><span>Insights</span></a>
+                    <a href="/customer/profile" th:classappend="${active == 'profile'} ? 'on'"><svg class="i">
+                            <use href="#user" />
+                        </svg><span>Profile</span></a>
+                    <button type="button" class="nav-btn" data-open-chat="true"><svg class="i">
+                            <use href="#chat" />
+                        </svg><span>Chat support</span></button>
+                </th:block>
+                <th:block th:if="${currentUser.officer}">
+                    <a href="/officer/payouts" th:classappend="${active == 'payouts'} ? 'on'"><svg class="i">
+                            <use href="#card" />
+                        </svg><span>Payout queue</span></a>
+                    <a href="/officer/wallet-lookup" th:classappend="${active == 'wallet-lookup'} ? 'on'"><svg class="i">
+                            <use href="#search" />
+                        </svg><span>Wallet lookup</span></a>
+                    <a href="/officer/claims" class="soon" th:classappend="${active == 'claims'} ? 'on'"><svg class="i">
+                            <use href="#claim" />
+                        </svg><span>Claim assessment</span></a>
+                </th:block>
+                <th:block th:if="${currentUser.admin}">
+                    <a href="/admin/wallets" th:classappend="${active == 'wallets'} ? 'on'"><svg class="i">
+                            <use href="#wallet" />
+                        </svg><span>Wallet directory</span></a>
+                    <a href="/admin/analytics" th:classappend="${active == 'analytics'} ? 'on'"><svg class="i">
+                            <use href="#chart" />
+                        </svg><span>Analytics</span></a>
+                    <a href="/admin/access" th:classappend="${active == 'access'} ? 'on'"><svg class="i">
+                            <use href="#lock" />
+                        </svg><span>Access &amp; limits</span></a>
+                </th:block>
+                <a href="/logout" class="out"><svg class="i">
+                        <use href="#logout" />
+                    </svg><span>Log out</span></a>
+            </nav>
+            <div class="agent">
+                <div class="av" th:text="${currentUser.initials}">AR</div>
+                <div><b th:text="${currentUser.name}">Name</b><small th:text="${currentUser.title}">Role</small><a
+                        href="/logout">Log out</a></div>
+            </div>
+        </aside>
+
+        <nav th:if="${currentUser.customer}" class="mbar" aria-label="Mobile navigation">
+            <a href="/customer/dashboard" class="mbar-item" th:classappend="${active == 'dashboard'} ? 'on'">
+                <svg class="i"><use href="#home" /></svg>
+                <span>Home</span>
+            </a>
+            <a href="/customer/policies" class="mbar-item" th:classappend="${active == 'policies'} ? 'on'">
+                <svg class="i"><use href="#policy-doc" /></svg>
+                <span>Policy</span>
+            </a>
+            <a href="/customer/payouts" class="mbar-item mbar-center" th:classappend="${active == 'payouts'} ? 'on'">
+                <span class="mbar-fab"><svg class="i"><use href="#withdraw" /></svg></span>
+                <span>Withdraw</span>
+            </a>
+            <button type="button" class="mbar-item" data-open-chat="true">
+                <svg class="i"><use href="#chat" /></svg>
+                <span>Chat</span>
+            </button>
+            <a href="/customer/profile" class="mbar-item" th:classappend="${active == 'profile'} ? 'on'">
+                <svg class="i"><use href="#user" /></svg>
+                <span>Profile</span>
+            </a>
         </nav>
-        <div class="agent">
-            <div class="av" th:text="${currentUser.initials}">AR</div>
-            <div><b th:text="${currentUser.name}">Name</b><small th:text="${currentUser.title}">Role</small><a
-                    href="/logout">Log out</a></div>
-        </div>
-    </aside>
+    </th:block>
 
     <header th:fragment="topbar(title, subtitle)" class="top flex">
         <div>
