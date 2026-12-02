@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Payout queue')}"></head>
+
+<body>
+    <th:block th:replace="~{fragments/layout :: icons}"></th:block>
+    <div class="app">
+        <th:block th:replace="~{fragments/layout :: side('payouts')}"></th:block>
+        <main class="main">
+            <header class="top">
+                <h1>Payout queue</h1>
+                <p
+                    th:text="'Your approval limit is RM ' + ${#numbers.formatDecimal(currentUser.approvalLimit,1,'COMMA',0,'POINT')} + ' per request. Larger amounts go to a senior officer.'">
+                    Limit</p>
+            </header>
+
+            <div class="flash ok" th:if="${success}" th:text="${success}">Done</div>
+            <div class="flash bad" th:if="${error}" th:text="${error}">Error</div>
+
+            <section class="stats3">
+                <div class="card stat" style="--c:var(--warn)"><span>Waiting for review</span><b
+                        th:text="${pendingCount}">0</b>
+                    <small
+                        th:text="'RM ' + ${#numbers.formatDecimal(pendingTotal,1,'COMMA',2,'POINT')} + ' in total'">total</small>
+                </div>
+                <div class="card stat" style="--c:var(--ok)"><span>Approved</span><b
+                        th:text="${approvedCount}">0</b><small>All officers</small></div>
+                <div class="card stat" style="--c:var(--bad)"><span>Rejected</span><b
+                        th:text="${rejectedCount}">0</b><small>All officers</small></div>
+            </section>
+
+            <nav class="filters" aria-label="Filter requests">
+                <a href="/officer/payouts?status=PENDING" th:classappend="${status == 'PENDING'} ? 'on'">Under
+                    review</a>
+                <a href="/officer/payouts?status=APPROVED" th:classappend="${status == 'APPROVED'} ? 'on'">Approved</a>
+                <a href="/officer/payouts?status=REJECTED" th:classappend="${status == 'REJECTED'} ? 'on'">Rejected</a>
+                <a href="/officer/payouts?status=ALL" th:classappend="${status == 'ALL'} ? 'on'">All</a>
+            </nav>
+
+            <div class="card tbl">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Request</th>
+                            <th>Customer</th>
+                            <th>Claim</th>
+                            <th>Amount</th>
+                            <th>Submitted</th>
+                            <th>Status</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="r : ${payouts}" th:classappend="'p-' + ${r.productKey}">
+                            <td><b th:text="${r.id}">PR-1</b></td>
+                            <td><b th:text="${r.customerName}">Name</b><small th:text="${r.customerEmail}">email</small>
+                            </td>
+                            <td>
+                                <div class="row"><i class="dot"></i><span><span
+                                            th:text="${r.product}">Motor</span><small
+                                            th:text="${r.claimId}">CLM</small></span></div>
+                            </td>
+                            <td><b th:text="'RM ' + ${#numbers.formatDecimal(r.amount,1,'COMMA',2,'POINT')}">RM 0</b>
+                                <span class="chip pending"
+                                    th:if="${r.pending and r.amount > currentUser.approvalLimit}">Senior approval</span>
+                            </td>
+                            <td th:text="${r.submittedOn}">date</td>
+                            <td><span class="chip" th:classappend="${r.css}" th:text="${r.statusLabel}">Status</span>
+                            </td>
+                            <td><a class="btn sm" th:href="@{/officer/payouts/{id}(id=${r.id})}"
+                                    th:text="${r.pending} ? 'Review' : 'View'">Review</a></td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(payouts)}">
+                            <td colspan="7">
+                                <div class="empty">No requests in this view.</div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

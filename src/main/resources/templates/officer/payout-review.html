@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Review payout')}"></head>
+
+<body>
+    <th:block th:replace="~{fragments/layout :: icons}"></th:block>
+    <div class="app">
+        <th:block th:replace="~{fragments/layout :: side('payouts')}"></th:block>
+        <main class="main">
+            <a class="back" href="/officer/payouts">&larr; Back to queue</a>
+            <header class="top">
+                <h1 th:text="'Review ' + ${p.id}">Review PR-1001</h1>
+                <p>Check the details, then approve or reject this payout.</p>
+            </header>
+
+            <div class="flash bad" th:if="${error}" th:text="${error}">Error</div>
+
+            <section class="grid2" style="margin-top:0">
+                <div>
+                    <div class="card" th:classappend="'p-' + ${p.productKey}" style="border-top:6px solid var(--c)">
+                        <div class="head">
+                            <h2>Request details</h2><span class="chip" th:classappend="${p.css}"
+                                th:text="${p.statusLabel}">Status</span>
+                        </div>
+                        <div class="amount" th:text="'RM ' + ${#numbers.formatDecimal(p.amount,1,'COMMA',2,'POINT')}">RM
+                            0</div>
+                        <div class="kv"><span>Customer</span><b th:text="${p.customerName}">Name</b></div>
+                        <div class="kv"><span>Product</span><b th:text="${p.product}">Motor</b></div>
+                        <div class="kv"><span>Claim</span><b
+                                th:text="${p.claimId} + (${claim != null} ? ' - ' + ${claim.description} : '')">CLM</b>
+                        </div>
+                        <div class="kv"><span>Bank</span><b th:text="${p.bankName}">Bank</b></div>
+                        <div class="kv"><span>Account</span><b th:text="${p.maskedAccount}">**** 0000</b></div>
+                        <div class="kv"><span>Submitted</span><b th:text="${p.submittedOn}">date</b></div>
+                    </div>
+
+                    <div class="card" style="margin-top:18px">
+                        <div class="head">
+                            <h2>Checks</h2>
+                        </div>
+                        <ul class="checks">
+                            <li>Claim is approved</li>
+                            <li>Policy was active on the date of loss</li>
+                            <li>Account holder matches the policyholder</li>
+                            <li>No earlier payout for this claim</li>
+                            <li th:classappend="${canApprove} ? '' : 'bad'"
+                                th:text="${canApprove} ? 'Amount is within your approval limit' : 'Amount is above your approval limit'">
+                                Limit</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="head">
+                        <h2>Decision</h2>
+                    </div>
+                    <div th:if="${p.pending}">
+                        <div class="flash warn" th:unless="${canApprove}">This amount is above your limit. You can
+                            reject it, or ask a senior officer to approve.</div>
+                        <form method="post" th:action="@{/officer/payouts/{id}/decision(id=${p.id})}">
+                            <label class="f">Remarks<small>Required when rejecting. The customer will see this.</small>
+                                <textarea name="remarks" rows="5"
+                                    placeholder="Add a short note for the customer"></textarea></label>
+                            <div class="btnrow">
+                                <button class="btn bad" type="submit" name="decision" value="reject">Reject</button>
+                                <button class="btn ok" type="submit" name="decision" value="approve"
+                                    th:disabled="${!canApprove}">Approve payout</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div th:unless="${p.pending}">
+                        <div class="note" th:classappend="${p.css}"
+                            th:text="${p.statusLabel} + ' by ' + ${p.reviewedBy} + ' on ' + ${p.reviewedOn} + '.'">
+                            Decided</div>
+                        <p style="margin-top:12px" th:text="${p.remarks}">Remarks</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+
+</html>

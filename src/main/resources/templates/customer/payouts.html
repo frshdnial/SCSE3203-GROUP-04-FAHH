@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('My payouts')}"></head>
+
+<body>
+    <th:block th:replace="~{fragments/layout :: icons}"></th:block>
+    <div class="app">
+        <th:block th:replace="~{fragments/layout :: side('payouts')}"></th:block>
+        <main class="main">
+            <header class="top">
+                <h1>Payouts</h1>
+                <p>Request payment for approved claims and follow each request.</p>
+            </header>
+
+            <div class="flash ok" th:if="${success}" th:text="${success}">Done</div>
+            <div class="flash bad" th:if="${error}" th:text="${error}">Error</div>
+
+            <section class="stats3">
+                <div class="card stat" style="--c:var(--info)"><span>Ready to request</span>
+                    <b th:text="'RM ' + ${#numbers.formatDecimal(eligibleTotal,1,'COMMA',2,'POINT')}">RM 0.00</b>
+                    <small th:text="${#lists.size(eligible)} + ' approved claim(s)'">0</small>
+                </div>
+                <div class="card stat" style="--c:var(--warn)"><span>Under review</span>
+                    <b th:text="${pendingCount}">0</b><small>Waiting for an officer</small>
+                </div>
+                <div class="card stat" style="--c:var(--ok)"><span>Approved so far</span>
+                    <b th:text="'RM ' + ${#numbers.formatDecimal(approvedTotal,1,'COMMA',2,'POINT')}">RM
+                        0.00</b><small>Sent to your bank</small>
+                </div>
+            </section>
+
+            <section class="grid2">
+                <div class="card">
+                    <div class="head">
+                        <h2>Request a payout</h2>
+                    </div>
+                    <div class="empty" th:if="${#lists.isEmpty(eligible)}">No approved claims are waiting for payout.
+                        They appear here once a claim is approved.</div>
+                    <form th:unless="${#lists.isEmpty(eligible)}" method="post" action="/customer/payouts">
+                        <p class="lbl">Choose a claim</p>
+                        <label class="pick" th:each="c : ${eligible}" th:classappend="'p-' + ${c.productKey}">
+                            <input type="radio" name="claimId" th:value="${c.id}" required>
+                            <i class="dot"></i>
+                            <span class="grow"><b th:text="${c.product} + ' - ' + ${c.id}">Motor</b><small
+                                    th:text="${c.description}">Description</small></span>
+                            <em th:text="'RM ' + ${#numbers.formatDecimal(c.approvedAmount,1,'COMMA',2,'POINT')}">RM
+                                0</em>
+                        </label>
+                        <div class="two">
+                            <label class="f">Bank
+                                <select name="bankName" required>
+                                    <option value="">Select bank</option>
+                                    <option>Maybank</option>
+                                    <option>CIMB Bank</option>
+                                    <option>Public Bank</option>
+                                    <option>RHB Bank</option>
+                                    <option>Bank Islam</option>
+                                </select></label>
+                            <label class="f">Account number
+                                <input name="accountNo" inputmode="numeric" pattern="[0-9]{8,16}"
+                                    placeholder="8 to 16 digits" required></label>
+                        </div>
+                        <label class="f">Account holder<input th:value="${currentUser.name}" readonly></label>
+                        <label class="check"><input type="checkbox" name="declare" required>
+                            <span>I confirm these bank details belong to me and the information is
+                                correct.</span></label>
+                        <button class="btn dark" type="submit">Submit payout request</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <div class="head">
+                        <h2>My requests</h2>
+                    </div>
+                    <div class="empty" th:if="${#lists.isEmpty(mine)}">You have not requested a payout yet.</div>
+                    <ul class="reqs">
+                        <li th:each="r : ${mine}" th:classappend="'p-' + ${r.productKey}">
+                            <div class="row">
+                                <i class="dot"></i>
+                                <div class="grow"><b th:text="${r.id} + ' - ' + ${r.product}">PR-1000</b>
+                                    <small
+                                        th:text="'Claim ' + ${r.claimId} + ', submitted ' + ${r.submittedOn}">Claim</small>
+                                </div>
+                                <div class="right"><b
+                                        th:text="'RM ' + ${#numbers.formatDecimal(r.amount,1,'COMMA',2,'POINT')}">RM
+                                        0</b>
+                                    <span class="chip" th:classappend="${r.css}"
+                                        th:text="${r.statusLabel}">Status</span>
+                                </div>
+                            </div>
+                            <div class="note" th:if="${r.reviewedBy != null}" th:classappend="${r.css}"
+                                th:text="${r.statusLabel} + ' by ' + ${r.reviewedBy} + ' on ' + ${r.reviewedOn} + '. ' + ${r.remarks}">
+                                Note</div>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+
+</html>
