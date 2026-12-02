@@ -35,10 +35,52 @@
     <div class="app">
         <th:block th:replace="~{fragments/layout :: side('dashboard')}"></th:block>
 
-        <main class="main">
-            <header th:replace="~{fragments/layout :: topbar(${'Selamat pagi, ' + currentUser.firstName}, ${#dates.format(#dates.createNow(), 'EEEE, d MMMM yyyy') + ' - here is where your protection stands today.'})}"></header>
+        <main class="main main-dash">
+            <section class="wave-header" aria-label="Welcome and wallet overview">
+                <div class="wave-bg" aria-hidden="true">
+                    <svg viewBox="0 0 1200 420" preserveAspectRatio="none">
+                        <path d="M0,180 C280,60 520,300 840,140 C1020,50 1120,100 1200,150 L1200,0 L0,0 Z"
+                            fill="rgba(255,255,255,0.12)" />
+                        <path d="M0,300 C320,210 620,390 960,240 C1080,190 1150,210 1200,240 L1200,420 L0,420 Z"
+                            fill="rgba(168,108,0,0.14)" />
+                        <circle cx="960" cy="80" r="190" fill="rgba(255,236,170,0.16)" />
+                    </svg>
+                </div>
 
-            <section class="g-top">
+                <div class="greet-row">
+                    <div class="greet-user">
+                        <a href="/customer/profile" class="greet-av" th:aria-label="${currentUser.name}">
+                            <span th:text="${currentUser.initials}">AR</span>
+                        </a>
+                        <div>
+                            <span class="greet-sub">Hello, how are you?</span>
+                            <h1 class="greet-name display" th:text="${currentUser.firstName}">Aisyah</h1>
+                        </div>
+                    </div>
+                    <div class="greet-actions">
+                        <button type="button" class="circle-btn" aria-label="Settings" data-open-settings="true">
+                            <svg class="i"><use href="#settings" /></svg>
+                        </button>
+                        <button type="button" class="circle-btn" aria-label="Notifications" data-open-notif="true">
+                            <svg class="i"><use href="#bell" /></svg>
+                            <i class="notif-dot" th:if="${notificationCount > 0}"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="brand-pill">
+                    <div class="etiqa-mark" aria-label="eTiQa+">
+                        <span class="etiqa-word display">e<span>TiQ</span>a<sup>+</sup></span>
+                        <svg class="etiqa-smile" viewBox="0 0 64 14" aria-hidden="true">
+                            <path d="M4,4 Q32,14 60,3" fill="none" stroke="#FFC20E" stroke-width="3.6"
+                                stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <span class="brand-tagline">Elite Coverage For You</span>
+                </div>
+
+                <div class="hero-sync-grid">
+                    <section class="g-top" style="margin-bottom:0">
                 <div class="card hero">
                     <div>
                         <p class="lbl">Total coverage across 4 active policies</p>
@@ -84,6 +126,8 @@
                             <div><b>Document requested for CLM-2291</b><small>Upload the repair estimate</small></div>
                         </li>
                     </ul>
+                </div>
+                    </section>
                 </div>
             </section>
 
