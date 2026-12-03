@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Fraud Risk Alerts')}"></head>
+
+<body>
+    <th:block th:replace="~{fragments/layout :: icons}"></th:block>
+    <div class="app">
+        <th:block th:replace="~{fragments/layout :: side('alerts')}"></th:block>
+
+        <main class="main">
+            <header th:replace="~{fragments/layout :: topbar('Fraud Risk Scoring & Alert Queue', 'Automated BNM RMiT behavioral risk scoring and suspicious account monitoring.')}"></header>
+
+            <div class="flash ok" th:if="${success}" th:text="${success}">Simulated</div>
+            <div class="flash bad" th:if="${error}" th:text="${error}">Error</div>
+
+            <!-- Top Summary Strip -->
+            <section class="stats3">
+                <div class="card stat" style="--c:var(--bad)">
+                    <span>Critical Risk (&ge; 75)</span>
+                    <b th:text="${highCount}">1</b>
+                    <small>Immediate review required</small>
+                </div>
+                <div class="card stat" style="--c:var(--warn)">
+                    <span>Medium Risk (50–74)</span>
+                    <b th:text="${medCount}">1</b>
+                    <small>Elevated activity watch</small>
+                </div>
+                <div class="card stat" style="--c:var(--ok)">
+                    <span>Frozen Accounts</span>
+                    <b th:text="${frozenCount}">0</b>
+                    <small>Contained by Compliance</small>
+                </div>
+            </section>
+
+            <!-- Suspicious Accounts List (General View -> Click to Drill Down) -->
+            <nav class="filters" aria-label="Filter risk level">
+                <a href="/compliance/alerts?risk=ALL" th:classappend="${riskFilter == 'ALL'} ? 'on'">All Flagged Accounts</a>
+                <a href="/compliance/alerts?risk=HIGH" th:classappend="${riskFilter == 'HIGH'} ? 'on'">High Risk (&ge; 75)</a>
+                <a href="/compliance/alerts?risk=MEDIUM" th:classappend="${riskFilter == 'MEDIUM'} ? 'on'">Medium Risk (50–74)</a>
+                <a href="/compliance/alerts?risk=LOW" th:classappend="${riskFilter == 'LOW'} ? 'on'">Cleared (&lt; 50)</a>
+            </nav>
+
+            <div class="card tbl">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Wallet / Account</th>
+                            <th>Computed Score</th>
+                            <th>Primary Risk Indicator</th>
+                            <th>Last Activity</th>
+                            <th>Account Status</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="a : ${alerts}">
+                            <td data-label="Account">
+                                <span>
+                                    <b th:text="${a.customerName}">Aisyah Rahman</b>
+                                    <small th:text="${a.walletId} + ' • ' + ${a.customerEmail}">WLT-1001</small>
+                                </span>
+                            </td>
+                            <td data-label="Score">
+                                <span class="chip"
+                                      th:classappend="${a.riskScore >= 75} ? 'rejected' : (${a.riskScore >= 50} ? 'pending' : 'approved')"
+                                      th:text="${a.riskScore} + ' / 100'">88 / 100</span>
+                            </td>
+                            <td data-label="Indicator" th:text="${a.primaryTrigger}">High velocity</td>
+                            <td data-label="Last Activity" th:text="${a.lastActivity}">2026-12-03 21:14</td>
+                            <td data-label="Status">
+                                <span class="chip"
+                                      th:classappend="${a.status == 'FROZEN' or a.status == 'FLAGGED'} ? 'rejected' : (${a.status == 'UNDER_REVIEW'} ? 'pending' : 'approved')"
+                                      th:text="${a.status}">FLAGGED</span>
+                            </td>
+                            <td>
+                                <a class="btn sm" th:href="@{/compliance/alerts/{id}(id=${a.walletId})}">Inspect Account</a>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(alerts)}">
+                            <td colspan="6"><div class="empty">No suspicious accounts found in this category.</div></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <th:block th:replace="~{fragments/layout :: footer}"></th:block>
+        </main>
+    </div>
+    <th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+
+</html>
