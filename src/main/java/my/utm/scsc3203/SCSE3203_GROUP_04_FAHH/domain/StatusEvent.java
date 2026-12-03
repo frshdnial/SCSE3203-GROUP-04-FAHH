@@ -2,7 +2,6 @@ package my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.domain;
 
 import java.time.LocalDate;
 
-import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.shared.Fmt;
 
 /** One line in a wallet's status history, e.g. "Wallet frozen" with the reason and who did it. */
 public class StatusEvent {

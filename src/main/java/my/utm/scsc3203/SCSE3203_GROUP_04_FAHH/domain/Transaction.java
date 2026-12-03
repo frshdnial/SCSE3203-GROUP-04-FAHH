@@ -3,7 +3,6 @@ package my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.domain;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.shared.Fmt;
 
 /** One wallet movement. The amount is always positive; the type decides whether it adds or takes away. */
 public class Transaction {

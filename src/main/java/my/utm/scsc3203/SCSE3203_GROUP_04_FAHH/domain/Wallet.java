@@ -7,9 +7,6 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.shared.DemoClock;
-import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.shared.Fmt;
-import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.shared.Nric;
 
 /**
  * A customer's eWallet. The balance is never stored: it is always total received minus total used.
