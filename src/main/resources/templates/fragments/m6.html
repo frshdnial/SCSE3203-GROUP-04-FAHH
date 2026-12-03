@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!--
+  Page parts for M6 (Disbursement & Performance Analytics). A finance page is built like the M1/M5 pages:
+
+  <head th:replace="~{fragments/m6 :: head('Failed queue')}"></head>
+  <nav th:replace="~{fragments/m6 :: tabs('failed', ${failedCount})}"></nav>      current = performance | log | failed
+-->
+
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="'Etiqa+ | ' + ${title}">Etiqa+</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/css/etiqa.css?v=5">
+    <link rel="stylesheet" href="/css/m1m5.css?v=3">
+    <link rel="stylesheet" href="/css/m6.css?v=1">
+</head>
+
+<body>
+
+    <nav th:fragment="tabs(current, failed)" class="pills m6-tabs" aria-label="Disbursement sections">
+        <a href="/finance/disbursements" th:aria-current="${current == 'performance'} ? 'page' : null">Performance</a>
+        <a href="/finance/disbursements/log" th:aria-current="${current == 'log'} ? 'page' : null">All
+            disbursements</a>
+        <a href="/finance/disbursements/failed" th:aria-current="${current == 'failed'} ? 'page' : null">Failed queue
+            <span class="m6-count" th:if="${failed > 0}" th:text="${failed}">3</span></a>
+    </nav>
+
+</body>
+
+</html>
