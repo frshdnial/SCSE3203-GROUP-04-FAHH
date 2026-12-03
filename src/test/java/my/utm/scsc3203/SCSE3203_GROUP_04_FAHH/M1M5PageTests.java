@@ -1,6 +1,7 @@
 package my.utm.scsc3203.SCSE3203_GROUP_04_FAHH;
 
 import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.not;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
@@ -34,6 +35,7 @@ class M1M5PageTests {
 	}
 
 	private MockHttpSession customer() throws Exception { return login("aisyah@etiqa.demo", "customer123", "CUSTOMER"); }
+	private MockHttpSession daniel() throws Exception { return login("daniel@etiqa.demo", "customer123", "CUSTOMER"); }
 	private MockHttpSession officer() throws Exception { return login("nurul@etiqa.demo", "officer123", "OFFICER"); }
 	private MockHttpSession admin() throws Exception { return login("meiling@etiqa.demo", "admin123", "ADMIN"); }
 
@@ -121,6 +123,35 @@ class M1M5PageTests {
 		mvc.perform(get("/officer/wallet-lookup?q=bin").session(officer()))
 				.andExpect(content().string(containsString("W**1")))
 				.andExpect(content().string(containsString("CANNOT receive a payout")));
+	}
+
+	@Test
+	void eachCustomerSeesOnlyTheirOwnWallet() throws Exception {
+		mvc.perform(get("/customer/wallet").session(customer()))
+				.andExpect(content().string(containsString("Wallet W001")))
+				.andExpect(content().string(not(containsString("W017"))));
+		MockHttpSession d = daniel();
+		mvc.perform(get("/customer/wallet").session(d))
+				.andExpect(content().string(containsString("Wallet W017")))
+				.andExpect(content().string(not(containsString("Nur Aisyah"))));
+		mvc.perform(get("/customer/insights").session(d))
+				.andExpect(content().string(containsString("W017")));
+		mvc.perform(get("/settings/profile").session(d))
+				.andExpect(content().string(containsString("Daniel Lim Wei Ming")));
+		mvc.perform(get("/customer/wallet/withdraw").session(d)).andExpect(status().isOk());
+	}
+
+	@Test
+	void walletLookupFindsDemoCustomersByNameOrEmail() throws Exception {
+		mvc.perform(get("/officer/wallet-lookup?q=Aisyah Rahman").session(officer()))
+				.andExpect(content().string(containsString("Nur Aisyah binti Rahman")));
+		mvc.perform(get("/officer/wallet-lookup?q=aisyah@etiqa.demo").session(officer()))
+				.andExpect(content().string(containsString("W**1")));
+		mvc.perform(get("/officer/wallet-lookup?q=daniel@etiqa.demo").session(officer()))
+				.andExpect(content().string(containsString("Daniel Lim Wei Ming")))
+				.andExpect(content().string(containsString("CAN receive a payout")));
+		mvc.perform(get("/officer/wallet-lookup?q=zzzz").session(officer()))
+				.andExpect(content().string(containsString("This customer has no Etiqa+ eWallet.")));
 	}
 
 	@Test
