@@ -9,7 +9,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="/css/etiqa.css">
+    <link rel="stylesheet" href="/css/etiqa.css?v=3">
 </head>
 
 <body>
@@ -92,7 +92,8 @@
                 <a href="/customer/profile" th:classappend="${active == 'profile'} ? 'on'"><svg class="i">
                         <use href="#user" />
                     </svg><span>Profile</span></a>
-                <a href="/customer/policies" class="soon" th:classappend="${active == 'policies'} ? 'on'"><svg class="i">
+                <a href="/customer/policies" class="soon" th:classappend="${active == 'policies'} ? 'on'"><svg
+                        class="i">
                         <use href="#shield" />
                     </svg><span>My policies</span></a>
                 <a href="/customer/claims" class="soon" th:classappend="${active == 'claims'} ? 'on'"><svg class="i">
@@ -144,7 +145,8 @@
         <div class="me" th:text="${currentUser.initials}" th:aria-label="${currentUser.name}">AR</div>
     </header>
 
-    <footer th:fragment="footer" class="proto">Prototype with sample data. Buttons show where each flow will lead.</footer>
+    <footer th:fragment="footer" class="proto">Prototype with sample data. Buttons show where each flow will lead.
+    </footer>
 
     <th:block th:fragment="scripts">
         <div class="toast" id="toast" role="status" aria-live="polite"></div>
