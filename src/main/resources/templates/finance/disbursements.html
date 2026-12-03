@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/m6 :: head('All disbursements')}"></head>
+
+<body>
+    <th:block th:replace="~{fragments/icons :: sprite}"></th:block>
+    <div class="app">
+        <aside th:replace="~{fragments/layout :: side('fin-log')}"></aside>
+
+        <main class="main" id="main">
+            <header
+                th:replace="~{fragments/m1m5 :: topbar('All disbursements', 'Approved payouts and what the system did with each one.')}"></header>
+
+            <nav th:replace="~{fragments/m6 :: tabs('log', ${failedCount})}"></nav>
+
+            <div class="flash ok" th:if="${success}" th:text="${success}" role="status">Done</div>
+            <div class="flash bad" th:if="${error}" th:text="${error}" role="alert">Error</div>
+
+            <section class="card m6-run" aria-labelledby="run-h">
+                <div>
+                    <h2 id="run-h">Automatic processing</h2>
+                    <p>The system sends each approved payout to the payment gateway. If a try fails it retries up to
+                        3 times, and logs every attempt. After the 3rd failure the payout goes to the failed queue.</p>
+                </div>
+                <form method="post" action="/finance/disbursements/run">
+                    <button class="m1-btn m1-dark" type="submit" th:disabled="${waiting == 0}"
+                        th:text="${waiting == 0} ? 'Nothing waiting' : 'Process ' + ${waiting} + ' waiting now'">Process
+                        waiting now</button>
+                </form>
+            </section>
+
+            <nav class="pills" aria-label="Filter disbursements">
+                <a th:each="t : ${tabs}" th:href="@{/finance/disbursements/log(status=${t.key})}"
+                    th:aria-current="${status == t.key} ? 'page' : null" th:text="${t.label} + ' (' + ${t.count} + ')'">All</a>
+            </nav>
+
+            <section class="card mt" aria-label="Disbursements">
+                <div class="m1-tbl flush" th:if="${!#lists.isEmpty(rows)}">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Disbursement</th>
+                                <th scope="col">Customer</th>
+                                <th scope="col">Payout</th>
+                                <th scope="col" class="r">Amount</th>
+                                <th scope="col">Approved</th>
+                                <th scope="col" class="r">Tries</th>
+                                <th scope="col" class="r">Turnaround</th>
+                                <th scope="col">Status</th>
+                                <th scope="col" class="r"><span class="sr-only">Open</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="d : ${rows}">
+                                <td data-label="Disbursement"><b th:text="${d.id}">DB-1001</b></td>
+                                <td data-label="Customer"><span><b th:text="${d.customerName}">Name</b><small
+                                            th:text="${d.walletId}">W001</small></span></td>
+                                <td data-label="Payout"><span th:text="${d.product}">Medical claim</span><small
+                                        th:text="${d.payoutId}">PR-1</small></td>
+                                <td data-label="Amount" class="r num nowrap" th:text="${d.amountText}">RM 0.00</td>
+                                <td data-label="Approved" class="nowrap" th:text="${d.approvedText}">date</td>
+                                <td data-label="Tries" class="r num" th:text="${d.attemptCount}">1</td>
+                                <td data-label="Turnaround" class="r num nowrap" th:text="${d.turnaroundText}">7 min</td>
+                                <td data-label="Status"><span class="chip" th:classappend="${d.css}"
+                                        th:text="${d.statusLabel}">Status</span></td>
+                                <td class="r"><a class="m1-btn m1-sm ghost"
+                                        th:href="@{/finance/disbursements/{id}(id=${d.id})}"
+                                        th:attr="aria-label='View ' + ${d.id}">View</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <th:block th:if="${#lists.isEmpty(rows)}">
+                    <div th:replace="~{fragments/ui :: empty('inbox', 'Nothing in this view', 'Try another status.')}"></div>
+                </th:block>
+            </section>
+
+            <footer th:replace="~{fragments/m1m5 :: footer}"></footer>
+        </main>
+    </div>
+    <th:block th:replace="~{fragments/m1m5 :: scripts}"></th:block>
+</body>
+
+</html>

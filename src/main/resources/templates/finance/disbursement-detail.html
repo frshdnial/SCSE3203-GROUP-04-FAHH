@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/m6 :: head('Disbursement ' + ${d.id})}"></head>
+
+<body>
+    <th:block th:replace="~{fragments/icons :: sprite}"></th:block>
+    <div class="app">
+        <aside th:replace="~{fragments/layout :: side(${active})}"></aside>
+
+        <main class="main" id="main">
+            <a class="back" th:href="${d.failed} ? '/finance/disbursements/failed' : '/finance/disbursements/log'"
+                th:utext="${d.failed} ? '&larr; Back to failed queue' : '&larr; Back to disbursements'">&larr; Back</a>
+            <header
+                th:replace="~{fragments/m1m5 :: topbar('Disbursement ' + ${d.id}, 'What happened to this payout, attempt by attempt.')}"></header>
+
+            <div class="flash ok" th:if="${success}" th:text="${success}" role="status">Done</div>
+            <div class="flash bad" th:if="${error}" th:text="${error}" role="alert">Error</div>
+
+            <section class="grid2" style="margin-top:0">
+                <div>
+                    <div class="card">
+                        <div class="head">
+                            <h2>Payout details</h2><span class="chip" th:classappend="${d.css}"
+                                th:text="${d.statusLabel}">Status</span>
+                        </div>
+                        <div class="amount" th:text="${d.amountText}">RM 0.00</div>
+                        <div class="kv"><span>Payout request</span><b th:text="${d.payoutId}">PR-1</b></div>
+                        <div class="kv"><span>Customer</span><b th:text="${d.customerName}">Name</b></div>
+                        <div class="kv"><span>Wallet</span><b th:text="${d.walletId}">W001</b></div>
+                        <div class="kv"><span>Payout type</span><b th:text="${d.product}">Medical claim</b></div>
+                        <div class="kv"><span>Bank</span><b th:text="${d.bankName}">Bank</b></div>
+                        <div class="kv"><span>Account</span><b th:text="${d.maskedAccount}">**** 0000</b></div>
+                        <div class="kv"><span>Approved</span><b th:text="${d.approvedText}">date</b></div>
+                        <div class="kv"><span>Credited</span><b th:text="${d.creditedText}">date</b></div>
+                        <div class="kv"><span>Turnaround</span><b th:text="${d.turnaroundText}">7 min</b></div>
+                        <div class="kv"><span>Service target</span><span class="chip" th:classappend="${d.slaCss}"
+                                th:text="${d.slaText}">Within SLA</span></div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="card" th:if="${d.failed}">
+                        <div class="head">
+                            <h2>Retry disbursement</h2>
+                        </div>
+                        <div class="m6-reason">
+                            <span th:text="${d.failReason}">Bank gateway timeout</span>
+                            <small th:text="'Failed ' + ${d.attemptCount} + ' times. The system stopped after ' + ${maxAuto} + ' automatic tries.'">Failed 3 times.</small>
+                        </div>
+                        <form method="post" th:action="@{/finance/disbursements/{id}/retry(id=${d.id})}">
+                            <div class="m6-lock">
+                                <label class="f">Amount (locked)<input type="text" readonly th:value="${d.amountText}"></label>
+                                <label class="f">Wallet (locked)<input type="text" readonly
+                                        th:value="${d.walletId} + ' - ' + ${d.customerName}"></label>
+                            </div>
+                            <label class="f">Note for the log<small>Optional. Saved with this attempt.</small>
+                                <textarea name="note" rows="3" maxlength="200"
+                                    placeholder="For example: bank confirmed the gateway is back"></textarea></label>
+                            <div class="btnrow">
+                                <button class="btn dark" type="submit">Retry now</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="card" th:unless="${d.failed}">
+                        <div class="head">
+                            <h2>Status</h2>
+                        </div>
+                        <div class="note approved" th:if="${d.credited}"
+                            th:text="'Credited to wallet ' + ${d.walletId} + ' on ' + ${d.creditedText} + '. Nothing more to do.'">Credited.</div>
+                        <div class="note pending" th:if="${d.open}"
+                            th:text="${d.attemptCount == 0} ? 'Waiting for the system to pick this payout up.' : 'The system is retrying this payout automatically.'">Waiting.</div>
+                        <p style="margin-top:12px" th:if="${d.open}">Open the list of disbursements to run processing.
+                            Payouts only reach the failed queue after 3 automatic tries.</p>
+                        <div class="btnrow" th:if="${d.open}">
+                            <a class="btn" href="/finance/disbursements/log">Go to disbursements</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card mt" aria-labelledby="log-h">
+                <div class="m1-head">
+                    <div>
+                        <h2 id="log-h">Attempt log</h2>
+                        <p>Every try is kept, whether the system or an officer made it.</p>
+                    </div>
+                </div>
+                <ol class="m6-log" th:if="${!#lists.isEmpty(d.attempts)}">
+                    <li th:each="a : ${d.attempts}" th:classappend="${a.css}">
+                        <span class="m6-dot" aria-hidden="true"></span>
+                        <span><b th:text="'Attempt ' + ${a.number} + ': ' + ${a.resultText}">Attempt 1</b><small
+                                th:text="${a.by} + ' - ' + ${a.timeText}">Etiqa+ system</small></span>
+                        <span class="chip" th:classappend="${a.css}" th:text="${a.chipText}">Failed</span>
+                    </li>
+                </ol>
+                <th:block th:if="${#lists.isEmpty(d.attempts)}">
+                    <div th:replace="~{fragments/ui :: empty('clock', 'No attempts yet', 'The system has not picked this payout up.')}"></div>
+                </th:block>
+            </section>
+
+            <footer th:replace="~{fragments/m1m5 :: footer}"></footer>
+        </main>
+    </div>
+    <th:block th:replace="~{fragments/m1m5 :: scripts}"></th:block>
+</body>
+
+</html>
