@@ -11,7 +11,7 @@
         <main class="main" id="main" th:with="p=${a.period}">
             <header th:replace="~{fragments/m1m5 :: topbar('Analytics', 'How customers use their Etiqa+ eWallets. Read only.')}"></header>
 
-            <form class="filters" method="get" action="/admin/analytics" aria-label="Analytics filters">
+            <form class="m1-filters" method="get" action="/admin/analytics" aria-label="Analytics filters">
                 <div class="f">
                     <label for="range">Range</label>
                     <select id="range" name="range">
@@ -36,10 +36,10 @@
                             th:selected="${o.selected}">All payout types</option>
                     </select>
                 </div>
-                <button class="btn dark" type="submit"><svg class="i" aria-hidden="true">
+                <button class="m1-btn m1-dark" type="submit"><svg class="i" aria-hidden="true">
                         <use href="#sliders" />
                     </svg>Apply</button>
-                <a class="btn ghost" href="/admin/analytics" th:if="${a.filtered}">Reset</a>
+                <a class="m1-btn ghost" href="/admin/analytics" th:if="${a.filtered}">Reset</a>
                 <small class="hint filters-hint" id="month-hint">From and To months are used when Range is
                     Custom (up to 12 months).</small>
             </form>
@@ -63,7 +63,7 @@
 
             <div class="pair mt">
                 <section class="card" aria-labelledby="new-h" th:with="c=${a.newWallets}">
-                    <div class="head">
+                    <div class="m1-head">
                         <div>
                             <h2 id="new-h">New wallets per month</h2>
                             <p id="new-sum" th:text="${c.summary}">Summary</p>
@@ -73,7 +73,7 @@
                         <figure th:replace="~{fragments/chart-line :: line(${c}, 'new-h new-sum')}"></figure>
                         <details class="as-table">
                             <summary>View as table</summary>
-                            <div class="tbl scroll">
+                            <div class="m1-tbl scroll">
                                 <table>
                                     <thead>
                                         <tr>
@@ -97,7 +97,7 @@
                 </section>
 
                 <section class="card" aria-labelledby="pay-h" th:with="c=${a.payouts}">
-                    <div class="head">
+                    <div class="m1-head">
                         <div>
                             <h2 id="pay-h">Payout volume per month</h2>
                             <p id="pay-sum" th:text="${c.summary}">Summary</p>
@@ -107,7 +107,7 @@
                         <figure th:replace="~{fragments/chart-bars :: bars(${c}, 'pay-h pay-sum')}"></figure>
                         <details class="as-table">
                             <summary>View as table</summary>
-                            <div class="tbl scroll">
+                            <div class="m1-tbl scroll">
                                 <table>
                                     <thead>
                                         <tr>
@@ -135,7 +135,7 @@
 
             <div class="pair mt">
                 <section class="card" aria-labelledby="bytype-h">
-                    <div class="head">
+                    <div class="m1-head">
                         <div>
                             <h2 id="bytype-h" th:text="${a.payoutTypeTitle}">Payouts by type</h2>
                             <p>Money paid into wallets in this period.</p>
@@ -158,7 +158,7 @@
                 </section>
 
                 <section class="card" aria-labelledby="used-h">
-                    <div class="head">
+                    <div class="m1-head">
                         <div>
                             <h2 id="used-h">Money used</h2>
                             <p th:text="${a.moneyUsedSummary}">Summary</p>
@@ -182,13 +182,13 @@
             </div>
 
             <section class="card mt" aria-labelledby="dorm-h">
-                <div class="head">
+                <div class="m1-head">
                     <div>
                         <h2 id="dorm-h">Dormant wallets</h2>
                         <p>Active wallets with no activity for over 90 days, as of today. The range does not change this list.</p>
                     </div>
                 </div>
-                <div class="tbl flush" th:if="${a.hasDormant}">
+                <div class="m1-tbl flush" th:if="${a.hasDormant}">
                     <table>
                         <thead>
                             <tr>
@@ -208,7 +208,7 @@
                                 <td data-label="Last activity" class="nowrap" th:text="${w.lastActivityText}">21 Jul 2026</td>
                                 <td data-label="Days inactive" class="r num"><span class="chip st-dormant"
                                         th:text="${d.daysText}">132 days</span></td>
-                                <td class="r"><a class="btn sm ghost" th:href="${d.href}"
+                                <td class="r"><a class="m1-btn m1-sm ghost" th:href="${d.href}"
                                         th:attr="aria-label=${d.linkLabel}">View</a></td>
                             </tr>
                         </tbody>

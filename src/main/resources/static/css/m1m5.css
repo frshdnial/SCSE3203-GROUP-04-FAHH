@@ -1,123 +1,27 @@
 /*
- * M1 Wallet + M5 Insights styles. Self-contained: M1/M5 pages load this file instead of etiqa.css.
- * Colours, fonts, radii and card style are copied from etiqa.css so the pages match the rest of the app.
+ * M1 Wallet + M5 Insights styles. Loaded AFTER etiqa.css, which holds the team's general design
+ * (colours, fonts, sidebar, top bar, cards, chips, forms, key-value rows, toast).
+ * This file only has what M1/M5 pages need and etiqa.css does not have.
+ * Classes starting with m1- are M1/M5 versions of a team class that needs a different look here
+ * (m1-btn, m1-head, m1-tbl, m1-filters, m1-btnrow, m1-back, m1-empty, m1-split, ...).
  *
- * Mobile-first breakpoints
- *   base          phone (under 600px): bottom tab bar, one column
- *   600px+        tablet: narrow icon sidebar, two columns where they fit
- *   1025px+       desktop: full sidebar with labels, multi-column
- *   1400px+       large: content max 1360px, centred
+ * Content breakpoints: phone under 600px, tablet 600px+, desktop 1025px+.
  */
 
-/* ============================================================ tokens */
-:root {
-    --yellow: #FFC20E;
-    --yellow-ring: #FFD451;
-    --ink: #26231C;
-    --ink-2: #383328;
-    --muted: #6F6A5C;
-    --bg: #FAF7EE;
-    --card: #fff;
-    --line: #ECE6D3;
-    --ok: #17875B;
-    --ok-soft: #DDF4E8;
-    --warn: #B76E00;
-    --warn-soft: #FFEBC8;
-    --bad: #C93A30;
-    --bad-soft: #FDE0DD;
-    --info: #2A63CF;
-    --info-soft: #DDE8FC;
-    --grey: #6F6A5C;
-    --grey-soft: #EEEBE2;
-    --motor: #2A63CF;
-    --travel: #0E8E9A;
-    --health: #CC3B77;
-    --takaful: #7149D1;
-    --r-lg: 22px;
-    --r-md: 14px;
-    --r-sm: 10px;
-    --tap: 44px;
-    --tabbar: 72px;
-    --gap: clamp(14px, 1.2vw + 8px, 20px);
-}
-
 /* ============================================================ base */
-*,
+
 *::before,
 *::after {
     box-sizing: border-box;
     margin: 0
 }
 
-html {
-    -webkit-text-size-adjust: 100%;
-    text-size-adjust: 100%
-}
-
-body {
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-    background: var(--bg);
-    color: var(--ink);
-    font-size: 15px;
-    line-height: 1.5;
-    min-height: 100vh
-}
-
-h1,
-h2,
-h3,
-.display {
-    font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
-    letter-spacing: -.01em;
-    line-height: 1.2
-}
-
-h1 {
-    font-size: clamp(1.45rem, 1rem + 1.6vw, 1.9rem);
-    font-weight: 700
-}
-
-h2 {
-    font-size: clamp(1.05rem, .95rem + .45vw, 1.25rem);
-    font-weight: 700
-}
-
-h3 {
-    font-size: 1rem;
-    font-weight: 700
-}
-
-img,
-svg,
 video {
     max-width: 100%
 }
 
-button,
-input,
-select,
-textarea {
-    font: inherit;
-    color: inherit
-}
-
-button {
-    cursor: pointer
-}
-
 a {
     color: inherit
-}
-
-small {
-    color: var(--muted);
-    display: block;
-    font-size: 12.5px
-}
-
-:focus-visible {
-    outline: 3px solid var(--ink);
-    outline-offset: 2px
 }
 
 .sprite {
@@ -125,17 +29,6 @@ small {
     width: 0;
     height: 0;
     overflow: hidden
-}
-
-svg.i {
-    width: 20px;
-    height: 20px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    flex: none
 }
 
 .sr-only {
@@ -158,12 +51,13 @@ svg.i {
 }
 
 /* keep values like "RM 14,500.00" or "010203-**-****" on one line */
+
 .nowrap,
 td.num {
     white-space: nowrap
 }
 
-.grow {
+.m1-grow {
     flex: 1;
     min-width: 0
 }
@@ -175,29 +69,10 @@ td.num {
 }
 
 /* ============================================================ colour tones (set --c and --s) */
-.t-ok {
-    --c: var(--ok);
-    --s: var(--ok-soft)
-}
-
-.t-warn {
-    --c: var(--warn);
-    --s: var(--warn-soft)
-}
-
-.t-bad {
-    --c: var(--bad);
-    --s: var(--bad-soft)
-}
-
-.t-info {
-    --c: var(--info);
-    --s: var(--info-soft)
-}
 
 .t-mute {
-    --c: var(--grey);
-    --s: var(--grey-soft)
+    --c: var(--muted);
+    --s: #EEEBE2
 }
 
 .t-ink {
@@ -205,27 +80,8 @@ td.num {
     --s: var(--yellow)
 }
 
-.p-motor {
-    --c: var(--motor);
-    --s: var(--info-soft)
-}
-
-.p-travel {
-    --c: var(--travel);
-    --s: #D9F2F4
-}
-
-.p-health {
-    --c: var(--health);
-    --s: #FBE1EC
-}
-
-.p-takaful {
-    --c: var(--takaful);
-    --s: #ECE4FB
-}
-
 /* chart series colours */
+
 .c1 {
     --c: var(--ink)
 }
@@ -246,88 +102,6 @@ td.num {
     --c: var(--takaful)
 }
 
-/* ============================================================ app shell + group sidebar (phone first) */
-.app {
-    min-height: 100vh
-}
-
-.side {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 30;
-    background: var(--ink);
-    color: #EFEAD9;
-    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
-    border-radius: 18px 18px 0 0;
-    box-shadow: 0 -6px 20px #0003
-}
-
-.side .logo,
-.side .agent {
-    display: none
-}
-
-.nav {
-    display: flex;
-    gap: 2px
-}
-
-.nav a {
-    flex: 1 1 0;
-    min-width: 0;
-    min-height: 56px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    padding: 6px 2px;
-    border-radius: 12px;
-    color: #CFC9B6;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 11px
-}
-
-.nav a span {
-    max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    line-height: 1.2
-}
-
-.nav a:hover {
-    background: var(--ink-2)
-}
-
-.nav a.on {
-    background: var(--yellow);
-    color: var(--ink)
-}
-
-.nav a.soon {
-    display: none
-}
-
-.nav a.out {
-    color: #F2B8B3
-}
-
-.side :focus-visible {
-    outline-color: var(--yellow)
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 0 8px
-}
-
-.logo b,
 .brand b {
     background: var(--yellow);
     color: var(--ink);
@@ -340,63 +114,7 @@ td.num {
     flex: none
 }
 
-.logo span {
-    font-size: 20px;
-    font-weight: 800;
-    color: #fff
-}
-
-.agent {
-    margin-top: auto;
-    background: var(--ink-2);
-    border-radius: var(--r-md);
-    padding: 14px;
-    gap: 12px;
-    align-items: center
-}
-
-.agent .av {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: var(--yellow);
-    color: var(--ink);
-    display: grid;
-    place-items: center;
-    font-weight: 800;
-    flex: none
-}
-
-.agent b {
-    display: block;
-    line-height: 1.3
-}
-
-.agent small {
-    color: #A9A38F
-}
-
-.agent a {
-    color: var(--yellow);
-    font-size: 12px;
-    font-weight: 700
-}
-
-.main {
-    width: 100%;
-    max-width: 1360px;
-    min-width: 0;
-    margin-inline: auto;
-    padding: 18px 16px calc(var(--tabbar) + 32px + env(safe-area-inset-bottom))
-}
-
-/* ============================================================ topbar, footer, public header */
-.top {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    margin-bottom: 20px
-}
+/* ============================================================ public header (logo), topbar text, footer */
 
 .top-text {
     flex: 1;
@@ -414,41 +132,8 @@ td.num {
     flex: none
 }
 
-.ic,
-.me {
-    width: var(--tap);
-    height: var(--tap);
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    position: relative;
+.top-actions a {
     text-decoration: none
-}
-
-.ic {
-    background: var(--card);
-    border: 1px solid var(--line)
-}
-
-.ic:hover {
-    border-color: var(--ink)
-}
-
-.ic .ping {
-    position: absolute;
-    top: 9px;
-    right: 10px;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--bad);
-    border: 2px solid var(--card)
-}
-
-.me {
-    background: var(--ink);
-    color: var(--yellow);
-    font-weight: 800
 }
 
 .foot {
@@ -477,20 +162,13 @@ td.num {
     font-weight: 800
 }
 
-.public-top .btn {
+.public-top .m1-btn {
     width: auto
 }
 
 /* ============================================================ cards and grids */
-.card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: var(--r-lg);
-    padding: clamp(16px, 1.5vw + 10px, 22px);
-    min-width: 0
-}
 
-.head {
+.m1-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -499,93 +177,47 @@ td.num {
     margin-bottom: 14px
 }
 
-.head p {
+.m1-head p {
     color: var(--muted);
     font-size: 13.5px
 }
 
-.sec {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 26px 0 12px
-}
-
 .grid {
     display: grid;
-    gap: var(--gap);
+    gap: clamp(14px, 1.2vw + 8px, 20px);
     grid-template-columns: minmax(0, 1fr)
 }
 
 /* auto-fit columns that never get narrower than 260px (or the screen) */
+
 .cols {
     display: grid;
-    gap: var(--gap);
+    gap: clamp(14px, 1.2vw + 8px, 20px);
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr))
 }
 
 /* hero + details: one column on phones, side by side on desktop */
+
 .duo {
     display: grid;
-    gap: var(--gap);
+    gap: clamp(14px, 1.2vw + 8px, 20px);
     grid-template-columns: minmax(0, 1fr);
     align-items: start
 }
 
 .mt {
-    margin-top: var(--gap)
+    margin-top: clamp(14px, 1.2vw + 8px, 20px)
 }
 
 /* ============================================================ hero (yellow) */
-.hero {
-    background: var(--yellow);
-    border: 0;
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    gap: 18px
-}
 
-.hero::after {
-    content: "";
-    position: absolute;
-    right: -70px;
-    top: -70px;
-    width: 240px;
-    height: 240px;
-    border-radius: 50%;
-    border: 32px solid var(--yellow-ring);
-    opacity: .7;
-    pointer-events: none
-}
-
-.hero>* {
+.hero-top,
+.hero-amount,
+.hero-text,
+.hero-stats,
+.badge-ok {
     position: relative;
     z-index: 1
-}
-
-.hero .lbl {
-    font-weight: 600;
-    opacity: .8
-}
-
-.big {
-    font-family: 'Bricolage Grotesque', sans-serif;
-    font-size: clamp(2rem, 1.4rem + 3vw, 2.9rem);
-    font-weight: 800;
-    line-height: 1.05;
-    overflow-wrap: anywhere
-}
-
-.big small {
-    display: inline;
-    font-size: .45em;
-    font-weight: 700;
-    color: inherit;
-    margin-right: 4px
 }
 
 .hero-stats {
@@ -613,6 +245,7 @@ td.num {
 }
 
 /* ============================================================ KPI tiles */
+
 .kpis {
     display: grid;
     gap: 12px;
@@ -643,20 +276,12 @@ td.num {
 }
 
 .kpi small {
-    margin-top: 2px
+    margin-top: 2px;
+    display: block;
+    font-size: 12.5px
 }
 
 /* ============================================================ chips */
-.chip {
-    display: inline-block;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 3px 10px;
-    border-radius: 99px;
-    background: var(--s, var(--grey-soft));
-    color: var(--c, var(--grey));
-    white-space: nowrap
-}
 
 .st-active {
     --c: var(--ok);
@@ -669,8 +294,8 @@ td.num {
 }
 
 .st-closed {
-    --c: var(--grey);
-    --s: var(--grey-soft)
+    --c: var(--muted);
+    --s: #EEEBE2
 }
 
 .st-dormant {
@@ -679,13 +304,14 @@ td.num {
 }
 
 /* ============================================================ buttons (full width on phones) */
-.btn {
+
+.m1-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
     width: 100%;
-    min-height: var(--tap);
+    min-height: 44px;
     padding: 10px 20px;
     border: 0;
     border-radius: var(--r-md);
@@ -694,135 +320,85 @@ td.num {
     font-weight: 700;
     text-decoration: none;
     text-align: center;
-    transition: background .15s, border-color .15s
+    transition: background .15s, border-color .15s;
+    white-space: nowrap
 }
 
-.btn:hover {
+.m1-btn:hover {
     background: #F5B800
 }
 
-.btn.dark {
+.m1-btn.m1-dark {
     background: var(--ink);
     color: #fff
 }
 
-.btn.dark:hover {
+.m1-btn.m1-dark:hover {
     background: #000
 }
 
-.btn.ghost {
+.m1-btn.ghost {
     background: var(--card);
     border: 1.5px solid var(--line)
 }
 
-.btn.ghost:hover {
+.m1-btn.ghost:hover {
     border-color: var(--ink)
 }
 
-.btn.ok {
+.m1-btn.m1-ok {
     background: var(--ok);
     color: #fff
 }
 
-.btn.bad {
+.m1-btn.m1-bad {
     background: var(--bad);
     color: #fff
 }
 
-.btn.sm {
+.m1-btn.m1-sm {
     padding: 8px 14px;
     font-size: 13.5px
 }
 
-.btn:disabled,
-.btn[aria-disabled="true"] {
+.m1-btn:disabled,
+.m1-btn[aria-disabled="true"] {
     opacity: .45;
     cursor: not-allowed
 }
 
-.btnrow {
+.m1-btnrow {
     display: flex;
     flex-direction: column;
     gap: 10px;
     margin-top: 16px
 }
 
-.link {
-    color: var(--ink);
-    font-weight: 700;
-    font-size: 13.5px;
-    text-decoration: underline;
-    text-decoration-color: var(--yellow);
-    text-decoration-thickness: 3px;
-    text-underline-offset: 3px;
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--tap)
-}
-
-.back {
+.m1-back {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    min-height: var(--tap);
+    min-height: 44px;
     margin-bottom: 8px;
     color: var(--muted);
     font-weight: 600;
     text-decoration: none
 }
 
-.back:hover {
+.m1-back:hover {
     color: var(--ink)
 }
 
 /* ============================================================ forms */
-.f {
-    display: block;
-    margin: 0 0 14px;
-    font-weight: 600
-}
 
-.f input,
-.f select,
-.f textarea {
-    display: block;
-    width: 100%;
-    min-height: 48px;
-    margin-top: 6px;
-    padding: 11px 12px;
-    border: 1.5px solid var(--line);
-    border-radius: var(--r-sm);
-    background: #fff;
-    font-size: 16px;
-    font-weight: 500
-}
-
-.f textarea {
-    min-height: 96px;
-    resize: vertical
-}
-
-.f input:focus,
-.f select:focus,
-.f textarea:focus {
-    outline: none;
-    border-color: var(--ink);
-    box-shadow: 0 0 0 3px var(--yellow-ring)
-}
-
-.f input[readonly] {
-    background: var(--bg);
-    color: var(--muted)
-}
-
-.f .hint {
+.hint {
     font-weight: 500;
     margin-top: 6px
 }
 
-.f.bad input,
-.f.bad select,
-.f.bad textarea {
+:has(> .err:not(:empty)) > input,
+:has(> .err:not(:empty)) > select,
+:has(> .err:not(:empty)) > textarea {
     border-color: var(--bad);
     background: #FFF8F7
 }
@@ -845,37 +421,21 @@ td.num {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr))
 }
 
-.check {
-    display: flex;
-    gap: 10px;
-    align-items: flex-start;
-    margin: 14px 0;
-    font-size: 14px;
-    min-height: var(--tap)
-}
-
-.check input {
-    margin-top: 2px;
-    width: 20px;
-    height: 20px;
-    accent-color: var(--ink);
-    flex: none
-}
-
 /* search + filters: stacked on phones, one row from tablet up */
-.filters {
+
+.m1-filters {
     display: flex;
     flex-direction: column;
     gap: 10px;
     margin-bottom: 16px
 }
 
-.filters .f {
+.m1-filters > div {
     margin: 0
 }
 
-.filters .f input,
-.filters .f select {
+.m1-filters input,
+.m1-filters select {
     margin-top: 0
 }
 
@@ -897,35 +457,13 @@ td.num {
     font-weight: 600
 }
 
-.pills a.on {
+.pills a[aria-current="page"] {
     background: var(--ink);
     border-color: var(--ink);
     color: #fff
 }
 
 /* ============================================================ key-value rows and lists */
-.kv {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 4px 12px;
-    padding: 10px 0;
-    border-bottom: 1px dashed var(--line)
-}
-
-.kv:last-child {
-    border-bottom: 0
-}
-
-.kv span {
-    color: var(--muted)
-}
-
-.kv b {
-    text-align: right;
-    overflow-wrap: anywhere;
-    margin-left: auto
-}
 
 .rows {
     list-style: none;
@@ -950,64 +488,48 @@ td.num {
     border-radius: 12px;
     display: grid;
     place-items: center;
-    background: var(--s, var(--grey-soft));
+    background: var(--s, #EEEBE2);
     color: var(--c, var(--ink));
     flex: none
 }
 
-.rows .t {
+.rows .m1-t {
     flex: 1;
     min-width: 0
 }
 
-.rows .t b {
+.rows .m1-t b {
     display: block;
     overflow-wrap: anywhere
 }
 
-.amt {
+.plus,
+.minus {
     font-weight: 800;
     white-space: nowrap;
     text-align: right
 }
 
-.amt.plus {
+.plus {
     color: var(--ok)
 }
 
-.amt.minus {
+.minus {
     color: var(--ink)
 }
 
 /* ============================================================ tables */
-.tbl {
+
+.m1-tbl {
     padding: 6px 18px;
-    overflow-x: auto
+    overflow-x: auto;
+    position: relative
 }
 
-table {
-    width: 100%;
-    border-collapse: collapse
-}
+/* etiqa.css gives every table a 720px minimum; M1/M5 tables size to their card */
 
-th {
-    text-align: left;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--muted);
-    padding: 12px 8px;
-    border-bottom: 1px solid var(--line);
-    white-space: nowrap
-}
-
-td {
-    padding: 12px 8px;
-    border-bottom: 1px dashed var(--line);
-    vertical-align: middle
-}
-
-tr:last-child td {
-    border-bottom: 0
+.m1-tbl table {
+    min-width: 0
 }
 
 td.r,
@@ -1016,6 +538,7 @@ th.r {
 }
 
 /* ============================================================ timeline */
+
 .timeline {
     list-style: none;
     padding: 0
@@ -1065,6 +588,7 @@ th.r {
 }
 
 /* ============================================================ banners */
+
 .banner {
     display: flex;
     gap: 12px;
@@ -1087,7 +611,8 @@ th.r {
 }
 
 /* ============================================================ empty state, settings rows, pager */
-.empty {
+
+.m1-empty {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1098,7 +623,7 @@ th.r {
     border-radius: var(--r-md)
 }
 
-.empty p {
+.m1-empty p {
     color: var(--muted);
     max-width: 42ch
 }
@@ -1173,7 +698,7 @@ th.r {
     gap: 10px
 }
 
-.pager-btns .btn {
+.pager-btns .m1-btn {
     width: auto;
     flex: 1
 }
@@ -1184,6 +709,7 @@ th.r {
 }
 
 /* ============================================================ dialog (nearly full screen on phones) */
+
 dialog.dlg {
     border: 0;
     padding: 0;
@@ -1226,8 +752,8 @@ dialog.dlg[open] {
 }
 
 .dlg-x {
-    width: var(--tap);
-    height: var(--tap);
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     border: 1px solid var(--line);
     background: var(--card);
@@ -1248,6 +774,7 @@ dialog.dlg[open] {
 }
 
 /* ============================================================ charts (SVG, width 100%) */
+
 .chart svg {
     display: block;
     width: 100%;
@@ -1256,13 +783,14 @@ dialog.dlg[open] {
 
 .chart text {
     font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 11px;
+    font-size: 13px;
     fill: var(--muted)
 }
 
 .chart .gridline {
     stroke: var(--line);
-    stroke-width: 1
+    stroke-width: 1;
+    stroke-dasharray: 3 4
 }
 
 .chart .axis {
@@ -1270,8 +798,8 @@ dialog.dlg[open] {
     stroke-width: 1
 }
 
-.chart .bar {
-    fill: var(--c, var(--ink))
+.chart .pt path {
+    fill: var(--c)
 }
 
 .chart .line {
@@ -1284,10 +812,10 @@ dialog.dlg[open] {
 
 .chart .area {
     fill: var(--c, var(--yellow));
-    opacity: .25
+    opacity: .3
 }
 
-.chart .dot {
+.chart .m1-dot {
     fill: var(--card);
     stroke: var(--c, var(--ink));
     stroke-width: 2
@@ -1299,6 +827,7 @@ dialog.dlg[open] {
 }
 
 /* many bars: scroll sideways inside the card on phones */
+
 .chart-scroll {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch
@@ -1310,26 +839,8 @@ dialog.dlg[open] {
     }
 }
 
-.legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 16px;
-    margin-top: 10px;
-    font-size: 12.5px;
-    font-weight: 600
-}
-
-.legend span::before {
-    content: "";
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    border-radius: 3px;
-    background: var(--c, var(--ink));
-    margin-right: 6px
-}
-
 /* horizontal bars: <svg class="hbar"><rect class="track" width="100%"/><rect class="fill" width="62%"/></svg> */
+
 .hbars {
     list-style: none;
     padding: 0;
@@ -1365,48 +876,25 @@ svg.hbar {
     height: 10px
 }
 
-/* ============================================================ toast */
-.toast {
-    position: fixed;
-    left: 50%;
-    bottom: calc(var(--tabbar) + 16px + env(safe-area-inset-bottom));
-    transform: translate(-50%, 20px);
-    max-width: calc(100% - 32px);
-    background: var(--ink);
-    color: #fff;
-    padding: 12px 20px;
-    border-radius: 99px;
-    font-weight: 600;
-    text-align: center;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity .25s, transform .25s;
-    z-index: 50
-}
-
-.toast.show {
-    opacity: 1;
-    transform: translate(-50%, 0)
-}
-
 /* ============================================================ phone only: tables become stacked cards */
+
 @media (max-width: 599.98px) {
-    .tbl:not(.scroll) {
+    .m1-tbl:not(.scroll) {
         padding: 0;
         background: none;
         border: 0;
         overflow: visible
     }
 
-    .tbl:not(.scroll) table,
-    .tbl:not(.scroll) tbody,
-    .tbl:not(.scroll) tr,
-    .tbl:not(.scroll) td {
+    .m1-tbl:not(.scroll) table,
+    .m1-tbl:not(.scroll) tbody,
+    .m1-tbl:not(.scroll) tr,
+    .m1-tbl:not(.scroll) td {
         display: block;
         width: 100%
     }
 
-    .tbl:not(.scroll) thead {
+    .m1-tbl:not(.scroll) thead {
         position: absolute;
         width: 1px;
         height: 1px;
@@ -1414,7 +902,7 @@ svg.hbar {
         clip: rect(0 0 0 0)
     }
 
-    .tbl:not(.scroll) tbody tr {
+    .m1-tbl:not(.scroll) tbody tr {
         background: var(--card);
         border: 1px solid var(--line);
         border-radius: var(--r-lg);
@@ -1422,7 +910,7 @@ svg.hbar {
         margin-bottom: 12px
     }
 
-    .tbl:not(.scroll) td {
+    .m1-tbl:not(.scroll) td {
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -1433,11 +921,11 @@ svg.hbar {
         overflow-wrap: anywhere
     }
 
-    .tbl:not(.scroll) tr td:last-child {
+    .m1-tbl:not(.scroll) tr td:last-child {
         border-bottom: 0
     }
 
-    .tbl:not(.scroll) td::before {
+    .m1-tbl:not(.scroll) td::before {
         content: attr(data-label);
         color: var(--muted);
         font-size: 12.5px;
@@ -1446,134 +934,48 @@ svg.hbar {
         flex: none
     }
 
-    .tbl:not(.scroll) td:not([data-label])::before,
-    .tbl:not(.scroll) td[colspan]::before {
+    .m1-tbl:not(.scroll) td:not([data-label])::before,
+    .m1-tbl:not(.scroll) td[colspan]::before {
         display: none
     }
 
-    .tbl:not(.scroll) td[colspan] {
+    .m1-tbl:not(.scroll) td[colspan] {
         display: block;
         text-align: center
     }
 
     /* table that keeps its columns and scrolls inside its card */
-    .tbl.scroll table {
+
+    .m1-tbl.scroll table {
         min-width: 560px
     }
 }
 
 /* ============================================================ tablet: 600px and up */
+
 @media (min-width: 600px) {
-    :root {
-        --tabbar: 0px
-    }
-
-    .app {
-        display: grid;
-        grid-template-columns: 76px minmax(0, 1fr)
-    }
-
-    .side {
-        position: sticky;
-        inset: auto;
-        top: 0;
-        height: 100vh;
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
-        padding: 18px 10px;
-        border-radius: 0;
-        box-shadow: none;
-        z-index: 20
-    }
-
-    .side .logo {
-        display: flex;
-        justify-content: center;
-        padding: 0
-    }
-
-    .side .logo span {
-        display: none
-    }
-
-    .nav {
-        flex-direction: column;
-        gap: 4px
-    }
-
-    .nav a {
-        flex: none;
-        position: relative;
-        min-height: 48px;
-        padding: 12px 0
-    }
-
-    .nav a.soon {
-        display: flex;
-        opacity: .4;
-        pointer-events: none
-    }
-
     /* labels become tooltips beside the icon */
-    .nav a span {
-        position: absolute;
-        left: calc(100% + 12px);
-        top: 50%;
-        transform: translateY(-50%);
-        max-width: none;
-        padding: 6px 10px;
-        border-radius: 8px;
-        background: var(--ink);
-        color: #fff;
-        font-size: 12.5px;
-        box-shadow: 0 4px 14px #0003;
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity .15s;
-        z-index: 40
-    }
-
-    .nav a:hover span,
-    .nav a:focus-visible span {
-        opacity: 1
-    }
-
-    .side .agent {
-        display: flex;
-        justify-content: center;
-        padding: 0;
-        background: none
-    }
-
-    .side .agent>div:not(.av) {
-        display: none
-    }
-
-    .main {
-        padding: 24px 24px 48px
-    }
 
     .kpis {
         grid-template-columns: repeat(2, minmax(0, 1fr))
     }
 
-    .btn {
+    .m1-btn {
         width: auto
     }
 
-    .btnrow {
+    .m1-btnrow {
         flex-direction: row;
         flex-wrap: wrap
     }
 
-    .filters {
+    .m1-filters {
         flex-direction: row;
         flex-wrap: wrap;
         align-items: flex-end
     }
 
-    .filters .f {
+    .m1-filters > div {
         flex: 1 1 200px
     }
 
@@ -1583,7 +985,7 @@ svg.hbar {
         justify-content: space-between
     }
 
-    .pager-btns .btn {
+    .pager-btns .m1-btn {
         flex: none
     }
 
@@ -1592,80 +994,14 @@ svg.hbar {
         justify-content: flex-end
     }
 
-    .toast {
-        bottom: 24px
-    }
-
     .public-top {
         padding: 18px 24px
     }
 }
 
 /* ============================================================ desktop: over 1024px */
+
 @media (min-width: 1025px) {
-    body {
-        font-size: 14.5px
-    }
-
-    .app {
-        grid-template-columns: 240px minmax(0, 1fr)
-    }
-
-    .side {
-        padding: 24px 16px;
-        gap: 28px
-    }
-
-    .side .logo {
-        justify-content: flex-start;
-        padding: 0 8px
-    }
-
-    .side .logo span {
-        display: inline
-    }
-
-    .nav a {
-        flex-direction: row;
-        justify-content: flex-start;
-        gap: 12px;
-        min-height: 44px;
-        padding: 11px 12px;
-        font-size: 14px
-    }
-
-    .nav a span {
-        position: static;
-        transform: none;
-        padding: 0;
-        background: none;
-        color: inherit;
-        font-size: inherit;
-        box-shadow: none;
-        opacity: 1;
-        overflow: hidden;
-        text-overflow: ellipsis
-    }
-
-    .nav a.out {
-        display: none
-    }
-
-    .side .agent {
-        justify-content: flex-start;
-        padding: 14px;
-        background: var(--ink-2)
-    }
-
-    .side .agent>div:not(.av) {
-        display: block;
-        min-width: 0
-    }
-
-    .main {
-        padding: 28px 34px 60px
-    }
-
     .duo {
         grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr)
     }
@@ -1673,29 +1009,11 @@ svg.hbar {
     .kpis {
         grid-template-columns: repeat(auto-fit, minmax(200px, 1fr))
     }
-
-    .f input,
-    .f select,
-    .f textarea {
-        font-size: 15px
-    }
-}
-
-/* ============================================================ large screens */
-@media (min-width: 1400px) {
-    .app {
-        grid-template-columns: 260px minmax(0, 1fr)
-    }
-
-    .main {
-        padding: 32px 48px 72px
-    }
 }
 
 /* ============================================================ motion */
-@media (prefers-reduced-motion: reduce) {
 
-    *,
+@media (prefers-reduced-motion: reduce) {
     *::before,
     *::after {
         animation-duration: .01ms !important;
@@ -1706,6 +1024,7 @@ svg.hbar {
 }
 
 /* ============================================================ public pages (no sidebar): register, forgot PIN */
+
 .pub {
     width: 100%;
     max-width: 1120px;
@@ -1743,6 +1062,7 @@ section.pub-narrow {
 }
 
 /* form sections */
+
 .fs {
     border: 0;
     padding: 0;
@@ -1751,6 +1071,7 @@ section.pub-narrow {
 }
 
 /* float takes the legend out of the fieldset border, so the divider line runs above it */
+
 .fs legend {
     float: left;
     width: 100%;
@@ -1770,17 +1091,8 @@ section.pub-narrow {
     padding-top: 18px
 }
 
-.f label {
-    display: block
-}
-
-.f .check {
-    display: flex;
-    margin: 4px 0 0;
-    font-weight: 500
-}
-
 /* success badge */
+
 .badge-ok {
     width: 56px;
     height: 56px;
@@ -1791,13 +1103,14 @@ section.pub-narrow {
     place-items: center
 }
 
-.badge-ok svg.i {
+.badge-ok svg {
     width: 28px;
     height: 28px;
     stroke-width: 2.4
 }
 
 /* numbered steps */
+
 .numsteps {
     list-style: none;
     padding: 0;
@@ -1855,6 +1168,7 @@ section.pub-narrow {
 }
 
 /* ============================================================ My Wallet: sub-menu tabs, hero, action tiles */
+
 .wtabs {
     margin-bottom: 18px
 }
@@ -1873,11 +1187,12 @@ section.pub-narrow {
     flex-wrap: wrap
 }
 
-.hero .chip {
+.hero-top > span {
     background: var(--card)
 }
 
 /* 2 per row on phones, 4 per row from tablet up */
+
 .tiles {
     display: grid;
     gap: 12px;
@@ -1926,6 +1241,7 @@ a.tile[href]:hover {
 }
 
 /* coming-soon placeholder */
+
 .soon-card {
     max-width: 720px
 }
@@ -1951,6 +1267,7 @@ a.tile[href]:hover {
 }
 
 /* phones: tab row scrolls sideways instead of wrapping */
+
 @media (max-width: 599.98px) {
     .wtabs {
         flex-wrap: nowrap;
@@ -1978,6 +1295,7 @@ a.tile[href]:hover {
 }
 
 /* phones: transaction rows put the amount beside the title and let the description use the full width */
+
 @media (max-width: 599.98px) {
     .rows li {
         display: grid;
@@ -1991,45 +1309,48 @@ a.tile[href]:hover {
         grid-row: 1 / span 2
     }
 
-    .rows li .t {
+    .rows li .m1-t {
         display: contents
     }
 
-    .rows li .t b {
+    .rows li .m1-t b {
         grid-column: 2;
         grid-row: 1
     }
 
-    .rows li .t small {
+    .rows li .m1-t small {
         grid-column: 2 / -1;
         grid-row: 2
     }
 
-    .rows li .amt {
+    .rows li .plus,
+    .rows li .minus {
         grid-column: 3;
         grid-row: 1
     }
 }
 
 /* ============================================================ admin wallet directory + detail */
-/* the hidden attribute must win over display rules such as .btn { display: inline-flex } */
+
+/* the hidden attribute must win over display rules such as .m1-btn { display: inline-flex } */
+
 [hidden] {
     display: none !important
 }
 
-.btn.ghost.danger {
+.m1-btn.ghost.danger {
     color: var(--bad)
 }
 
-.btn.ghost.danger:hover {
+.m1-btn.ghost.danger:hover {
     border-color: var(--bad)
 }
 
-.btn.ghost.okay {
+.m1-btn.ghost.okay {
     color: var(--ok)
 }
 
-.btn.ghost.okay:hover {
+.m1-btn.ghost.okay:hover {
     border-color: var(--ok)
 }
 
@@ -2057,18 +1378,19 @@ td small {
 }
 
 /* table that sits inside a card with a heading */
-.tbl.flush {
+
+.m1-tbl.flush {
     padding: 0;
     border: 0;
     border-radius: 0
 }
 
 @media (max-width: 599.98px) {
-    .actions .btn {
+    .actions .m1-btn {
         flex: 1
     }
 
-    .tbl.flush tbody tr {
+    .m1-tbl.flush tbody tr {
         border: 0;
         border-bottom: 1px dashed var(--line);
         border-radius: 0;
@@ -2076,13 +1398,9 @@ td small {
         margin: 0
     }
 
-    .tbl.flush tbody tr:last-child {
+    .m1-tbl.flush tbody tr:last-child {
         border-bottom: 0
     }
-}
-
-.btn {
-    white-space: nowrap
 }
 
 .dlg-body p {
@@ -2090,15 +1408,17 @@ td small {
 }
 
 /* phones: row buttons share the full card width */
+
 @media (max-width: 599.98px) {
-    .tbl:not(.scroll) td .actions {
+    .m1-tbl:not(.scroll) td .actions {
         flex: 1;
         justify-content: stretch
     }
 }
 
 /* ============================================================ officer wallet lookup */
-.lookup .head {
+
+.lookup .m1-head {
     align-items: flex-start
 }
 
@@ -2114,7 +1434,7 @@ td small {
     border-left: 5px solid var(--c)
 }
 
-.verdict svg.i {
+.verdict svg {
     width: 24px;
     height: 24px;
     stroke-width: 2.4;
@@ -2186,7 +1506,9 @@ td small {
 }
 
 /* ============================================================ M5 Insights */
+
 /* one colour per kind of money, the same in KPIs, legends and charts (checked for colour-blind readers) */
+
 .s-in {
     --c: #0E8E9A
 }
@@ -2215,30 +1537,13 @@ td small {
     --c: var(--ink)
 }
 
-.kpi small {
-    display: block;
-    font-size: 12.5px
-}
-
 .chart {
     margin: 0
-}
-
-.chart text {
-    font-size: 13px
 }
 
 .chart .ylab {
     font-size: 12px;
     font-variant-numeric: tabular-nums
-}
-
-.chart .gridline {
-    stroke-dasharray: 3 4
-}
-
-.chart .area {
-    opacity: .3
 }
 
 .chart .hit {
@@ -2249,21 +1554,17 @@ td small {
     fill: var(--bg)
 }
 
-.chart .pt:hover .dot {
+.chart .pt:hover .m1-dot {
     fill: var(--c)
 }
 
-.chart .bar {
-    fill: var(--c)
-}
-
-.chart.split svg {
+.chart.m1-split svg {
     height: 28px;
     border-radius: 8px;
     background: var(--line)
 }
 
-.split .seg {
+.m1-split .seg {
     fill: var(--c)
 }
 
@@ -2289,10 +1590,7 @@ td small {
 }
 
 .split-legend li span {
-    font-weight: 600
-}
-
-.split-legend li span {
+    font-weight: 600;
     grid-column: 2 / -1
 }
 
@@ -2330,19 +1628,19 @@ td small {
     cursor: pointer;
     font-weight: 700;
     font-size: 14px;
-    min-height: var(--tap);
+    min-height: 44px;
     display: flex;
     align-items: center;
     width: fit-content
 }
 
 .as-table summary:focus-visible {
-    outline: 3px solid var(--yellow-ring);
+    outline: 3px solid #FFD451;
     outline-offset: 2px;
     border-radius: 6px
 }
 
-.as-table .tbl {
+.as-table .m1-tbl {
     padding: 0
 }
 
@@ -2355,7 +1653,7 @@ td small {
 
 .pair {
     display: grid;
-    gap: var(--gap);
+    gap: clamp(14px, 1.2vw + 8px, 20px);
     grid-template-columns: minmax(0, 1fr)
 }
 
@@ -2378,7 +1676,7 @@ td small {
     flex: none
 }
 
-.txtype .bub svg.i {
+.txtype .bub svg {
     width: 18px;
     height: 18px
 }
@@ -2392,16 +1690,16 @@ td small {
         font-size: 15px
     }
 
-    .tbl.history tbody tr {
+    .m1-tbl.history tbody tr {
         border-bottom: 2px solid var(--line);
         padding: 8px 0
     }
 
-    .tbl.history td {
+    .m1-tbl.history td {
         padding: 7px 0
     }
 
-    .tbl.history td:first-child {
+    .m1-tbl.history td:first-child {
         font-weight: 700
     }
 }
@@ -2410,13 +1708,10 @@ td small {
     .pair {
         grid-template-columns: repeat(2, minmax(0, 1fr))
     }
-
-    .kpis.k5 {
-        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr))
-    }
 }
 
 /* ---------- admin analytics ---------- */
+
 .filters-hint {
     flex-basis: 100%;
     color: var(--muted)
@@ -2432,12 +1727,13 @@ td small {
 }
 
 /* ---------- error page ---------- */
+
 .errorbox {
     margin-top: clamp(16px, 6vh, 64px);
     text-align: center
 }
 
-.errorbox .empty b {
+.errorbox .m1-empty b {
     font-size: clamp(20px, 3vw, 26px)
 }
 
@@ -2446,16 +1742,14 @@ td small {
     margin-top: 4px
 }
 
-.errorbox .btnrow {
+.errorbox .m1-btnrow {
     justify-content: center
 }
 
 /* keeps .sr-only labels inside a sideways-scrolling table, so they never widen the page */
-.tbl {
-    position: relative
-}
 
 /* wide tablets and small laptops (900-1024px): charts side by side, KPIs 3 per row */
+
 @media (min-width: 900px) {
     .pair {
         grid-template-columns: repeat(2, minmax(0, 1fr))

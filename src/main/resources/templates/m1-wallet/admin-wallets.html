@@ -13,8 +13,8 @@
                 th:replace="~{fragments/m1m5 :: topbar('Wallet directory', 'Find any customer wallet, check its activity, and freeze or reactivate it.')}">
             </header>
 
-            <form class="filters" method="get" action="/admin/wallets" role="search">
-                <div class="f grow">
+            <form class="m1-filters" method="get" action="/admin/wallets" role="search">
+                <div class="f m1-grow">
                     <label for="q" class="sr-only">Search wallets</label>
                     <input id="q" name="q" type="search" th:value="${d.query}"
                         placeholder="Search by name, NRIC or wallet ID" autocomplete="off">
@@ -26,10 +26,10 @@
                             th:selected="${f.selected}">All (16)</option>
                     </select>
                 </div>
-                <button class="btn dark" type="submit"><svg class="i" aria-hidden="true">
+                <button class="m1-btn m1-dark" type="submit"><svg class="i" aria-hidden="true">
                         <use href="#search" />
                     </svg>Search</button>
-                <a class="btn ghost" href="/admin/wallets" th:if="${d.filtered}">Clear</a>
+                <a class="m1-btn ghost" href="/admin/wallets" th:if="${d.filtered}">Clear</a>
             </form>
 
             <p class="result-line" role="status" th:text="${d.resultLine}">16 wallets</p>
@@ -42,7 +42,7 @@
                 </div>
             </th:block>
 
-            <div class="card tbl" th:unless="${d.empty}">
+            <div class="card m1-tbl" th:unless="${d.empty}">
                 <table>
                     <thead>
                         <tr>
@@ -74,10 +74,10 @@
                             </td>
                             <td>
                                 <div class="actions">
-                                    <a class="btn sm ghost" th:href="${r.href}"
+                                    <a class="m1-btn m1-sm ghost" th:href="${r.href}"
                                         th:aria-label="'View wallet ' + ${w.id}">View</a>
                                     <button type="button" th:if="${r.hasAction()}"
-                                        th:class="${r.action.smallButtonClass}" data-status-toggle
+                                        th:class="${#strings.replace(r.action.smallButtonClass, 'btn sm', 'm1-btn m1-sm')}" data-status-toggle
                                         th:attr="data-action=${r.action.key},data-wallet=${w.id},data-name=${w.customerName}"
                                         th:text="${r.action.label}">Freeze</button>
                                     <span class="muted nowrap" th:unless="${r.hasAction()}">No actions</span>

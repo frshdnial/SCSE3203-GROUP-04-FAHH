@@ -12,12 +12,12 @@
             <header th:replace="~{fragments/m1m5 :: topbar('Profile', 'Choose a detail to change it.')}"></header>
 
             <div class="narrow">
-                <a class="back" href="/settings"><svg class="i" aria-hidden="true">
+                <a class="m1-back" href="/settings"><svg class="i" aria-hidden="true">
                         <use href="#arrow-left" />
                     </svg>Settings</a>
 
                 <section class="card" aria-labelledby="profile-h">
-                    <div class="head">
+                    <div class="m1-head">
                         <div>
                             <h2 id="profile-h">Your details</h2>
                             <p th:text="${p.intro}">These details belong to eWallet W001.</p>

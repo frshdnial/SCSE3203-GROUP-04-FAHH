@@ -25,7 +25,7 @@
                 <rect class="hit" y="0" th:attr="x=${p.hitXText},width=${p.hitWidthText},height=${lc.heightText}">
                     <title th:text="${p.title}">Nov 2026: RM 4,224.05</title>
                 </rect>
-                <circle class="dot s-ink" r="4.5" th:attr="cx=${p.xText},cy=${p.yText}" />
+                <circle class="m1-dot s-ink" r="4.5" th:attr="cx=${p.xText},cy=${p.yText}" />
                 <text text-anchor="middle" th:attr="x=${p.xText},y=${lc.monthLabelYText}" th:text="${p.item.shortLabel}">Nov</text>
             </g>
             <text class="val" th:attr="x=${lc.last.xText},y=${lc.lastLabelYText},text-anchor=${lc.lastLabelAnchor}"

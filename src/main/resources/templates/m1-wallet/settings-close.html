@@ -12,12 +12,12 @@
             <header th:replace="~{fragments/m1m5 :: topbar('Close wallet', 'A wallet can only be closed when it is empty.')}"></header>
 
             <div class="narrow">
-                <a class="back" href="/settings/account"><svg class="i" aria-hidden="true">
+                <a class="m1-back" href="/settings/account"><svg class="i" aria-hidden="true">
                         <use href="#arrow-left" />
                     </svg>Wallet account</a>
 
                 <section class="card" aria-labelledby="cl-h">
-                    <div class="head">
+                    <div class="m1-head">
                         <h2 id="cl-h" th:text="'eWallet ' + ${w.id}">eWallet W001</h2>
                         <span class="chip" th:classappend="${w.statusClass}" th:text="${w.statusLabel}">Active</span>
                     </div>
@@ -44,9 +44,9 @@
                                 <p class="muted">A closed wallet cannot be opened again.</p>
                             </li>
                         </ol>
-                        <div class="btnrow">
-                            <button class="btn bad" type="button" data-open="closeDlg">Close wallet</button>
-                            <a class="btn ghost" href="/settings/account">Keep my wallet</a>
+                        <div class="m1-btnrow">
+                            <button class="m1-btn m1-bad" type="button" data-open="closeDlg">Close wallet</button>
+                            <a class="m1-btn ghost" href="/settings/account">Keep my wallet</a>
                         </div>
                     </th:block>
 
@@ -59,10 +59,10 @@
                                 <p th:text="${c.blockedText}">Withdraw or donate it first.</p>
                             </div>
                         </div>
-                        <div class="btnrow">
-                            <a class="btn dark" href="/customer/wallet/withdraw" th:if="${c.showWithdraw}">Withdraw to my
+                        <div class="m1-btnrow">
+                            <a class="m1-btn m1-dark" href="/customer/wallet/withdraw" th:if="${c.showWithdraw}">Withdraw to my
                                 bank</a>
-                            <a class="btn ghost" href="/settings/account/close?balance=0" th:if="${w.active}">See it at RM
+                            <a class="m1-btn ghost" href="/settings/account/close?balance=0" th:if="${w.active}">See it at RM
                                 0.00 (demo)</a>
                         </div>
                     </th:block>
@@ -95,8 +95,8 @@
                 </div>
             </div>
             <div class="dlg-foot">
-                <button type="button" class="btn ghost" data-close>Keep my wallet</button>
-                <button type="submit" class="btn bad">Close wallet</button>
+                <button type="button" class="m1-btn ghost" data-close>Keep my wallet</button>
+                <button type="submit" class="m1-btn m1-bad">Close wallet</button>
             </div>
         </form>
     </dialog>

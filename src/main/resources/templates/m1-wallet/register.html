@@ -126,7 +126,7 @@
                         <small class="err" id="terms-err" th:text="${result.error('terms')}"></small>
                     </div>
 
-                    <button class="btn dark" type="submit">Open my wallet</button>
+                    <button class="m1-btn m1-dark" type="submit">Open my wallet</button>
                 </form>
 
                 <aside class="stack">
@@ -135,23 +135,23 @@
                         <ul class="rows">
                             <li><span class="bub t-info"><svg class="i" aria-hidden="true">
                                         <use href="#card" />
-                                    </svg></span><span class="t"><b>Your MyKad</b><small>Name and NRIC must match it
+                                    </svg></span><span class="m1-t"><b>Your MyKad</b><small>Name and NRIC must match it
                                         exactly.</small></span></li>
                             <li><span class="bub t-ok"><svg class="i" aria-hidden="true">
                                         <use href="#bell" />
-                                    </svg></span><span class="t"><b>A Malaysian mobile number</b><small>We send payout
+                                    </svg></span><span class="m1-t"><b>A Malaysian mobile number</b><small>We send payout
                                         alerts and PIN reset codes here.</small></span></li>
                             <li><span class="bub t-warn"><svg class="i" aria-hidden="true">
                                         <use href="#lock" />
-                                    </svg></span><span class="t"><b>A 6-digit PIN</b><small>You use it to sign in and to
+                                    </svg></span><span class="m1-t"><b>A 6-digit PIN</b><small>You use it to sign in and to
                                         approve withdrawals.</small></span></li>
                         </ul>
                     </div>
                     <div class="card">
                         <h2>Already have a wallet?</h2>
                         <p class="muted">Sign in with your email and PIN.</p>
-                        <div class="btnrow">
-                            <a class="btn ghost" href="/login">Log in</a>
+                        <div class="m1-btnrow">
+                            <a class="m1-btn ghost" href="/login">Log in</a>
                             <a class="link" href="/login/forgot">Forgot PIN?</a>
                         </div>
                     </div>
@@ -164,19 +164,19 @@
                 <span class="badge-ok"><svg class="i" aria-hidden="true">
                         <use href="#check" />
                     </svg></span>
-                <div>
+                <div class="hero-text">
                     <h1 th:text="'Wallet ' + ${w.id} + ' created'">Wallet W017 created</h1>
                     <p th:text="'Welcome, ' + ${w.customerName} + '. Your wallet is ready to receive payouts.'">
                         Welcome.</p>
                 </div>
-                <div>
+                <div class="hero-text">
                     <p class="lbl">Starting balance</p>
                     <div class="big num" th:text="${w.balanceText}">RM 0.00</div>
                 </div>
             </div>
 
             <div class="card mt">
-                <div class="head">
+                <div class="m1-head">
                     <h2>Wallet details</h2><span class="chip" th:classappend="${w.statusClass}"
                         th:text="${w.statusLabel}">Active</span>
                 </div>
@@ -198,9 +198,9 @@
                 </div>
             </div>
 
-            <div class="btnrow">
-                <a class="btn dark" href="/login">Go to log in</a>
-                <a class="btn ghost" href="/register">Open another wallet</a>
+            <div class="m1-btnrow">
+                <a class="m1-btn m1-dark" href="/login">Go to log in</a>
+                <a class="m1-btn ghost" href="/register">Open another wallet</a>
             </div>
         </section>
 

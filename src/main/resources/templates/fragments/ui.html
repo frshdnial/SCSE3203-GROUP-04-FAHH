@@ -13,7 +13,7 @@
 
 <body>
 
-    <div th:fragment="empty(icon, title, text)" class="empty">
+    <div th:fragment="empty(icon, title, text)" class="m1-empty">
         <span class="empty-ic"><svg class="i" aria-hidden="true">
                 <use th:href="'#' + ${icon}" />
             </svg></span>
@@ -34,9 +34,9 @@
     <nav th:fragment="pager(p)" class="pager" aria-label="Pages" th:if="${p.isMultiPage()}">
         <span class="pager-sum" th:text="${p.summary}">Showing 1-10 of 16</span>
         <div class="pager-btns">
-            <a class="btn ghost sm" th:if="${p.hasPrev()}" th:href="${p.prevHref}" rel="prev">Previous</a>
+            <a class="m1-btn ghost m1-sm" th:if="${p.hasPrev()}" th:href="${p.prevHref}" rel="prev">Previous</a>
             <span class="pager-page" th:text="${p.pageLabel}">Page 1 of 2</span>
-            <a class="btn ghost sm" th:if="${p.hasNext()}" th:href="${p.nextHref}" rel="next">Next</a>
+            <a class="m1-btn ghost m1-sm" th:if="${p.hasNext()}" th:href="${p.nextHref}" rel="next">Next</a>
         </div>
     </nav>
 
@@ -66,9 +66,9 @@
                 </div>
             </div>
             <div class="dlg-foot">
-                <button type="button" class="btn ghost" data-close>Cancel</button>
-                <button type="submit" class="btn bad" data-when="freeze">Freeze wallet</button>
-                <button type="submit" class="btn ok" data-when="reactivate" hidden>Reactivate wallet</button>
+                <button type="button" class="m1-btn ghost" data-close>Cancel</button>
+                <button type="submit" class="m1-btn m1-bad" data-when="freeze">Freeze wallet</button>
+                <button type="submit" class="m1-btn m1-ok" data-when="reactivate" hidden>Reactivate wallet</button>
             </div>
         </form>
     </dialog>

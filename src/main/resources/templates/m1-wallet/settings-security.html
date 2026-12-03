@@ -12,12 +12,12 @@
             <header th:replace="~{fragments/m1m5 :: topbar('Security', 'Change the 6-digit PIN you use to sign in.')}"></header>
 
             <div class="narrow">
-                <a class="back" href="/settings"><svg class="i" aria-hidden="true">
+                <a class="m1-back" href="/settings"><svg class="i" aria-hidden="true">
                         <use href="#arrow-left" />
                     </svg>Settings</a>
 
                 <form class="card" method="post" action="/settings/security" data-check novalidate>
-                    <div class="head">
+                    <div class="m1-head">
                         <h2>Change PIN</h2>
                     </div>
 
@@ -46,9 +46,9 @@
                         </div>
                     </div>
 
-                    <div class="btnrow">
-                        <button class="btn dark" type="submit">Change PIN</button>
-                        <a class="btn ghost" href="/settings">Cancel</a>
+                    <div class="m1-btnrow">
+                        <button class="m1-btn m1-dark" type="submit">Change PIN</button>
+                        <a class="m1-btn ghost" href="/settings">Cancel</a>
                     </div>
                 </form>
 

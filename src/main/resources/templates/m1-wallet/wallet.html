@@ -40,7 +40,7 @@
                             <p class="lbl">Available balance</p>
                             <span class="chip" th:classappend="${w.statusClass}" th:text="${w.statusLabel}">Active</span>
                         </div>
-                        <div class="big num"><small>RM</small><span th:text="${w.balanceAmountText}">4,224.05</span>
+                        <div class="big num hero-amount"><small>RM</small><span th:text="${w.balanceAmountText}">4,224.05</span>
                         </div>
                         <div class="hero-stats">
                             <div class="hero-stat"><b class="num" th:text="${w.totalReceivedText}">RM 18,524.05</b><span>Total
@@ -65,7 +65,7 @@
                 </div>
 
                 <div class="card">
-                    <div class="head">
+                    <div class="m1-head">
                         <h2>Wallet details</h2>
                         <span class="chip" th:classappend="${w.statusClass}" th:text="${w.statusLabel}">Active</span>
                     </div>
@@ -80,7 +80,7 @@
             </section>
 
             <section class="card mt" aria-labelledby="recent-h">
-                <div class="head">
+                <div class="m1-head">
                     <div>
                         <h2 id="recent-h">Recent activity</h2>
                         <p>Your last 5 transactions. Money in is green.</p>
@@ -92,7 +92,7 @@
                         <span class="bub" th:classappend="${t.tone}"><svg class="i" aria-hidden="true">
                                 <use th:href="'#' + ${t.icon}" />
                             </svg></span>
-                        <span class="t"><b th:text="${t.title}">Medical claim</b><small th:text="${t.metaText}">Detail -
+                        <span class="m1-t"><b th:text="${t.title}">Medical claim</b><small th:text="${t.metaText}">Detail -
                                 date</small></span>
                         <span th:class="${t.amountClass}" th:text="${t.signedAmountText}">+ RM 2,500.00</span>
                     </li>

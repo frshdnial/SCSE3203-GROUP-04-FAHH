@@ -11,8 +11,8 @@
         <div class="card errorbox">
             <div th:replace="~{fragments/ui :: empty(${errorIcon}, ${errorTitle}, ${errorText})}"></div>
             <p class="muted errorcode" th:text="${errorCode}">Error 404</p>
-            <div class="btnrow">
-                <a class="btn dark" href="/login">Go to sign in</a>
+            <div class="m1-btnrow">
+                <a class="m1-btn m1-dark" href="/login">Go to sign in</a>
             </div>
         </div>
 

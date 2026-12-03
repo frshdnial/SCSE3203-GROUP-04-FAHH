@@ -22,14 +22,14 @@
                 </div>
             </div>
 
-            <form class="filters" method="get" action="/officer/wallet-lookup" role="search">
-                <div class="f grow">
+            <form class="m1-filters" method="get" action="/officer/wallet-lookup" role="search">
+                <div class="f m1-grow">
                     <label for="q" class="sr-only">Customer name, NRIC or wallet ID</label>
                     <input id="q" name="q" type="search" th:value="${l.query}" minlength="3"
                         placeholder="Customer name, NRIC or wallet ID" autocomplete="off" aria-describedby="q-hint">
                     <small class="hint" id="q-hint">At least 3 characters.</small>
                 </div>
-                <button class="btn dark" type="submit"><svg class="i" aria-hidden="true">
+                <button class="m1-btn m1-dark" type="submit"><svg class="i" aria-hidden="true">
                         <use href="#search" />
                     </svg>Check wallet</button>
             </form>
@@ -65,7 +65,7 @@
                 <p class="result-line" role="status" th:text="${l.resultLine}">2 wallets found</p>
                 <section class="cols">
                     <article class="card lookup" th:each="r : ${l.rows}" th:with="w=${r.wallet}">
-                        <div class="head">
+                        <div class="m1-head">
                             <div>
                                 <h2 th:text="${w.customerName}">Nur Aisyah binti Rahman</h2>
                                 <small th:text="'NRIC ' + ${w.maskedNric}">NRIC 010203-**-****</small>

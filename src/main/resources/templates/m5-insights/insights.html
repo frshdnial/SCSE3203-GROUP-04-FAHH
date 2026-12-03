@@ -20,13 +20,13 @@
             </section>
 
             <section class="card mt" aria-labelledby="split-h">
-                <div class="head">
+                <div class="m1-head">
                     <div>
                         <h2 id="split-h">Where your money went</h2>
                         <p id="split-sum" th:text="${i.splitSummary}">Summary</p>
                     </div>
                 </div>
-                <figure class="chart split">
+                <figure class="chart m1-split">
                     <svg viewBox="0 0 1000 28" preserveAspectRatio="none" role="img" aria-labelledby="split-h split-sum">
                         <th:block th:each="s : ${i.split}">
                             <rect th:if="${s.visible}" th:class="${s.barClass}" th:attr="x=${s.xText},width=${s.widthText}"
@@ -41,7 +41,7 @@
                 </figure>
                 <details class="as-table">
                     <summary>View as table</summary>
-                    <div class="tbl scroll">
+                    <div class="m1-tbl scroll">
                         <table>
                             <thead>
                                 <tr>
@@ -64,7 +64,7 @@
 
             <div class="pair mt">
                 <section class="card" aria-labelledby="bal-h" th:with="c=${i.balanceChart}">
-                    <div class="head">
+                    <div class="m1-head">
                         <div>
                             <h2 id="bal-h">Balance at month end</h2>
                             <p id="bal-sum" th:text="${c.summary}">Summary</p>
@@ -73,7 +73,7 @@
                     <figure th:replace="~{fragments/chart-line :: line(${c}, 'bal-h bal-sum')}"></figure>
                     <details class="as-table">
                         <summary>View as table</summary>
-                        <div class="tbl scroll">
+                        <div class="m1-tbl scroll">
                             <table>
                                 <thead>
                                     <tr>
@@ -93,7 +93,7 @@
                 </section>
 
                 <section class="card" aria-labelledby="flow-h" th:with="c=${i.flowChart}">
-                    <div class="head">
+                    <div class="m1-head">
                         <div>
                             <h2 id="flow-h">Received and used each month</h2>
                             <p id="flow-sum" th:text="${c.summary}">Summary</p>
@@ -106,7 +106,7 @@
                     <figure th:replace="~{fragments/chart-bars :: bars(${c}, 'flow-h flow-sum')}"></figure>
                     <details class="as-table">
                         <summary>View as table</summary>
-                        <div class="tbl scroll">
+                        <div class="m1-tbl scroll">
                             <table>
                                 <thead>
                                     <tr>
@@ -131,10 +131,10 @@
             </div>
 
             <section class="card mt" aria-labelledby="hist-h" th:with="f=${i.filter}">
-                <div class="head">
+                <div class="m1-head">
                     <h2 id="hist-h">Transaction history</h2>
                 </div>
-                <form class="filters" method="get" action="/customer/insights#hist-h">
+                <form class="m1-filters" method="get" action="/customer/insights#hist-h">
                     <div class="f">
                         <label for="type">Type</label>
                         <select id="type" name="type">
@@ -152,10 +152,10 @@
                         <input id="to" name="to" type="date" th:value="${f.toValue}"
                             th:attr="min=${i.minDate},max=${i.maxDate}">
                     </div>
-                    <button class="btn dark" type="submit"><svg class="i" aria-hidden="true">
+                    <button class="m1-btn m1-dark" type="submit"><svg class="i" aria-hidden="true">
                             <use href="#sliders" />
                         </svg>Apply</button>
-                    <a class="btn ghost" href="/customer/insights#hist-h" th:if="${f.active}">Clear</a>
+                    <a class="m1-btn ghost" href="/customer/insights#hist-h" th:if="${f.active}">Clear</a>
                 </form>
 
                 <div class="banner t-info" th:if="${f.swapped}" role="status">
@@ -167,7 +167,7 @@
 
                 <p class="result-line" role="status" th:text="${i.resultLine}">15 of 15 transactions</p>
 
-                <div class="tbl flush history" th:if="${i.hasRows()}">
+                <div class="m1-tbl flush history" th:if="${i.hasRows()}">
                     <table>
                         <thead>
                             <tr>

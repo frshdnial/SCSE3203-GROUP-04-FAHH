@@ -12,12 +12,12 @@
             <header th:replace="~{fragments/m1m5 :: topbar('Wallet account', 'The status of your Etiqa+ eWallet.')}"></header>
 
             <div class="narrow">
-                <a class="back" href="/settings"><svg class="i" aria-hidden="true">
+                <a class="m1-back" href="/settings"><svg class="i" aria-hidden="true">
                         <use href="#arrow-left" />
                     </svg>Settings</a>
 
                 <section class="card" aria-labelledby="acct-h">
-                    <div class="head">
+                    <div class="m1-head">
                         <h2 id="acct-h" th:text="'eWallet ' + ${w.id}">eWallet W001</h2>
                         <span class="chip" th:classappend="${w.statusClass}" th:text="${w.statusLabel}">Active</span>
                     </div>
@@ -30,13 +30,13 @@
                 </section>
 
                 <section class="card mt" aria-labelledby="close-h">
-                    <div class="head">
+                    <div class="m1-head">
                         <div>
                             <h2 id="close-h">Close wallet</h2>
                             <p>Closing is permanent. Your balance must be RM 0.00 first.</p>
                         </div>
                     </div>
-                    <a class="btn ghost danger" href="/settings/account/close">Close wallet</a>
+                    <a class="m1-btn ghost danger" href="/settings/account/close">Close wallet</a>
                 </section>
             </div>
 

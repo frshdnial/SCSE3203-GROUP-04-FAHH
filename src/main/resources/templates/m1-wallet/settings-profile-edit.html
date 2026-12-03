@@ -12,12 +12,12 @@
             <header th:replace="~{fragments/m1m5 :: topbar(${e.heading}, ${e.currentText})}"></header>
 
             <div class="narrow">
-                <a class="back" href="/settings/profile"><svg class="i" aria-hidden="true">
+                <a class="m1-back" href="/settings/profile"><svg class="i" aria-hidden="true">
                         <use href="#arrow-left" />
                     </svg>Profile</a>
 
                 <form class="card" method="post" th:action="${f.href}" data-check novalidate>
-                    <div class="head">
+                    <div class="m1-head">
                         <h2 th:text="${f.title}">Contact number</h2>
                     </div>
 
@@ -42,9 +42,9 @@
                             Etiqa branch with your MyKad.</p>
                     </th:block>
 
-                    <div class="btnrow">
-                        <button class="btn dark" type="submit">Save changes</button>
-                        <a class="btn ghost" href="/settings/profile">Cancel</a>
+                    <div class="m1-btnrow">
+                        <button class="m1-btn m1-dark" type="submit">Save changes</button>
+                        <a class="m1-btn ghost" href="/settings/profile">Cancel</a>
                     </div>
                 </form>
             </div>
