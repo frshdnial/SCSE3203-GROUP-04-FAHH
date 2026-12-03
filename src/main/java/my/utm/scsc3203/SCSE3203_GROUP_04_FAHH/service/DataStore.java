@@ -27,6 +27,7 @@ public class DataStore {
 		users.add(new User("nurul@etiqa.demo", "officer123", "Nurul Izzati", "Claims officer", Role.OFFICER, 10_000));
 		users.add(new User("rajesh@etiqa.demo", "officer123", "Rajesh Kumar", "Senior claims officer", Role.OFFICER, 100_000));
 		users.add(new User("meiling@etiqa.demo", "admin123", "Lim Mei Ling", "Wallet administrator", Role.ADMIN, 0));
+		users.add(new User("oscar@etiqa.demo", "compliance123", "Oscar Piastri", "Compliance officer", Role.COMPLIANCE, 0));
 
 		String a = "aisyah@etiqa.demo", d = "daniel@etiqa.demo";
 		claims.add(new Claim("CLM-2188", a, "Motor", "motor", "Windscreen replacement", 4350, "APPROVED"));

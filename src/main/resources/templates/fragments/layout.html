@@ -119,6 +119,23 @@
                         <use href="#lock" />
                     </svg><span>Access &amp; limits</span></a>
             </th:block>
+
+            <!-- COMPLIANCE OFFICER -->
+            <th:block th:if="${currentUser.compliance}">
+                <a href="/compliance/dashboard" th:classappend="${active == 'compliance-dashboard'} ? 'on'"><svg class="i">
+                        <use href="#home" />
+                    </svg><span>Dashboard</span></a>
+                <a href="/compliance/access" th:classappend="${active == 'access'} ? 'on'"><svg class="i">
+                        <use href="#lock" />
+                    </svg><span>Access</span></a>
+                <a href="/compliance/limits" th:classappend="${active == 'limits'} ? 'on'"><svg class="i">
+                        <use href="#settings" />
+                    </svg><span>Limits</span></a>
+                <a href="/compliance/alerts" th:classappend="${active == 'alerts'} ? 'on'"><svg class="i">
+                        <use href="#shield" />
+                    </svg><span>Risk Alert</span></a>
+            </th:block>
+
             <a href="/logout" class="out"><svg class="i">
                     <use href="#logout" />
                 </svg><span>Log out</span></a>
