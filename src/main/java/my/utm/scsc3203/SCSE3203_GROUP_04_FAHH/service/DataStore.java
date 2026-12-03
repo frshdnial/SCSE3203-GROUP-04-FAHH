@@ -5,6 +5,8 @@ import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.model.PayoutRequest;
 import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.model.PayoutRequest.Status;
 import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.model.User;
 import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.model.User.Role;
+import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.model.RiskAlert;
+import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.model.RiskTransaction;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -19,6 +21,7 @@ public class DataStore {
 	private final List<User> users = new ArrayList<>();
 	private final List<Claim> claims = new ArrayList<>();
 	private final List<PayoutRequest> payouts = new ArrayList<>();
+	private final List<RiskAlert> riskAlerts = new ArrayList<>();
 	private int seq = 1004;
 
 	public DataStore() {
@@ -46,6 +49,26 @@ public class DataStore {
 		PayoutRequest p3 = new PayoutRequest("PR-1003", "CLM-2310", "Personal Accident", "takaful", d, "Daniel Lim", 8500, "Public Bank", "3190011223", t.minusDays(6));
 		p3.decide(Status.REJECTED, "Nurul Izzati", "Account holder name does not match the policyholder. Please resubmit with your own account.", t.minusDays(5));
 		payouts.add(p3);
+
+		// Risk Alert Module 8
+		RiskAlert r1 = new RiskAlert("WLT-1001", "Aisyah Rahman", "aisyah@etiqa.demo", "TIER_2_VERIFIED",
+				14060.00, 88, "High velocity: 4 withdrawals in 10 mins", "2026-12-03 21:14", "FLAGGED");
+		r1.getExplanations().add("[+45 pts] Velocity Anomaly: 4 consecutive bank withdrawals attempted within 10 minutes.");
+		r1.getExplanations().add("[+30 pts] Structuring Pattern: Amounts clustered at RM 4,900.00 just under RM 5,000 cap.");
+		r1.getExplanations().add("[+13 pts] New Device Fingerprint: Login initiated from an unrecognized IP in Johor Bahru.");
+		r1.getTransactions().add(new RiskTransaction("TX-9004", "2026-12-03 21:14", "Bank Withdrawal", 4900.00, "Maybank ****1098", true));
+		r1.getTransactions().add(new RiskTransaction("TX-9003", "2026-12-03 21:11", "Bank Withdrawal", 4900.00, "Maybank ****1098", true));
+		r1.getTransactions().add(new RiskTransaction("TX-9002", "2026-12-03 21:08", "Bank Withdrawal", 4900.00, "Maybank ****1098", true));
+		r1.getTransactions().add(new RiskTransaction("TX-9001", "2026-12-03 14:00", "Claim Disbursement", 12800.00, "Etiqa Wallet Credit", false));
+		riskAlerts.add(r1);
+
+		RiskAlert r2 = new RiskAlert("WLT-1002", "Daniel Lim", "daniel@etiqa.demo", "TIER_1_BASIC",
+				2480.00, 68, "Dormancy spike + threshold testing", "2026-12-03 19:40", "UNDER_REVIEW");
+		r2.getExplanations().add("[+38 pts] Dormancy Reactivation: First outbound withdrawal after 95 days of inactivity.");
+		r2.getExplanations().add("[+30 pts] Limit Proximity: Withdrawal equals 96% of Tier 1 daily limit.");
+		r2.getTransactions().add(new RiskTransaction("TX-8990", "2026-12-03 19:40", "Bank Withdrawal", 2400.00, "CIMB Bank ****5678", true));
+		r2.getTransactions().add(new RiskTransaction("TX-8812", "2026-08-30 11:20", "Policy Reinvestment", 350.00, "Etiqa Motor Takaful", false));
+		riskAlerts.add(r2);
 	}
 
 	public List<User> getUsers() { return users; }
@@ -92,5 +115,31 @@ public class DataStore {
 			throw new IllegalArgumentException("Enter a reason before rejecting the request.");
 		p.decide(approve ? Status.APPROVED : Status.REJECTED, officer.getName(), remarks, LocalDate.now());
 		return p;
+	}
+
+	public synchronized List<RiskAlert> getRiskAlerts(String riskFilter) {
+		if (riskFilter == null || riskFilter.equalsIgnoreCase("ALL")) {
+			return new ArrayList<>(riskAlerts);
+		}
+		return riskAlerts.stream().filter(a -> switch (riskFilter.toUpperCase()) {
+			case "HIGH" -> a.getRiskScore() >= 75;
+			case "MEDIUM" -> a.getRiskScore() >= 50 && a.getRiskScore() < 75;
+			case "LOW" -> a.getRiskScore() < 50;
+			default -> true;
+		}).toList();
+	}
+
+	public synchronized RiskAlert findAlertByWallet(String walletId) {
+		return riskAlerts.stream()
+				.filter(a -> a.getWalletId().equalsIgnoreCase(walletId))
+				.findFirst()
+				.orElse(null);
+	}
+
+	public synchronized void decideAlert(String walletId, String decision, String remarks) {
+		RiskAlert a = findAlertByWallet(walletId);
+		if (a == null) throw new IllegalArgumentException("Alert record not found.");
+		a.setStatus(decision);
+		a.setOfficerRemarks(remarks);
 	}
 }

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Account Risk Investigation')}"></head>
+
+<body>
+    <th:block th:replace="~{fragments/layout :: icons}"></th:block>
+    <div class="app">
+        <th:block th:replace="~{fragments/layout :: side('alerts')}"></th:block>
+
+        <main class="main">
+            <header class="top">
+                <a href="/compliance/alerts" class="btn sm" style="margin-bottom: 10px; display: inline-flex; align-items: center; gap: 6px;">
+                    <svg class="i"><use href="#arrow-left" /></svg> Back to Risk Alerts
+                </a>
+                <h1 th:text="'Account Investigation: ' + ${alert.walletId}">Account Investigation</h1>
+                <p>Detailed RMiT risk score breakdown, transaction audit trail, and account containment.</p>
+            </header>
+
+            <div class="flash ok" th:if="${success}" th:text="${success}">Updated</div>
+
+            <!-- Top 2-Column Grid: Account Details & Explainable Risk Breakdown -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-bottom: 22px;">
+                <!-- Left Card: Account Details + Score -->
+                <div class="card" style="padding: 20px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                        <h3 style="margin: 0;">Account Profile</h3>
+                        <span class="chip"
+                              th:classappend="${alert.status == 'FROZEN' or alert.status == 'FLAGGED'} ? 'rejected' : (${alert.status == 'UNDER_REVIEW'} ? 'pending' : 'approved')"
+                              th:text="${alert.status}">FLAGGED</span>
+                    </div>
+                    <p style="margin: 6px 0;"><b>Policyholder:</b> <span th:text="${alert.customerName}">Name</span></p>
+                    <p style="margin: 6px 0;"><b>Email:</b> <span th:text="${alert.customerEmail}">email</span></p>
+                    <p style="margin: 6px 0;"><b>Wallet ID:</b> <span th:text="${alert.walletId}">WLT-1001</span></p>
+                    <p style="margin: 6px 0;"><b>e-KYC Tier:</b> <span th:text="${alert.tierName}">TIER_2</span></p>
+                    <p style="margin: 6px 0;"><b>Current Balance:</b> <b th:text="'RM ' + ${#numbers.formatDecimal(alert.currentBalance,1,'COMMA',2,'POINT')}">RM 0.00</b></p>
+                    <hr style="border: 0; border-top: 1px solid var(--line, #eee); margin: 14px 0;">
+                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                        <b>Computed Fraud Risk Score:</b>
+                        <span class="chip" style="font-size: 1rem; padding: 6px 12px;"
+                              th:classappend="${alert.riskScore >= 75} ? 'rejected' : (${alert.riskScore >= 50} ? 'pending' : 'approved')"
+                              th:text="${alert.riskScore} + ' / 100'">88 / 100</span>
+                    </div>
+                </div>
+
+                <!-- Right Card: Explainable Risk Factors (Why it was flagged) -->
+                <div class="card" style="padding: 20px;">
+                    <h3 style="margin-top: 0; margin-bottom: 10px;">Explainable Risk Analysis</h3>
+                    <p style="font-size: 0.9rem; opacity: 0.8; margin-top: 0;">
+                        Contributing behavioral &amp; BNM RMiT rule triggers:
+                    </p>
+                    <ul style="padding-left: 18px; line-height: 1.6; margin-bottom: 14px;">
+                        <li th:each="exp : ${alert.explanations}" th:text="${exp}">Rule explanation</li>
+                    </ul>
+                    <div th:if="${alert.officerRemarks != null and !alert.officerRemarks.isBlank()}"
+                         style="background: #f8f9fa; padding: 10px 12px; border-radius: 8px; font-size: 0.9rem;">
+                        <b>Compliance Officer Note:</b> <span th:text="${alert.officerRemarks}">Remarks</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Middle Section: Account Transaction History -->
+            <div class="card tbl" style="margin-bottom: 22px;">
+                <div style="padding: 16px 20px 0;">
+                    <h3 style="margin: 0;">Recent Account Transaction History</h3>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tx ID</th>
+                            <th>Timestamp</th>
+                            <th>Type</th>
+                            <th>Destination</th>
+                            <th>Amount</th>
+                            <th>Flagged</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="tx : ${alert.transactions}">
+                            <td><b th:text="${tx.txId}">TX-9004</b></td>
+                            <td th:text="${tx.timestamp}">2026-12-03 21:14</td>
+                            <td th:text="${tx.type}">Bank Withdrawal</td>
+                            <td th:text="${tx.destination}">Maybank ****1098</td>
+                            <td><b th:text="'RM ' + ${#numbers.formatDecimal(tx.amount,1,'COMMA',2,'POINT')}">RM 4,900.00</b></td>
+                            <td>
+                                <span class="chip" th:classappend="${tx.flagged} ? 'rejected' : 'approved'"
+                                      th:text="${tx.flagged} ? 'SUSPICIOUS' : 'NORMAL'">SUSPICIOUS</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Bottom Action Card: Freeze or Clear Account -->
+            <div class="card" style="padding: 20px;">
+                <h3 style="margin-top: 0; margin-bottom: 10px;">Compliance Decision &amp; Containment</h3>
+                <form method="post" th:action="@{/compliance/alerts/{id}/decide(id=${alert.walletId})}">
+                    <label class="f">
+                        Audit Remarks / Justification
+                        <input type="text" name="remarks" th:value="${alert.officerRemarks}"
+                               placeholder="Enter audit justification before freezing or clearing account..." required>
+                    </label>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px;">
+                        <button type="submit" name="decision" value="FROZEN" class="btn dark" style="background: var(--bad, #d9534f); border-color: var(--bad, #d9534f);">
+                            Freeze Account
+                        </button>
+                        <button type="submit" name="decision" value="CLEARED" class="btn">
+                            Clear Account (False Positive)
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <th:block th:replace="~{fragments/layout :: footer}"></th:block>
+        </main>
+    </div>
+    <th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+
+</html>

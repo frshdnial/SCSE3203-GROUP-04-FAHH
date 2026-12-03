@@ -2,6 +2,23 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 
 <head th:replace="~{fragments/layout :: head('Compliance Dashboard')}"></head>
+<style>
+    .stat-link {
+        text-decoration: none;
+        color: inherit;
+        display: block;
+        cursor: pointer;
+        transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .stat-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+        border-color: var(--c);
+    }
+    .stat-link:hover span {
+        text-decoration: underline;
+    }
+</style>
 
 <body>
     <th:block th:replace="~{fragments/layout :: icons}"></th:block>
@@ -35,11 +52,11 @@
                     <small th:text="${activeWalletCount} + ' active wallets'">14,250 active wallets</small>
                 </div>
 
-                <div class="card stat" style="--c:var(--bad)">
-                    <span>High Risk Alerts</span>
-                    <b th:text="${highRiskCount}">4</b>
-                    <small th:text="'RM ' + ${#numbers.formatDecimal(flaggedAmount,1,'COMMA',2,'POINT')} + ' intercepted'">RM 19,400.00 intercepted</small>
-                </div>
+                <a href="/compliance/alerts?risk=HIGH" class="card stat stat-link" style="--c:var(--bad)">
+                    <span>High Risk Alerts &rarr;</span>
+                    <b th:text="${highRiskCount}">1</b>
+                    <small th:text="'RM ' + ${#numbers.formatDecimal(flaggedAmount,1,'COMMA',2,'POINT')} + ' intercepted'">RM 14,700.00 intercepted</small>
+                </a>
 
                 <div class="card stat" style="--c:var(--warn)">
                     <span>Restricted Wallets</span>
