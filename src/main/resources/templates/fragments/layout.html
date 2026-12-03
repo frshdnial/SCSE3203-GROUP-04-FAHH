@@ -9,7 +9,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="/css/etiqa.css?v=4">
+    <link rel="stylesheet" href="/css/etiqa.css?v=5">
 </head>
 
 <body>
@@ -134,6 +134,19 @@
                 <a href="/compliance/alerts" th:classappend="${active == 'alerts'} ? 'on'"><svg class="i">
                         <use href="#shield" />
                     </svg><span>Risk Alert</span></a>
+            </th:block>
+
+            <!-- FINANCE OFFICER (M6) -->
+            <th:block th:if="${currentUser.finance}">
+                <a href="/finance/disbursements" th:classappend="${active == 'fin-performance'} ? 'on'"><svg class="i">
+                        <use href="#chart" />
+                    </svg><span>Performance</span></a>
+                <a href="/finance/disbursements/log" th:classappend="${active == 'fin-log'} ? 'on'"><svg class="i">
+                        <use href="#card" />
+                    </svg><span>Disbursements</span></a>
+                <a href="/finance/disbursements/failed" th:classappend="${active == 'fin-failed'} ? 'on'"><svg class="i">
+                        <use href="#alert" />
+                    </svg><span>Failed queue</span></a>
             </th:block>
 
             <a href="/logout" class="out"><svg class="i">
