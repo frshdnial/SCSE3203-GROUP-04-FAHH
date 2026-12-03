@@ -9,7 +9,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="/css/etiqa.css?v=3">
+    <link rel="stylesheet" href="/css/etiqa.css?v=4">
 </head>
 
 <body>
@@ -123,11 +123,6 @@
                     <use href="#logout" />
                 </svg><span>Log out</span></a>
         </nav>
-        <div class="agent">
-            <div class="av" th:text="${currentUser.initials}">AR</div>
-            <div><b th:text="${currentUser.name}">Name</b><small th:text="${currentUser.title}">Role</small><a
-                    href="/logout">Log out</a></div>
-        </div>
     </aside>
 
     <header th:fragment="topbar(title, subtitle)" class="top flex">
@@ -139,9 +134,44 @@
         <button class="ic" aria-label="Notifications" data-go="Notifications"><svg class="i">
                 <use href="#bell" />
             </svg><i></i></button>
-        <a class="me" th:href="@{/settings}" th:aria-label="${currentUser.name}"
-           th:text="${currentUser.initials}">AR</a>
+        <th:block th:replace="~{fragments/layout :: profileMenu}"></th:block>
     </header>
+
+    <th:block th:fragment="profileMenu"><div class="pmenu" data-pmenu>
+            <button type="button" class="me" aria-haspopup="true" aria-expanded="false"
+                th:aria-label="'Account menu for ' + ${currentUser.name}"
+                th:text="${currentUser.initials}">AR</button>
+            <div class="pmenu-list" role="menu" hidden>
+                <a role="menuitem" href="/settings" class="pm-btn" title="Profile settings" aria-label="Profile settings"><svg class="i"
+                        aria-hidden="true"><use href="#settings" /></svg></a>
+                <a role="menuitem" href="/logout" class="pm-btn out" title="Log out" aria-label="Log out"><svg class="i"
+                        aria-hidden="true"><use href="#logout" /></svg></a>
+            </div>
+        </div>
+        <script>
+            (function () {
+                if (window.__pmenu) return; window.__pmenu = true;
+                function closeAll(except) {
+                    document.querySelectorAll('[data-pmenu]').forEach(function (m) {
+                        if (m === except) return;
+                        m.classList.remove('open');
+                        m.querySelector('.pmenu-list').hidden = true;
+                        m.querySelector('.me').setAttribute('aria-expanded', 'false');
+                    });
+                }
+                document.addEventListener('click', function (e) {
+                    var m = e.target.closest('[data-pmenu]');
+                    if (m && e.target.closest('.me')) {
+                        var open = !m.classList.contains('open');
+                        closeAll(open ? m : null);
+                        m.classList.toggle('open', open);
+                        m.querySelector('.pmenu-list').hidden = !open;
+                        m.querySelector('.me').setAttribute('aria-expanded', String(open));
+                    } else if (!m) closeAll();
+                });
+                document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
+            })();
+        </script></th:block>
 
     <footer th:fragment="footer" class="proto">Prototype with sample data. Buttons show where each flow will lead.
     </footer>
