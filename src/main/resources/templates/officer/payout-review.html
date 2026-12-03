@@ -9,10 +9,7 @@
         <th:block th:replace="~{fragments/layout :: side('payouts')}"></th:block>
         <main class="main">
             <a class="back" href="/officer/payouts">&larr; Back to queue</a>
-            <header class="top">
-                <h1 th:text="'Review ' + ${p.id}">Review PR-1001</h1>
-                <p>Check the details, then approve or reject this payout.</p>
-            </header>
+            <header th:replace="~{fragments/layout :: topbar('Review ' + ${p.id}, 'Check the details, then approve or reject this payout.')}"></header>
 
             <div class="flash bad" th:if="${error}" th:text="${error}">Error</div>
 

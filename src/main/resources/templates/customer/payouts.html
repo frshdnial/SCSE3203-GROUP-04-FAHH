@@ -8,10 +8,7 @@
     <div class="app">
         <th:block th:replace="~{fragments/layout :: side('payouts')}"></th:block>
         <main class="main">
-            <header class="top">
-                <h1>Payouts</h1>
-                <p>Request payment for approved claims and follow each request.</p>
-            </header>
+            <header th:replace="~{fragments/layout :: topbar('Payouts', 'Request payment for approved claims and follow each request.')}"></header>
 
             <div class="flash ok" th:if="${success}" th:text="${success}">Done</div>
             <div class="flash bad" th:if="${error}" th:text="${error}">Error</div>

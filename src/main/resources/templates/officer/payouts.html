@@ -8,12 +8,8 @@
     <div class="app">
         <th:block th:replace="~{fragments/layout :: side('payouts')}"></th:block>
         <main class="main">
-            <header class="top">
-                <h1>Payout queue</h1>
-                <p
-                    th:text="'Your approval limit is RM ' + ${#numbers.formatDecimal(currentUser.approvalLimit,1,'COMMA',0,'POINT')} + ' per request. Larger amounts go to a senior officer.'">
-                    Limit</p>
-            </header>
+            <header
+                th:replace="~{fragments/layout :: topbar('Payout queue', 'Your approval limit is RM ' + ${#numbers.formatDecimal(currentUser.approvalLimit,1,'COMMA',0,'POINT')} + ' per request. Larger amounts go to a senior officer.')}"></header>
 
             <div class="flash ok" th:if="${success}" th:text="${success}">Done</div>
             <div class="flash bad" th:if="${error}" th:text="${error}">Error</div>
