@@ -1304,8 +1304,10 @@ dialog.dlg[open] {
     -webkit-overflow-scrolling: touch
 }
 
-.chart-scroll svg {
-    min-width: 560px
+@media (max-width: 599.98px) {
+    .chart-scroll svg {
+        min-width: 440px
+    }
 }
 
 .legend {
@@ -2181,4 +2183,235 @@ td small {
 
 .narrow .numsteps {
     margin-top: 16px
+}
+
+/* ============================================================ M5 Insights */
+/* one colour per kind of money, the same in KPIs, legends and charts (checked for colour-blind readers) */
+.s-in {
+    --c: #0E8E9A
+}
+
+.s-out {
+    --c: #C26A00
+}
+
+.s-wd {
+    --c: var(--info)
+}
+
+.s-do {
+    --c: var(--health)
+}
+
+.s-re {
+    --c: var(--takaful)
+}
+
+.s-left {
+    --c: var(--yellow)
+}
+
+.s-ink {
+    --c: var(--ink)
+}
+
+.kpi small {
+    display: block;
+    font-size: 12.5px
+}
+
+.chart {
+    margin: 0
+}
+
+.chart text {
+    font-size: 13px
+}
+
+.chart .ylab {
+    font-size: 12px;
+    font-variant-numeric: tabular-nums
+}
+
+.chart .gridline {
+    stroke-dasharray: 3 4
+}
+
+.chart .area {
+    opacity: .3
+}
+
+.chart .hit {
+    fill: transparent
+}
+
+.chart .pt:hover .hit {
+    fill: var(--bg)
+}
+
+.chart .pt:hover .dot {
+    fill: var(--c)
+}
+
+.chart .bar {
+    fill: var(--c)
+}
+
+.chart.split svg {
+    height: 28px;
+    border-radius: 8px;
+    background: var(--line)
+}
+
+.split .seg {
+    fill: var(--c)
+}
+
+.split-legend {
+    list-style: none;
+    padding: 0;
+    margin: 14px 0 0;
+    display: grid;
+    gap: 8px 20px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr))
+}
+
+.split-legend li {
+    display: grid;
+    grid-template-columns: 12px auto 1fr;
+    align-items: center;
+    gap: 2px 8px;
+    font-size: 14px
+}
+
+.split-legend.inline li {
+    grid-template-columns: 12px auto
+}
+
+.split-legend li span {
+    font-weight: 600
+}
+
+.split-legend li span {
+    grid-column: 2 / -1
+}
+
+.split-legend li b {
+    grid-column: 2;
+    white-space: nowrap
+}
+
+.split-legend li small {
+    color: var(--muted)
+}
+
+.split-legend.inline {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 0 8px
+}
+
+.sw {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    background: var(--c);
+    flex: none;
+    align-self: center
+}
+
+.as-table {
+    margin-top: 12px;
+    border-top: 1px dashed var(--line);
+    padding-top: 10px
+}
+
+.as-table summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+    min-height: var(--tap);
+    display: flex;
+    align-items: center;
+    width: fit-content
+}
+
+.as-table summary:focus-visible {
+    outline: 3px solid var(--yellow-ring);
+    outline-offset: 2px;
+    border-radius: 6px
+}
+
+.as-table .tbl {
+    padding: 0
+}
+
+.as-table th[scope="row"] {
+    font-size: 14px;
+    color: var(--ink);
+    font-weight: 600;
+    border-bottom: 1px dashed var(--line)
+}
+
+.pair {
+    display: grid;
+    gap: var(--gap);
+    grid-template-columns: minmax(0, 1fr)
+}
+
+.txtype {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    white-space: nowrap
+}
+
+.txtype .bub {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: var(--s);
+    color: var(--c);
+    flex: none
+}
+
+.txtype .bub svg.i {
+    width: 18px;
+    height: 18px
+}
+
+@media (max-width: 599.98px) {
+    .chart-scroll {
+        margin: 0 -4px
+    }
+
+    .split-legend li {
+        font-size: 15px
+    }
+
+    .tbl.history tbody tr {
+        border-bottom: 2px solid var(--line);
+        padding: 8px 0
+    }
+
+    .tbl.history td {
+        padding: 7px 0
+    }
+
+    .tbl.history td:first-child {
+        font-weight: 700
+    }
+}
+
+@media (min-width: 1025px) {
+    .pair {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+
+    .kpis.k5 {
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr))
+    }
 }

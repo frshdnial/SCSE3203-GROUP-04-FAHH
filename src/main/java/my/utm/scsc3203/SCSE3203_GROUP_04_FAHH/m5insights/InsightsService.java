@@ -1,0 +1,137 @@
+package my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.m5insights;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.time.YearMonth;
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
+import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.domain.Transaction;
+import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.domain.TransactionType;
+import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.domain.Wallet;
+import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.mock.MockDataService;
+import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.shared.DemoClock;
+import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.shared.Fmt;
+
+/** M5: analytics for the signed-in customer's wallet (W001 in this prototype). Read only. */
+@Service
+public class InsightsService {
+
+	public static final int MONTHS = 6;
+
+	/** Width of the split bar's viewBox, and the gap left between its parts. */
+	static final double SPLIT_WIDTH = 1000, SPLIT_GAP = 4;
+
+	private final MockDataService data;
+
+	public InsightsService(MockDataService data) { this.data = data; }
+
+	public CustomerInsights insights(String type, String from, String to) {
+		Wallet w = data.currentCustomerWallet();
+		HistoryFilter filter = HistoryFilter.of(type, from, to);
+		List<MonthPoint> months = lastMonths(w);
+		return new CustomerInsights(w, kpis(w), split(w), splitSummary(w), new LineChart(months),
+				new BarChart(months), filter, history(w, filter));
+	}
+
+	// ---------------------------------------------------------------- KPIs
+
+	private List<Kpi> kpis(Wallet w) {
+		return List.of(
+				new Kpi("Total received", w.getTotalReceivedText(), count(w, TransactionType.PAYOUT, "payout"), "s-in"),
+				new Kpi("Current balance", w.getBalanceText(), "As of " + Fmt.date(DemoClock.today()), "s-left"),
+				new Kpi("Withdrawn", Fmt.money(total(w, TransactionType.WITHDRAWAL)),
+						count(w, TransactionType.WITHDRAWAL, "withdrawal") + " to your bank", "s-wd"),
+				new Kpi("Reinvested", Fmt.money(total(w, TransactionType.REINVESTMENT)),
+						count(w, TransactionType.REINVESTMENT, "reinvestment"), "s-re"),
+				new Kpi("Donated", Fmt.money(total(w, TransactionType.DONATION)),
+						count(w, TransactionType.DONATION, "donation"), "s-do"));
+	}
+
+	private static BigDecimal total(Wallet w, TransactionType t) {
+		return w.getTransactions().stream().filter(x -> x.getType() == t).map(Transaction::getAmount)
+				.reduce(BigDecimal.ZERO, BigDecimal::add);
+	}
+
+	/** "3 withdrawals" */
+	private static String count(Wallet w, TransactionType t, String noun) {
+		long n = w.getTransactions().stream().filter(x -> x.getType() == t).count();
+		return n + " " + noun + (n == 1 ? "" : "s");
+	}
+
+	// ---------------------------------------------------------------- where the money went
+
+	/**
+	 * Withdrawn, donated, reinvested and still in wallet, as shares of everything received.
+	 * Donated sits between withdrawn and reinvested so the blue and purple parts never touch
+	 * (they are hard to tell apart for colour-blind readers).
+	 */
+	private List<SplitSegment> split(Wallet w) {
+		BigDecimal received = w.getTotalReceived();
+		List<Part> parts = List.of(
+				new Part("Withdrawn", total(w, TransactionType.WITHDRAWAL), "s-wd"),
+				new Part("Donated", total(w, TransactionType.DONATION), "s-do"),
+				new Part("Reinvested", total(w, TransactionType.REINVESTMENT), "s-re"),
+				new Part("Still in wallet", w.getBalance().max(BigDecimal.ZERO), "s-left"));
+		List<SplitSegment> list = new ArrayList<>();
+		double x = 0;
+		for (Part p : parts) {
+			double share = received.signum() == 0 ? 0
+					: p.amount().divide(received, 6, RoundingMode.HALF_UP).doubleValue();
+			double width = share * SPLIT_WIDTH;
+			double drawn = Math.max(width - SPLIT_GAP, width > 0 ? 2 : 0);
+			list.add(new SplitSegment(p.label(), p.amount(), share, x, drawn, p.seriesClass()));
+			x += width;
+		}
+		return list;
+	}
+
+	private record Part(String label, BigDecimal amount, String seriesClass) {}
+
+	private String splitSummary(Wallet w) {
+		BigDecimal received = w.getTotalReceived();
+		if (received.signum() == 0) return "No money has been paid into this wallet yet.";
+		int usedPct = w.getTotalUsed().multiply(BigDecimal.valueOf(100)).divide(received, 0, RoundingMode.HALF_UP)
+				.intValue();
+		return "Of the " + w.getTotalReceivedText() + " you received, you used " + usedPct + "%: "
+				+ Fmt.money(total(w, TransactionType.WITHDRAWAL)) + " withdrawn, "
+				+ Fmt.money(total(w, TransactionType.REINVESTMENT)) + " reinvested and "
+				+ Fmt.money(total(w, TransactionType.DONATION)) + " donated. " + w.getBalanceText()
+				+ " (" + (100 - usedPct) + "%) is still in your wallet.";
+	}
+
+	// ---------------------------------------------------------------- monthly figures
+
+	/** The last 6 months up to today, oldest first. */
+	private List<MonthPoint> lastMonths(Wallet w) {
+		YearMonth last = YearMonth.from(DemoClock.today());
+		List<MonthPoint> list = new ArrayList<>();
+		for (int i = MONTHS - 1; i >= 0; i--) {
+			YearMonth m = last.minusMonths(i);
+			BigDecimal in = BigDecimal.ZERO, out = BigDecimal.ZERO, balance = BigDecimal.ZERO;
+			for (Transaction t : w.getTransactions()) {
+				YearMonth tm = YearMonth.from(t.getDate());
+				BigDecimal signed = t.isCredit() ? t.getAmount() : t.getAmount().negate();
+				if (!tm.isAfter(m)) balance = balance.add(signed);
+				if (tm.equals(m)) {
+					if (t.isCredit()) in = in.add(t.getAmount());
+					else out = out.add(t.getAmount());
+				}
+			}
+			list.add(new MonthPoint(m, in, out, balance));
+		}
+		return list;
+	}
+
+	// ---------------------------------------------------------------- history table
+
+	private List<Transaction> history(Wallet w, HistoryFilter f) {
+		return w.getTransactions().stream()
+				.filter(t -> f.getType() == null || t.getType() == f.getType())
+				.filter(t -> f.getFrom() == null || !t.getDate().isBefore(f.getFrom()))
+				.filter(t -> f.getTo() == null || !t.getDate().isAfter(f.getTo()))
+				.toList();
+	}
+}

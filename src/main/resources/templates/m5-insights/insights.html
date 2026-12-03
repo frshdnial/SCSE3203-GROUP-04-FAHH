@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/m1m5 :: head('Insights')}"></head>
+
+<body>
+    <th:block th:replace="~{fragments/icons :: sprite}"></th:block>
+    <div class="app">
+        <aside th:replace="~{fragments/layout :: side('insights')}"></aside>
+
+        <main class="main" id="main">
+            <header th:replace="~{fragments/m1m5 :: topbar('Insights', ${i.subtitle})}"></header>
+
+            <section class="kpis k5" aria-label="Wallet totals">
+                <article th:each="k : ${i.kpis}" th:class="${k.cardClass}">
+                    <span th:text="${k.label}">Total received</span>
+                    <b class="num" th:text="${k.value}">RM 18,524.05</b>
+                    <small class="muted" th:text="${k.note}">7 payouts</small>
+                </article>
+            </section>
+
+            <section class="card mt" aria-labelledby="split-h">
+                <div class="head">
+                    <div>
+                        <h2 id="split-h">Where your money went</h2>
+                        <p id="split-sum" th:text="${i.splitSummary}">Summary</p>
+                    </div>
+                </div>
+                <figure class="chart split">
+                    <svg viewBox="0 0 1000 28" preserveAspectRatio="none" role="img" aria-labelledby="split-h split-sum">
+                        <th:block th:each="s : ${i.split}">
+                            <rect th:if="${s.visible}" th:class="${s.barClass}" th:attr="x=${s.xText},width=${s.widthText}"
+                                y="0" height="28"><title th:text="${s.title}">Withdrawn</title></rect>
+                        </th:block>
+                    </svg>
+                    <ul class="split-legend">
+                        <li th:each="s : ${i.split}"><i th:class="${s.swatchClass}" aria-hidden="true"></i><span
+                                th:text="${s.label}">Withdrawn</span><b class="num" th:text="${s.amountText}">RM
+                                6,500.00</b><small th:text="${s.percentText}">35%</small></li>
+                    </ul>
+                </figure>
+                <details class="as-table">
+                    <summary>View as table</summary>
+                    <div class="tbl scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Where</th>
+                                    <th scope="col" class="r">Amount</th>
+                                    <th scope="col" class="r">Share of money received</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="s : ${i.split}">
+                                    <th scope="row" th:text="${s.label}">Withdrawn</th>
+                                    <td class="r num" th:text="${s.amountText}">RM 6,500.00</td>
+                                    <td class="r num" th:text="${s.percentText}">35%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </details>
+            </section>
+
+            <div class="pair mt">
+                <section class="card" aria-labelledby="bal-h" th:with="c=${i.balanceChart}">
+                    <div class="head">
+                        <div>
+                            <h2 id="bal-h">Balance at month end</h2>
+                            <p id="bal-sum" th:text="${c.summary}">Summary</p>
+                        </div>
+                    </div>
+                    <figure class="chart chart-scroll">
+                        <svg th:attr="viewBox=${c.viewBox}" role="img" aria-labelledby="bal-h bal-sum">
+                            <g th:each="g : ${c.gridLines}">
+                                <line class="gridline" th:attr="x1=${c.plotLeftText},x2=${c.plotRightText},y1=${g.yText},y2=${g.yText}" />
+                                <text class="ylab" text-anchor="end" th:attr="x=${c.axisXText},y=${g.labelYText}"
+                                    th:text="${g.label}">0</text>
+                            </g>
+                            <path class="area s-left" th:attr="d=${c.areaPath}" />
+                            <path class="line s-ink" th:attr="d=${c.path}" />
+                            <g th:each="p : ${c.points}" class="pt">
+                                <rect class="hit" th:attr="x=${p.hitXText},width=${p.hitWidthText},height=${c.heightText}" y="0">
+                                    <title th:text="${p.title}">Nov 2026: RM 4,224.05</title>
+                                </rect>
+                                <circle class="dot s-ink" r="4.5" th:attr="cx=${p.xText},cy=${p.yText}" />
+                                <text text-anchor="middle" th:attr="x=${p.xText},y=${c.monthLabelYText}"
+                                    th:text="${p.month.shortLabel}">Nov</text>
+                            </g>
+                            <text class="val" text-anchor="end" th:attr="x=${c.last.xText},y=${c.lastLabelYText}"
+                                th:text="${c.last.month.endBalanceText}">RM 4,224.05</text>
+                        </svg>
+                    </figure>
+                    <details class="as-table">
+                        <summary>View as table</summary>
+                        <div class="tbl scroll">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Month</th>
+                                        <th scope="col" class="r">Balance at month end</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="m : ${c.months}">
+                                        <th scope="row" th:text="${m.label}">Nov 2026</th>
+                                        <td class="r num" th:text="${m.endBalanceText}">RM 4,224.05</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </details>
+                </section>
+
+                <section class="card" aria-labelledby="flow-h" th:with="c=${i.flowChart}">
+                    <div class="head">
+                        <div>
+                            <h2 id="flow-h">Received and used each month</h2>
+                            <p id="flow-sum" th:text="${c.summary}">Summary</p>
+                        </div>
+                    </div>
+                    <ul class="split-legend inline" aria-label="Legend">
+                        <li><i class="sw s-in" aria-hidden="true"></i><span>Received</span></li>
+                        <li><i class="sw s-out" aria-hidden="true"></i><span>Used</span></li>
+                    </ul>
+                    <figure class="chart chart-scroll">
+                        <svg th:attr="viewBox=${c.viewBox}" role="img" aria-labelledby="flow-h flow-sum">
+                            <g th:each="g : ${c.gridLines}">
+                                <line class="gridline" th:attr="x1=${c.plotLeftText},x2=${c.plotRightText},y1=${g.yText},y2=${g.yText}" />
+                                <text class="ylab" text-anchor="end" th:attr="x=${c.axisXText},y=${g.labelYText}"
+                                    th:text="${g.label}">0</text>
+                            </g>
+                            <g th:each="gr : ${c.groups}" class="pt">
+                                <rect class="hit" th:attr="x=${gr.hitXText},width=${gr.hitWidthText},height=${c.heightText}" y="0">
+                                    <title th:text="${gr.title}">Nov 2026</title>
+                                </rect>
+                                <th:block th:each="b : ${gr.bars}">
+                                    <path th:if="${b.drawn}" th:class="${b.seriesClass}" th:attr="d=${b.path}">
+                                        <title th:text="${b.title}">Nov 2026 received</title>
+                                    </path>
+                                </th:block>
+                                <text text-anchor="middle" th:attr="x=${gr.labelXText},y=${c.monthLabelYText}"
+                                    th:text="${gr.month.shortLabel}">Nov</text>
+                            </g>
+                        </svg>
+                    </figure>
+                    <details class="as-table">
+                        <summary>View as table</summary>
+                        <div class="tbl scroll">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Month</th>
+                                        <th scope="col" class="r">Received</th>
+                                        <th scope="col" class="r">Used</th>
+                                        <th scope="col" class="r">Net</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="m : ${c.months}">
+                                        <th scope="row" th:text="${m.label}">Nov 2026</th>
+                                        <td class="r num" th:text="${m.receivedText}">RM 2,500.00</td>
+                                        <td class="r num" th:text="${m.usedText}">RM 2,000.00</td>
+                                        <td class="r num" th:text="${m.netText}">+ RM 500.00</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </details>
+                </section>
+            </div>
+
+            <section class="card mt" aria-labelledby="hist-h" th:with="f=${i.filter}">
+                <div class="head">
+                    <h2 id="hist-h">Transaction history</h2>
+                </div>
+                <form class="filters" method="get" action="/customer/insights#hist-h">
+                    <div class="f">
+                        <label for="type">Type</label>
+                        <select id="type" name="type">
+                            <option th:each="o : ${f.typeOptions}" th:value="${o.key}" th:text="${o.text}"
+                                th:selected="${o.selected}">All types</option>
+                        </select>
+                    </div>
+                    <div class="f">
+                        <label for="from">From</label>
+                        <input id="from" name="from" type="date" th:value="${f.fromValue}"
+                            th:attr="min=${i.minDate},max=${i.maxDate}">
+                    </div>
+                    <div class="f">
+                        <label for="to">To</label>
+                        <input id="to" name="to" type="date" th:value="${f.toValue}"
+                            th:attr="min=${i.minDate},max=${i.maxDate}">
+                    </div>
+                    <button class="btn dark" type="submit"><svg class="i" aria-hidden="true">
+                            <use href="#sliders" />
+                        </svg>Apply</button>
+                    <a class="btn ghost" href="/customer/insights#hist-h" th:if="${f.active}">Clear</a>
+                </form>
+
+                <div class="banner t-info" th:if="${f.swapped}" role="status">
+                    <svg class="i" aria-hidden="true">
+                        <use href="#swap" />
+                    </svg>
+                    <div><b>The dates were the wrong way round, so we swapped them.</b></div>
+                </div>
+
+                <p class="result-line" role="status" th:text="${i.resultLine}">15 of 15 transactions</p>
+
+                <div class="tbl flush history" th:if="${i.hasRows()}">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Date</th>
+                                <th scope="col">Type</th>
+                                <th scope="col">Details</th>
+                                <th scope="col" class="r">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="t : ${i.rows}">
+                                <td data-label="Date" class="nowrap" th:text="${t.dateText}">20 Nov 2026</td>
+                                <td data-label="Type"><span class="txtype"><span class="bub" th:classappend="${t.tone}"><svg
+                                                class="i" aria-hidden="true">
+                                                <use th:href="'#' + ${t.icon}" />
+                                            </svg></span><span th:text="${t.title}">Reinvestment</span></span></td>
+                                <td data-label="Details" th:text="${t.description}">Reinvested into Takaful savings plan</td>
+                                <td data-label="Amount" class="num r" th:classappend="${t.amountClass}"
+                                    th:text="${t.signedAmountText}">- RM 2,000.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <th:block th:unless="${i.hasRows()}">
+                    <div
+                        th:replace="~{fragments/ui :: empty('search', 'No transactions match', 'Try another type or a wider date range, or clear the filters.')}">
+                    </div>
+                </th:block>
+            </section>
+
+            <footer th:replace="~{fragments/m1m5 :: footer}"></footer>
+        </main>
+    </div>
+    <th:block th:replace="~{fragments/m1m5 :: scripts}"></th:block>
+</body>
+
+</html>
