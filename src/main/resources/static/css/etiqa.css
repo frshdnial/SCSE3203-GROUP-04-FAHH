@@ -3619,3 +3619,8 @@ button.me {
         animation: none
     }
 }
+
+/* login: an odd last tab (Finance officer) takes the full row */
+.tabs .tab:last-child:nth-child(odd) {
+    grid-column: 1 / -1
+}
