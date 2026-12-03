@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/m1m5 :: head(${errorTitle})}"></head>
+
+<body>
+    <th:block th:replace="~{fragments/icons :: sprite}"></th:block>
+    <header th:replace="~{fragments/m1m5 :: publicTop('/login', 'Log in')}"></header>
+
+    <main class="pub pub-narrow" id="main">
+        <div class="card errorbox">
+            <div th:replace="~{fragments/ui :: empty(${errorIcon}, ${errorTitle}, ${errorText})}"></div>
+            <p class="muted errorcode" th:text="${errorCode}">Error 404</p>
+            <div class="btnrow">
+                <a class="btn dark" href="/login">Go to sign in</a>
+            </div>
+        </div>
+
+        <footer th:replace="~{fragments/m1m5 :: footer}"></footer>
+    </main>
+
+    <th:block th:replace="~{fragments/m1m5 :: scripts}"></th:block>
+</body>
+
+</html>

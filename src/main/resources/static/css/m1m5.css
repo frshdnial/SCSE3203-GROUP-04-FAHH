@@ -2430,3 +2430,44 @@ td small {
 .hb-label {
     font-weight: 600
 }
+
+/* ---------- error page ---------- */
+.errorbox {
+    margin-top: clamp(16px, 6vh, 64px);
+    text-align: center
+}
+
+.errorbox .empty b {
+    font-size: clamp(20px, 3vw, 26px)
+}
+
+.errorcode {
+    font-size: 13px;
+    margin-top: 4px
+}
+
+.errorbox .btnrow {
+    justify-content: center
+}
+
+/* keeps .sr-only labels inside a sideways-scrolling table, so they never widen the page */
+.tbl {
+    position: relative
+}
+
+/* wide tablets and small laptops (900-1024px): charts side by side, KPIs 3 per row */
+@media (min-width: 900px) {
+    .pair {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+
+    .kpis.k5 {
+        grid-template-columns: repeat(3, minmax(0, 1fr))
+    }
+}
+
+@media (min-width: 1025px) {
+    .kpis.k5 {
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr))
+    }
+}
