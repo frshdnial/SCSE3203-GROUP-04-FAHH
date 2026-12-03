@@ -1,0 +1,1704 @@
+/*
+ * M1 Wallet + M5 Insights styles. Self-contained: M1/M5 pages load this file instead of etiqa.css.
+ * Colours, fonts, radii and card style are copied from etiqa.css so the pages match the rest of the app.
+ *
+ * Mobile-first breakpoints
+ *   base          phone (under 600px): bottom tab bar, one column
+ *   600px+        tablet: narrow icon sidebar, two columns where they fit
+ *   1025px+       desktop: full sidebar with labels, multi-column
+ *   1400px+       large: content max 1360px, centred
+ */
+
+/* ============================================================ tokens */
+:root {
+    --yellow: #FFC20E;
+    --yellow-ring: #FFD451;
+    --ink: #26231C;
+    --ink-2: #383328;
+    --muted: #6F6A5C;
+    --bg: #FAF7EE;
+    --card: #fff;
+    --line: #ECE6D3;
+    --ok: #17875B;
+    --ok-soft: #DDF4E8;
+    --warn: #B76E00;
+    --warn-soft: #FFEBC8;
+    --bad: #C93A30;
+    --bad-soft: #FDE0DD;
+    --info: #2A63CF;
+    --info-soft: #DDE8FC;
+    --grey: #6F6A5C;
+    --grey-soft: #EEEBE2;
+    --motor: #2A63CF;
+    --travel: #0E8E9A;
+    --health: #CC3B77;
+    --takaful: #7149D1;
+    --r-lg: 22px;
+    --r-md: 14px;
+    --r-sm: 10px;
+    --tap: 44px;
+    --tabbar: 72px;
+    --gap: clamp(14px, 1.2vw + 8px, 20px);
+}
+
+/* ============================================================ base */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.5;
+    min-height: 100vh
+}
+
+h1,
+h2,
+h3,
+.display {
+    font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: -.01em;
+    line-height: 1.2
+}
+
+h1 {
+    font-size: clamp(1.45rem, 1rem + 1.6vw, 1.9rem);
+    font-weight: 700
+}
+
+h2 {
+    font-size: clamp(1.05rem, .95rem + .45vw, 1.25rem);
+    font-weight: 700
+}
+
+h3 {
+    font-size: 1rem;
+    font-weight: 700
+}
+
+img,
+svg,
+video {
+    max-width: 100%
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit
+}
+
+button {
+    cursor: pointer
+}
+
+a {
+    color: inherit
+}
+
+small {
+    color: var(--muted);
+    display: block;
+    font-size: 12.5px
+}
+
+:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px
+}
+
+.sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden
+}
+
+svg.i {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex: none
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0
+}
+
+.muted {
+    color: var(--muted)
+}
+
+.num {
+    font-variant-numeric: tabular-nums
+}
+
+/* keep values like "RM 14,500.00" or "010203-**-****" on one line */
+.nowrap,
+td.num {
+    white-space: nowrap
+}
+
+.grow {
+    flex: 1;
+    min-width: 0
+}
+
+.stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px
+}
+
+/* ============================================================ colour tones (set --c and --s) */
+.t-ok {
+    --c: var(--ok);
+    --s: var(--ok-soft)
+}
+
+.t-warn {
+    --c: var(--warn);
+    --s: var(--warn-soft)
+}
+
+.t-bad {
+    --c: var(--bad);
+    --s: var(--bad-soft)
+}
+
+.t-info {
+    --c: var(--info);
+    --s: var(--info-soft)
+}
+
+.t-mute {
+    --c: var(--grey);
+    --s: var(--grey-soft)
+}
+
+.t-ink {
+    --c: var(--ink);
+    --s: var(--yellow)
+}
+
+.p-motor {
+    --c: var(--motor);
+    --s: var(--info-soft)
+}
+
+.p-travel {
+    --c: var(--travel);
+    --s: #D9F2F4
+}
+
+.p-health {
+    --c: var(--health);
+    --s: #FBE1EC
+}
+
+.p-takaful {
+    --c: var(--takaful);
+    --s: #ECE4FB
+}
+
+/* chart series colours */
+.c1 {
+    --c: var(--ink)
+}
+
+.c2 {
+    --c: var(--yellow)
+}
+
+.c3 {
+    --c: var(--travel)
+}
+
+.c4 {
+    --c: var(--health)
+}
+
+.c5 {
+    --c: var(--takaful)
+}
+
+/* ============================================================ app shell + group sidebar (phone first) */
+.app {
+    min-height: 100vh
+}
+
+.side {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    background: var(--ink);
+    color: #EFEAD9;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -6px 20px #0003
+}
+
+.side .logo,
+.side .agent {
+    display: none
+}
+
+.nav {
+    display: flex;
+    gap: 2px
+}
+
+.nav a {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 6px 2px;
+    border-radius: 12px;
+    color: #CFC9B6;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 11px
+}
+
+.nav a span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    line-height: 1.2
+}
+
+.nav a:hover {
+    background: var(--ink-2)
+}
+
+.nav a.on {
+    background: var(--yellow);
+    color: var(--ink)
+}
+
+.nav a.soon {
+    display: none
+}
+
+.nav a.out {
+    color: #F2B8B3
+}
+
+.side :focus-visible {
+    outline-color: var(--yellow)
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 8px
+}
+
+.logo b,
+.brand b {
+    background: var(--yellow);
+    color: var(--ink);
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    flex: none
+}
+
+.logo span {
+    font-size: 20px;
+    font-weight: 800;
+    color: #fff
+}
+
+.agent {
+    margin-top: auto;
+    background: var(--ink-2);
+    border-radius: var(--r-md);
+    padding: 14px;
+    gap: 12px;
+    align-items: center
+}
+
+.agent .av {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--yellow);
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    flex: none
+}
+
+.agent b {
+    display: block;
+    line-height: 1.3
+}
+
+.agent small {
+    color: #A9A38F
+}
+
+.agent a {
+    color: var(--yellow);
+    font-size: 12px;
+    font-weight: 700
+}
+
+.main {
+    width: 100%;
+    max-width: 1360px;
+    min-width: 0;
+    margin-inline: auto;
+    padding: 18px 16px calc(var(--tabbar) + 32px + env(safe-area-inset-bottom))
+}
+
+/* ============================================================ topbar, footer, public header */
+.top {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px
+}
+
+.top-text {
+    flex: 1;
+    min-width: 0
+}
+
+.top-text p {
+    color: var(--muted);
+    margin-top: 2px
+}
+
+.top-actions {
+    display: flex;
+    gap: 8px;
+    flex: none
+}
+
+.ic,
+.me {
+    width: var(--tap);
+    height: var(--tap);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    position: relative;
+    text-decoration: none
+}
+
+.ic {
+    background: var(--card);
+    border: 1px solid var(--line)
+}
+
+.ic:hover {
+    border-color: var(--ink)
+}
+
+.ic .ping {
+    position: absolute;
+    top: 9px;
+    right: 10px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--bad);
+    border: 2px solid var(--card)
+}
+
+.me {
+    background: var(--ink);
+    color: var(--yellow);
+    font-weight: 800
+}
+
+.foot {
+    margin-top: 32px;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center
+}
+
+.public-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    max-width: 1360px;
+    margin-inline: auto
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 800
+}
+
+.public-top .btn {
+    width: auto
+}
+
+/* ============================================================ cards and grids */
+.card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: clamp(16px, 1.5vw + 10px, 22px);
+    min-width: 0
+}
+
+.head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin-bottom: 14px
+}
+
+.head p {
+    color: var(--muted);
+    font-size: 13.5px
+}
+
+.sec {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 26px 0 12px
+}
+
+.grid {
+    display: grid;
+    gap: var(--gap);
+    grid-template-columns: minmax(0, 1fr)
+}
+
+/* auto-fit columns that never get narrower than 260px (or the screen) */
+.cols {
+    display: grid;
+    gap: var(--gap);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr))
+}
+
+/* hero + details: one column on phones, side by side on desktop */
+.duo {
+    display: grid;
+    gap: var(--gap);
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start
+}
+
+.mt {
+    margin-top: var(--gap)
+}
+
+/* ============================================================ hero (yellow) */
+.hero {
+    background: var(--yellow);
+    border: 0;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 18px
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    right: -70px;
+    top: -70px;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    border: 32px solid var(--yellow-ring);
+    opacity: .7;
+    pointer-events: none
+}
+
+.hero>* {
+    position: relative;
+    z-index: 1
+}
+
+.hero .lbl {
+    font-weight: 600;
+    opacity: .8
+}
+
+.big {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(2rem, 1.4rem + 3vw, 2.9rem);
+    font-weight: 800;
+    line-height: 1.05;
+    overflow-wrap: anywhere
+}
+
+.big small {
+    display: inline;
+    font-size: .45em;
+    font-weight: 700;
+    color: inherit;
+    margin-right: 4px
+}
+
+.hero-stats {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr))
+}
+
+.hero-stat {
+    background: #FFFFFFB8;
+    border-radius: var(--r-md);
+    padding: 10px 14px
+}
+
+.hero-stat b {
+    display: block;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(1rem, .9rem + .4vw, 1.15rem);
+    white-space: nowrap
+}
+
+.hero-stat span {
+    font-size: 12.5px;
+    color: #4B4636
+}
+
+/* ============================================================ KPI tiles */
+.kpis {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: minmax(0, 1fr)
+}
+
+.kpi {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 6px solid var(--c, var(--ink));
+    border-radius: var(--r-lg);
+    padding: 16px 18px;
+    min-width: 0
+}
+
+.kpi span {
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 13px
+}
+
+.kpi b {
+    display: block;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(1.3rem, 1.1rem + .6vw, 1.5rem);
+    line-height: 1.2;
+    white-space: nowrap
+}
+
+.kpi small {
+    margin-top: 2px
+}
+
+/* ============================================================ chips */
+.chip {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: var(--s, var(--grey-soft));
+    color: var(--c, var(--grey));
+    white-space: nowrap
+}
+
+.st-active {
+    --c: var(--ok);
+    --s: var(--ok-soft)
+}
+
+.st-frozen {
+    --c: var(--bad);
+    --s: var(--bad-soft)
+}
+
+.st-closed {
+    --c: var(--grey);
+    --s: var(--grey-soft)
+}
+
+.st-dormant {
+    --c: var(--warn);
+    --s: var(--warn-soft)
+}
+
+/* ============================================================ buttons (full width on phones) */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: var(--tap);
+    padding: 10px 20px;
+    border: 0;
+    border-radius: var(--r-md);
+    background: var(--yellow);
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    transition: background .15s, border-color .15s
+}
+
+.btn:hover {
+    background: #F5B800
+}
+
+.btn.dark {
+    background: var(--ink);
+    color: #fff
+}
+
+.btn.dark:hover {
+    background: #000
+}
+
+.btn.ghost {
+    background: var(--card);
+    border: 1.5px solid var(--line)
+}
+
+.btn.ghost:hover {
+    border-color: var(--ink)
+}
+
+.btn.ok {
+    background: var(--ok);
+    color: #fff
+}
+
+.btn.bad {
+    background: var(--bad);
+    color: #fff
+}
+
+.btn.sm {
+    padding: 8px 14px;
+    font-size: 13.5px
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+    opacity: .45;
+    cursor: not-allowed
+}
+
+.btnrow {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 16px
+}
+
+.link {
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 13.5px;
+    text-decoration: underline;
+    text-decoration-color: var(--yellow);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 3px;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap)
+}
+
+.back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: var(--tap);
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-weight: 600;
+    text-decoration: none
+}
+
+.back:hover {
+    color: var(--ink)
+}
+
+/* ============================================================ forms */
+.f {
+    display: block;
+    margin: 0 0 14px;
+    font-weight: 600
+}
+
+.f input,
+.f select,
+.f textarea {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 6px;
+    padding: 11px 12px;
+    border: 1.5px solid var(--line);
+    border-radius: var(--r-sm);
+    background: #fff;
+    font-size: 16px;
+    font-weight: 500
+}
+
+.f textarea {
+    min-height: 96px;
+    resize: vertical
+}
+
+.f input:focus,
+.f select:focus,
+.f textarea:focus {
+    outline: none;
+    border-color: var(--ink);
+    box-shadow: 0 0 0 3px var(--yellow-ring)
+}
+
+.f input[readonly] {
+    background: var(--bg);
+    color: var(--muted)
+}
+
+.f .hint {
+    font-weight: 500;
+    margin-top: 6px
+}
+
+.f.bad input,
+.f.bad select,
+.f.bad textarea {
+    border-color: var(--bad);
+    background: #FFF8F7
+}
+
+.err {
+    display: block;
+    color: var(--bad);
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 6px
+}
+
+.err:empty {
+    display: none
+}
+
+.fgrid {
+    display: grid;
+    gap: 0 14px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr))
+}
+
+.check {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin: 14px 0;
+    font-size: 14px;
+    min-height: var(--tap)
+}
+
+.check input {
+    margin-top: 2px;
+    width: 20px;
+    height: 20px;
+    accent-color: var(--ink);
+    flex: none
+}
+
+/* search + filters: stacked on phones, one row from tablet up */
+.filters {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px
+}
+
+.filters .f {
+    margin: 0
+}
+
+.filters .f input,
+.filters .f select {
+    margin-top: 0
+}
+
+.pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px
+}
+
+.pills a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 6px 16px;
+    border-radius: 99px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    text-decoration: none;
+    font-weight: 600
+}
+
+.pills a.on {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff
+}
+
+/* ============================================================ key-value rows and lists */
+.kv {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--line)
+}
+
+.kv:last-child {
+    border-bottom: 0
+}
+
+.kv span {
+    color: var(--muted)
+}
+
+.kv b {
+    text-align: right;
+    overflow-wrap: anywhere;
+    margin-left: auto
+}
+
+.rows {
+    list-style: none;
+    padding: 0
+}
+
+.rows li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px dashed var(--line)
+}
+
+.rows li:last-child {
+    border-bottom: 0
+}
+
+.rows .bub {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: var(--s, var(--grey-soft));
+    color: var(--c, var(--ink));
+    flex: none
+}
+
+.rows .t {
+    flex: 1;
+    min-width: 0
+}
+
+.rows .t b {
+    display: block;
+    overflow-wrap: anywhere
+}
+
+.amt {
+    font-weight: 800;
+    white-space: nowrap;
+    text-align: right
+}
+
+.amt.plus {
+    color: var(--ok)
+}
+
+.amt.minus {
+    color: var(--ink)
+}
+
+/* ============================================================ tables */
+.tbl {
+    padding: 6px 18px;
+    overflow-x: auto
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse
+}
+
+th {
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    padding: 12px 8px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap
+}
+
+td {
+    padding: 12px 8px;
+    border-bottom: 1px dashed var(--line);
+    vertical-align: middle
+}
+
+tr:last-child td {
+    border-bottom: 0
+}
+
+td.r,
+th.r {
+    text-align: right
+}
+
+/* ============================================================ timeline */
+.timeline {
+    list-style: none;
+    padding: 0
+}
+
+.timeline li {
+    position: relative;
+    padding: 0 0 20px 28px
+}
+
+.timeline li::before {
+    content: "";
+    position: absolute;
+    left: 3px;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--c, var(--ink));
+    box-shadow: 0 0 0 4px var(--s, var(--line))
+}
+
+.timeline li::after {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 24px;
+    bottom: 2px;
+    width: 2px;
+    background: var(--line)
+}
+
+.timeline li:last-child {
+    padding-bottom: 0
+}
+
+.timeline li:last-child::after {
+    display: none
+}
+
+.timeline b {
+    display: block
+}
+
+.timeline p {
+    margin-top: 2px
+}
+
+/* ============================================================ banners */
+.banner {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px 14px;
+    border-radius: var(--r-md);
+    background: var(--s, var(--info-soft));
+    color: var(--c, var(--info));
+    border-left: 5px solid var(--c, var(--info));
+    margin-bottom: 16px
+}
+
+.banner b {
+    display: block
+}
+
+.banner p {
+    color: var(--ink);
+    font-size: 14px
+}
+
+/* ============================================================ empty state, settings rows, pager */
+.empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+    padding: 28px 18px;
+    background: var(--bg);
+    border-radius: var(--r-md)
+}
+
+.empty p {
+    color: var(--muted);
+    max-width: 42ch
+}
+
+.empty-ic {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--card);
+    border: 1px solid var(--line);
+    margin-bottom: 4px
+}
+
+.setrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 64px;
+    padding: 10px 4px;
+    border-bottom: 1px dashed var(--line);
+    text-decoration: none
+}
+
+.setrow:last-child {
+    border-bottom: 0
+}
+
+.setrow:hover {
+    background: var(--bg)
+}
+
+.setrow-ic {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--bg);
+    display: grid;
+    place-items: center;
+    flex: none
+}
+
+.setrow-text {
+    flex: 1;
+    min-width: 0
+}
+
+.setrow-text b {
+    display: block
+}
+
+.setrow-go {
+    color: var(--muted)
+}
+
+.pager {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 16px
+}
+
+.pager-sum {
+    color: var(--muted);
+    font-size: 13.5px
+}
+
+.pager-btns {
+    display: flex;
+    align-items: center;
+    gap: 10px
+}
+
+.pager-btns .btn {
+    width: auto;
+    flex: 1
+}
+
+.pager-page {
+    font-weight: 700;
+    white-space: nowrap
+}
+
+/* ============================================================ dialog (nearly full screen on phones) */
+dialog.dlg {
+    border: 0;
+    padding: 0;
+    border-radius: var(--r-lg);
+    width: calc(100% - 16px);
+    max-width: 560px;
+    max-height: calc(100dvh - 16px);
+    margin: auto;
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: 0 20px 60px #0004
+}
+
+dialog.dlg::backdrop {
+    background: #26231C8C
+}
+
+dialog.dlg[open] {
+    animation: dlg-in .18s ease-out
+}
+
+@keyframes dlg-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+.dlg-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 18px 0
+}
+
+.dlg-x {
+    width: var(--tap);
+    height: var(--tap);
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--card);
+    display: grid;
+    place-items: center;
+    flex: none
+}
+
+.dlg-body {
+    padding: 14px 18px
+}
+
+.dlg-foot {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 10px;
+    padding: 0 18px 18px
+}
+
+/* ============================================================ charts (SVG, width 100%) */
+.chart svg {
+    display: block;
+    width: 100%;
+    height: auto
+}
+
+.chart text {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11px;
+    fill: var(--muted)
+}
+
+.chart .gridline {
+    stroke: var(--line);
+    stroke-width: 1
+}
+
+.chart .axis {
+    stroke: var(--muted);
+    stroke-width: 1
+}
+
+.chart .bar {
+    fill: var(--c, var(--ink))
+}
+
+.chart .line {
+    fill: none;
+    stroke: var(--c, var(--ink));
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+    stroke-linecap: round
+}
+
+.chart .area {
+    fill: var(--c, var(--yellow));
+    opacity: .25
+}
+
+.chart .dot {
+    fill: var(--card);
+    stroke: var(--c, var(--ink));
+    stroke-width: 2
+}
+
+.chart .val {
+    fill: var(--ink);
+    font-weight: 700
+}
+
+/* many bars: scroll sideways inside the card on phones */
+.chart-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch
+}
+
+.chart-scroll svg {
+    min-width: 560px
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin-top: 10px;
+    font-size: 12.5px;
+    font-weight: 600
+}
+
+.legend span::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: var(--c, var(--ink));
+    margin-right: 6px
+}
+
+/* horizontal bars: <svg class="hbar"><rect class="track" width="100%"/><rect class="fill" width="62%"/></svg> */
+.hbars {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px
+}
+
+.hbars li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 12px;
+    align-items: baseline
+}
+
+.hbars .hbar {
+    grid-column: 1 / -1
+}
+
+svg.hbar {
+    display: block;
+    width: 100%;
+    height: 10px
+}
+
+.hbar .track {
+    fill: var(--line);
+    height: 10px
+}
+
+.hbar .fill {
+    fill: var(--c, var(--ink));
+    height: 10px
+}
+
+/* ============================================================ toast */
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(var(--tabbar) + 16px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 20px);
+    max-width: calc(100% - 32px);
+    background: var(--ink);
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 99px;
+    font-weight: 600;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s, transform .25s;
+    z-index: 50
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0)
+}
+
+/* ============================================================ phone only: tables become stacked cards */
+@media (max-width: 599.98px) {
+    .tbl:not(.scroll) {
+        padding: 0;
+        background: none;
+        border: 0;
+        overflow: visible
+    }
+
+    .tbl:not(.scroll) table,
+    .tbl:not(.scroll) tbody,
+    .tbl:not(.scroll) tr,
+    .tbl:not(.scroll) td {
+        display: block;
+        width: 100%
+    }
+
+    .tbl:not(.scroll) thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0)
+    }
+
+    .tbl:not(.scroll) tbody tr {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--r-lg);
+        padding: 4px 16px;
+        margin-bottom: 12px
+    }
+
+    .tbl:not(.scroll) td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        text-align: right;
+        padding: 10px 0;
+        border-bottom: 1px dashed var(--line);
+        overflow-wrap: anywhere
+    }
+
+    .tbl:not(.scroll) tr td:last-child {
+        border-bottom: 0
+    }
+
+    .tbl:not(.scroll) td::before {
+        content: attr(data-label);
+        color: var(--muted);
+        font-size: 12.5px;
+        font-weight: 600;
+        text-align: left;
+        flex: none
+    }
+
+    .tbl:not(.scroll) td:not([data-label])::before,
+    .tbl:not(.scroll) td[colspan]::before {
+        display: none
+    }
+
+    .tbl:not(.scroll) td[colspan] {
+        display: block;
+        text-align: center
+    }
+
+    /* table that keeps its columns and scrolls inside its card */
+    .tbl.scroll table {
+        min-width: 560px
+    }
+}
+
+/* ============================================================ tablet: 600px and up */
+@media (min-width: 600px) {
+    :root {
+        --tabbar: 0px
+    }
+
+    .app {
+        display: grid;
+        grid-template-columns: 76px minmax(0, 1fr)
+    }
+
+    .side {
+        position: sticky;
+        inset: auto;
+        top: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        padding: 18px 10px;
+        border-radius: 0;
+        box-shadow: none;
+        z-index: 20
+    }
+
+    .side .logo {
+        display: flex;
+        justify-content: center;
+        padding: 0
+    }
+
+    .side .logo span {
+        display: none
+    }
+
+    .nav {
+        flex-direction: column;
+        gap: 4px
+    }
+
+    .nav a {
+        flex: none;
+        position: relative;
+        min-height: 48px;
+        padding: 12px 0
+    }
+
+    .nav a.soon {
+        display: flex;
+        opacity: .4;
+        pointer-events: none
+    }
+
+    /* labels become tooltips beside the icon */
+    .nav a span {
+        position: absolute;
+        left: calc(100% + 12px);
+        top: 50%;
+        transform: translateY(-50%);
+        max-width: none;
+        padding: 6px 10px;
+        border-radius: 8px;
+        background: var(--ink);
+        color: #fff;
+        font-size: 12.5px;
+        box-shadow: 0 4px 14px #0003;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .15s;
+        z-index: 40
+    }
+
+    .nav a:hover span,
+    .nav a:focus-visible span {
+        opacity: 1
+    }
+
+    .side .agent {
+        display: flex;
+        justify-content: center;
+        padding: 0;
+        background: none
+    }
+
+    .side .agent>div:not(.av) {
+        display: none
+    }
+
+    .main {
+        padding: 24px 24px 48px
+    }
+
+    .kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+
+    .btn {
+        width: auto
+    }
+
+    .btnrow {
+        flex-direction: row;
+        flex-wrap: wrap
+    }
+
+    .filters {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: flex-end
+    }
+
+    .filters .f {
+        flex: 1 1 200px
+    }
+
+    .pager {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between
+    }
+
+    .pager-btns .btn {
+        flex: none
+    }
+
+    .dlg-foot {
+        flex-direction: row;
+        justify-content: flex-end
+    }
+
+    .toast {
+        bottom: 24px
+    }
+
+    .public-top {
+        padding: 18px 24px
+    }
+}
+
+/* ============================================================ desktop: over 1024px */
+@media (min-width: 1025px) {
+    body {
+        font-size: 14.5px
+    }
+
+    .app {
+        grid-template-columns: 240px minmax(0, 1fr)
+    }
+
+    .side {
+        padding: 24px 16px;
+        gap: 28px
+    }
+
+    .side .logo {
+        justify-content: flex-start;
+        padding: 0 8px
+    }
+
+    .side .logo span {
+        display: inline
+    }
+
+    .nav a {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 12px;
+        min-height: 44px;
+        padding: 11px 12px;
+        font-size: 14px
+    }
+
+    .nav a span {
+        position: static;
+        transform: none;
+        padding: 0;
+        background: none;
+        color: inherit;
+        font-size: inherit;
+        box-shadow: none;
+        opacity: 1;
+        overflow: hidden;
+        text-overflow: ellipsis
+    }
+
+    .nav a.out {
+        display: none
+    }
+
+    .side .agent {
+        justify-content: flex-start;
+        padding: 14px;
+        background: var(--ink-2)
+    }
+
+    .side .agent>div:not(.av) {
+        display: block;
+        min-width: 0
+    }
+
+    .main {
+        padding: 28px 34px 60px
+    }
+
+    .duo {
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr)
+    }
+
+    .kpis {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr))
+    }
+
+    .f input,
+    .f select,
+    .f textarea {
+        font-size: 15px
+    }
+}
+
+/* ============================================================ large screens */
+@media (min-width: 1400px) {
+    .app {
+        grid-template-columns: 260px minmax(0, 1fr)
+    }
+
+    .main {
+        padding: 32px 48px 72px
+    }
+}
+
+/* ============================================================ motion */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important
+    }
+}

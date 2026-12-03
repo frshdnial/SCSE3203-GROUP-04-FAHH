@@ -93,6 +93,8 @@ public class Wallet {
 	public boolean hasTransactions() { return !transactions.isEmpty(); }
 
 	public String getStatusLabel() { return status.getLabel(); }
+	/** CSS class for the status chip in m1m5.css: st-active, st-frozen or st-closed. */
+	public String getStatusClass() { return "st-" + status.name().toLowerCase(); }
 	public String getMaskedNric() { return Fmt.maskNric(nric); }
 	public String getDateOfBirthText() { return Fmt.date(getDateOfBirth()); }
 	public String getOpenedDateText() { return Fmt.date(openedDate); }

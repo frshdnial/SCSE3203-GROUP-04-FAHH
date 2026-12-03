@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!--
+  Small reusable pieces for M1/M5 pages.
+
+  Empty state:   <div th:replace="~{fragments/ui :: empty('inbox', 'No transactions yet', 'Payouts you receive will show here.')}"></div>
+  Settings row:  <a th:replace="~{fragments/ui :: settingRow('/settings/security', 'lock', 'Security', 'PIN and sign-in')}"></a>
+  Pager:         <nav th:replace="~{fragments/ui :: pager(${pager})}"></nav>   (pager is a shared.Pager)
+-->
+
+<body>
+
+    <div th:fragment="empty(icon, title, text)" class="empty">
+        <span class="empty-ic"><svg class="i" aria-hidden="true">
+                <use th:href="'#' + ${icon}" />
+            </svg></span>
+        <b th:text="${title}">Nothing here yet</b>
+        <p th:text="${text}">Explanation</p>
+    </div>
+
+    <a th:fragment="settingRow(href, icon, title, text)" class="setrow" th:href="${href}">
+        <span class="setrow-ic"><svg class="i" aria-hidden="true">
+                <use th:href="'#' + ${icon}" />
+            </svg></span>
+        <span class="setrow-text"><b th:text="${title}">Title</b><small th:text="${text}">Detail</small></span>
+        <svg class="i setrow-go" aria-hidden="true">
+            <use href="#chevron" />
+        </svg>
+    </a>
+
+    <nav th:fragment="pager(p)" class="pager" aria-label="Pages" th:if="${p.isMultiPage()}">
+        <span class="pager-sum" th:text="${p.summary}">Showing 1-10 of 16</span>
+        <div class="pager-btns">
+            <a class="btn ghost sm" th:if="${p.hasPrev()}" th:href="${p.prevHref}" rel="prev">Previous</a>
+            <span class="pager-page" th:text="${p.pageLabel}">Page 1 of 2</span>
+            <a class="btn ghost sm" th:if="${p.hasNext()}" th:href="${p.nextHref}" rel="next">Next</a>
+        </div>
+    </nav>
+
+</body>
+
+</html>

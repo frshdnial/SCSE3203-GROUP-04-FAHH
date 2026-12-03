@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!--
+  Page parts for M1 (Wallet) and M5 (Insights). A signed-in page is built like this:
+
+  <head th:replace="~{fragments/m1m5 :: head('My wallet')}"></head>
+  <body>
+  <th:block th:replace="~{fragments/icons :: sprite}"></th:block>
+  <div class="app">
+      <aside th:replace="~{fragments/layout :: side('wallet')}"></aside>
+      <main class="main" id="main">
+          <header th:replace="~{fragments/m1m5 :: topbar('My wallet', 'Subtitle')}"></header>
+          ... page content ...
+          <footer th:replace="~{fragments/m1m5 :: footer}"></footer>
+      </main>
+  </div>
+  <th:block th:replace="~{fragments/m1m5 :: scripts}"></th:block>
+  </body>
+
+  The sidebar is the group's own fragment, so the menu is the same on every page.
+  m1m5.css is self-contained: it styles that sidebar and every M1/M5 component.
+-->
+
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="'Etiqa+ | ' + ${title}">Etiqa+</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/css/m1m5.css">
+</head>
+
+<body>
+
+    <header th:fragment="topbar(title, subtitle)" class="top">
+        <div class="top-text">
+            <h1 th:text="${title}">Page title</h1>
+            <p th:text="${subtitle}">Subtitle</p>
+        </div>
+        <div class="top-actions">
+            <button type="button" class="ic" aria-label="Notifications" data-go="Notifications"><svg class="i"
+                    aria-hidden="true">
+                    <use href="#bell" />
+                </svg><i class="ping"></i></button>
+            <a class="me" href="/settings" th:aria-label="'Settings for ' + ${currentUser.name}"
+                th:text="${currentUser.initials}">AR</a>
+        </div>
+    </header>
+
+    <footer th:fragment="footer" class="foot">Etiqa+ eWallet prototype with sample data. Today is fixed at 30 Nov
+        2026.</footer>
+
+    <th:block th:fragment="scripts">
+        <div class="toast" id="toast" role="status" aria-live="polite" th:text="${toast}"></div>
+        <script src="/js/m1m5.js" defer></script>
+    </th:block>
+
+    <header th:fragment="publicTop(linkHref, linkText)" class="public-top">
+        <a class="brand" href="/"><b class="display" aria-hidden="true">e+</b><span class="display">Etiqa+</span></a>
+        <a class="btn ghost" th:href="${linkHref}" th:text="${linkText}">Log in</a>
+    </header>
+
+</body>
+
+</html>
