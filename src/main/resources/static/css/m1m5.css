@@ -1702,3 +1702,152 @@ svg.hbar {
         scroll-behavior: auto !important
     }
 }
+
+/* ============================================================ public pages (no sidebar): register, forgot PIN */
+.pub {
+    width: 100%;
+    max-width: 1120px;
+    margin-inline: auto;
+    padding: 8px 16px 48px
+}
+
+.pub-narrow {
+    max-width: 680px
+}
+
+main.pub.pub-narrow,
+section.pub-narrow {
+    margin-inline: auto
+}
+
+.pub-intro {
+    margin: 8px 0 20px
+}
+
+.pub-intro p {
+    color: var(--muted);
+    margin-top: 4px;
+    max-width: 60ch
+}
+
+.eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px
+}
+
+/* form sections */
+.fs {
+    border: 0;
+    padding: 0;
+    margin: 0 0 8px;
+    min-width: 0
+}
+
+/* float takes the legend out of the fieldset border, so the divider line runs above it */
+.fs legend {
+    float: left;
+    width: 100%;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 0;
+    margin-bottom: 12px
+}
+
+.fs legend+* {
+    clear: both
+}
+
+.fs+.fs {
+    border-top: 1px dashed var(--line);
+    padding-top: 18px
+}
+
+.f label {
+    display: block
+}
+
+.f .check {
+    display: flex;
+    margin: 4px 0 0;
+    font-weight: 500
+}
+
+/* success badge */
+.badge-ok {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--card);
+    color: var(--ok);
+    display: grid;
+    place-items: center
+}
+
+.badge-ok svg.i {
+    width: 28px;
+    height: 28px;
+    stroke-width: 2.4
+}
+
+/* numbered steps */
+.numsteps {
+    list-style: none;
+    padding: 0;
+    counter-reset: step
+}
+
+.numsteps li {
+    counter-increment: step;
+    position: relative;
+    padding: 0 0 20px 50px;
+    min-height: 36px
+}
+
+.numsteps li:last-child {
+    padding-bottom: 0
+}
+
+.numsteps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--yellow);
+    color: var(--ink);
+    font-weight: 800;
+    display: grid;
+    place-items: center
+}
+
+.numsteps li::after {
+    content: "";
+    position: absolute;
+    left: 16px;
+    top: 40px;
+    bottom: 6px;
+    width: 2px;
+    background: var(--line)
+}
+
+.numsteps li:last-child::after {
+    display: none
+}
+
+.numsteps b {
+    display: block
+}
+
+@media (min-width: 600px) {
+    .pub {
+        padding: 8px 24px 56px
+    }
+}

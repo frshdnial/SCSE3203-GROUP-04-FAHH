@@ -8,6 +8,7 @@
  *             data-required          must not be empty
  *             data-pattern="^\d{12}$" must match this regular expression
  *             data-match="pin"        must equal the field with id="pin"
+ *             data-max="2008-11-30"   for dates: must be on or before this day (data-min: on or after)
  *             data-invalid="..."      message shown when a check fails
  *           The error appears in <small class="err" id="FIELDID-err"> (created if missing).
  */
@@ -47,6 +48,8 @@
         var ok = true;
         if (field.hasAttribute('data-required') && !value) ok = false;
         if (ok && value && field.dataset.pattern && !new RegExp(field.dataset.pattern).test(value)) ok = false;
+        if (ok && value && field.dataset.max && value > field.dataset.max) ok = false;
+        if (ok && value && field.dataset.min && value < field.dataset.min) ok = false;
         if (ok && field.dataset.match) {
             var other = document.getElementById(field.dataset.match);
             if (other && other.value !== field.value) ok = false;
@@ -60,7 +63,7 @@
         return ok;
     }
 
-    var CHECKED = '[data-required],[data-pattern],[data-match]';
+    var CHECKED = '[data-required],[data-pattern],[data-match],[data-max],[data-min]';
 
     document.addEventListener('submit', function (e) {
         var form = e.target;

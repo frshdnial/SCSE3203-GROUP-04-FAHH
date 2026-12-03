@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/m1m5 :: head('Forgot PIN')}"></head>
+
+<body>
+    <th:block th:replace="~{fragments/icons :: sprite}"></th:block>
+    <header th:replace="~{fragments/m1m5 :: publicTop('/login', 'Log in')}"></header>
+
+    <main class="pub pub-narrow" id="main">
+        <a class="back" href="/login"><svg class="i" aria-hidden="true">
+                <use href="#arrow-left" />
+            </svg>Back to sign in</a>
+
+        <div class="pub-intro">
+            <span class="eyebrow">M1 Customer Onboarding &amp; Wallet</span>
+            <h1>Forgot your PIN?</h1>
+            <p>For your safety, a PIN can only be reset after we confirm who you are. It takes three steps.</p>
+        </div>
+
+        <div class="card">
+            <ol class="numsteps">
+                <li>
+                    <b>Call Customer Care or visit any Etiqa branch</b>
+                    <p class="muted">Have your MyKad with you. We check your name and NRIC against your wallet.</p>
+                </li>
+                <li>
+                    <b>Get a reset code by SMS</b>
+                    <p class="muted">We send a 6-digit code to the mobile number registered to your wallet. It works
+                        for 10 minutes.</p>
+                </li>
+                <li>
+                    <b>Choose a new PIN</b>
+                    <p class="muted">Sign in with the code, then set a new 6-digit PIN. Your wallet, balance and
+                        history stay the same.</p>
+                </li>
+            </ol>
+        </div>
+
+        <div class="banner t-warn mt">
+            <svg class="i" aria-hidden="true">
+                <use href="#lock" />
+            </svg>
+            <div><b>We will never ask for your PIN.</b>
+                <p>Etiqa staff do not ask for your PIN or reset code by phone, SMS or email. Never share them.</p>
+            </div>
+        </div>
+
+        <div class="btnrow">
+            <a class="btn dark" href="/login">Back to sign in</a>
+            <a class="btn ghost" href="/register">Open a new wallet</a>
+        </div>
+
+        <footer th:replace="~{fragments/m1m5 :: footer}"></footer>
+    </main>
+
+    <th:block th:replace="~{fragments/m1m5 :: scripts}"></th:block>
+</body>
+
+</html>

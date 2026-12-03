@@ -9,6 +9,7 @@ import java.util.List;
 
 import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.shared.DemoClock;
 import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.shared.Fmt;
+import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.shared.Nric;
 
 /**
  * A customer's eWallet. The balance is never stored: it is always total received minus total used.
@@ -29,7 +30,7 @@ public class Wallet {
 
 	public Wallet(String id, String customerName, String nric, String mobile, String email, String address,
 			LocalDate openedDate, WalletStatus status) {
-		if (nric == null || !nric.matches("\\d{12}")) throw new IllegalArgumentException("NRIC must be 12 digits.");
+		if (Nric.birthDate(nric).isEmpty()) throw new IllegalArgumentException("NRIC must be 12 digits starting with a real date.");
 		this.id = id; this.customerName = customerName; this.nric = nric; this.mobile = mobile;
 		this.email = email; this.address = address; this.openedDate = openedDate; this.status = status;
 	}
@@ -61,11 +62,9 @@ public class Wallet {
 	public List<Transaction> getTransactions() { return List.copyOf(transactions); }
 	public List<StatusEvent> getHistory() { return List.copyOf(history); }
 
-	/** NRIC starts with YYMMDD. Years after the current two-digit year belong to the 1900s. */
+	/** From the NRIC's first 6 digits (YYMMDD). */
 	public LocalDate getDateOfBirth() {
-		int yy = Integer.parseInt(nric.substring(0, 2));
-		int century = yy > DemoClock.today().getYear() % 100 ? 1900 : 2000;
-		return LocalDate.of(century + yy, Integer.parseInt(nric.substring(2, 4)), Integer.parseInt(nric.substring(4, 6)));
+		return Nric.birthDate(nric).orElse(null);
 	}
 
 	public BigDecimal getTotalReceived() { return sum(true); }
