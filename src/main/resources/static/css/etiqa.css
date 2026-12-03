@@ -3624,3 +3624,56 @@ button.me {
 .tabs .tab:last-child:nth-child(odd) {
     grid-column: 1 / -1
 }
+
+
+/* FIX LOGIN ROLE TAB BAR */
+.tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    gap: 4px;
+    background: #EFE9D6;
+    border-radius: 12px;
+    padding: 5px;
+    margin: 18px 0 6px;
+    width: 100%;
+}
+
+.tab {
+    border: 0;
+    background: none;
+    padding: 10px 6px;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 13px;
+    line-height: 1.3;
+    color: var(--muted);
+    text-align: center;
+    white-space: normal;
+    min-width: 0;
+    cursor: pointer;
+}
+
+.tab.on {
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 0 1px 3px #0002;
+}
+
+/* RESPONSIVE TAB BAR */
+@media (max-width: 600px) {
+    .tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tab {
+        font-size: 12px;
+        padding: 10px 5px;
+    }
+}
+
+/* RESET PREVIOUS LAST TAB RULE */
+.tabs .tab:last-child:nth-child(odd) {
+    grid-column: auto;
+}
