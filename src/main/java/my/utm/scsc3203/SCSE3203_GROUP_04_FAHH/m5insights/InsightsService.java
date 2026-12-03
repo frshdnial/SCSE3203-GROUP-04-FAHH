@@ -13,6 +13,7 @@ import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.domain.Transaction;
 import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.domain.TransactionType;
 import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.domain.Wallet;
 import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.mock.MockDataService;
+import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.model.User;
 import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.shared.DemoClock;
 import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.shared.Fmt;
 
@@ -29,8 +30,8 @@ public class InsightsService {
 
 	public InsightsService(MockDataService data) { this.data = data; }
 
-	public CustomerInsights insights(String type, String from, String to) {
-		Wallet w = data.currentCustomerWallet();
+	public CustomerInsights insights(User customer, String type, String from, String to) {
+		Wallet w = data.walletOf(customer);
 		HistoryFilter filter = HistoryFilter.of(type, from, to);
 		List<MonthPoint> months = lastMonths(w);
 		LineChart balance = new LineChart(months.stream().map(MonthPoint::getEndBalanceValue).toList(), false,
@@ -101,11 +102,26 @@ public class InsightsService {
 		if (received.signum() == 0) return "No money has been paid into this wallet yet.";
 		int usedPct = w.getTotalUsed().multiply(BigDecimal.valueOf(100)).divide(received, 0, RoundingMode.HALF_UP)
 				.intValue();
-		return "Of the " + w.getTotalReceivedText() + " you received, you used " + usedPct + "%: "
-				+ Fmt.money(total(w, TransactionType.WITHDRAWAL)) + " withdrawn, "
-				+ Fmt.money(total(w, TransactionType.REINVESTMENT)) + " reinvested and "
-				+ Fmt.money(total(w, TransactionType.DONATION)) + " donated. " + w.getBalanceText()
-				+ " (" + (100 - usedPct) + "%) is still in your wallet.";
+		if (w.getTotalUsed().signum() == 0)
+			return "Of the " + w.getTotalReceivedText() + " you received, you have not used any yet. It is all still in your wallet.";
+		List<String> used = new ArrayList<>();
+		addPart(used, w, TransactionType.WITHDRAWAL, " withdrawn");
+		addPart(used, w, TransactionType.REINVESTMENT, " reinvested");
+		addPart(used, w, TransactionType.DONATION, " donated");
+		return "Of the " + w.getTotalReceivedText() + " you received, you used " + usedPct + "%: " + joinAnd(used) + ". "
+				+ w.getBalanceText() + " (" + (100 - usedPct) + "%) is still in your wallet.";
+	}
+
+	/** Adds "RM 1,000.00 withdrawn" only when the amount is above zero, so the sentence skips empty parts. */
+	private void addPart(List<String> parts, Wallet w, TransactionType type, String verb) {
+		BigDecimal amount = total(w, type);
+		if (amount.signum() > 0) parts.add(Fmt.money(amount) + verb);
+	}
+
+	/** "a", "a and b", "a, b and c". */
+	private static String joinAnd(List<String> parts) {
+		if (parts.size() == 1) return parts.get(0);
+		return String.join(", ", parts.subList(0, parts.size() - 1)) + " and " + parts.get(parts.size() - 1);
 	}
 
 	// ---------------------------------------------------------------- monthly figures
@@ -143,8 +159,9 @@ public class InsightsService {
 	private static String flowSummary(List<MonthPoint> months) {
 		MonthPoint most = months.stream().max(Comparator.comparing(MonthPoint::getReceived)).orElseThrow();
 		long usedMore = months.stream().filter(MonthPoint::isUsedMore).count();
-		return "You received the most in " + most.getLabel() + " (" + most.getReceivedText() + "). You used more than "
-				+ "you received in " + usedMore + " of the last " + months.size() + " months.";
+		String received = "You received the most in " + most.getLabel() + " (" + most.getReceivedText() + "). ";
+		if (usedMore == 0) return received + "In each of the last " + months.size() + " months, you used no more than you received.";
+		return received + "You used more than you received in " + usedMore + " of the last " + months.size() + " months.";
 	}
 
 	// ---------------------------------------------------------------- history table

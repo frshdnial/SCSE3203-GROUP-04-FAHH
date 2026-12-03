@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 
 import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.domain.Wallet;
 import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.mock.MockDataService;
+import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.model.User;
 
 /** M1: the signed-in customer's wallet pages. */
 @Service
@@ -15,9 +16,10 @@ public class WalletService {
 
 	public WalletService(MockDataService data) { this.data = data; }
 
-	public Wallet currentWallet() { return data.currentCustomerWallet(); }
+	/** The signed-in customer's own wallet (404 if the account has none). */
+	public Wallet walletOf(User customer) { return data.walletOf(customer); }
 
-	public WalletOverview overview() { return new WalletOverview(currentWallet()); }
+	public WalletOverview overview(User customer) { return new WalletOverview(walletOf(customer)); }
 
 	/** withdraw, reinvest, donate or limits. Anything else is empty (the controller answers 404). */
 	public Optional<WalletSection> section(String key) { return WalletSection.fromKey(key); }

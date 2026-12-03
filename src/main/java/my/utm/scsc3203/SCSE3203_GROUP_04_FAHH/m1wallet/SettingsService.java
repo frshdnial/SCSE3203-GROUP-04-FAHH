@@ -24,7 +24,7 @@ public class SettingsService {
 	public SettingsService(MockDataService data) { this.data = data; }
 
 	public ProfileDetails profile(User user) {
-		return new ProfileDetails(user, user.isCustomer() ? data.currentCustomerWallet() : null);
+		return new ProfileDetails(user, user.isCustomer() ? data.walletOf(user) : null);
 	}
 
 	/** The edit form for one detail. Empty for an unknown slug, or Address for staff (the page is a 404). */
@@ -57,7 +57,7 @@ public class SettingsService {
 
 	/** The customer's own wallet. Empty for officers and admins (the account pages are a 404). */
 	public Optional<Wallet> account(User user) {
-		return user.isCustomer() ? Optional.of(data.currentCustomerWallet()) : Optional.empty();
+		return user.isCustomer() ? Optional.of(data.walletOf(user)) : Optional.empty();
 	}
 
 	/** balance is the ?balance= value: only "0" changes anything (shows the allowed state). */
