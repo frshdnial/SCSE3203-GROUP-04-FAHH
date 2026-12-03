@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/m1m5 :: head(${e.field.title})}"></head>
+
+<body>
+    <th:block th:replace="~{fragments/icons :: sprite}"></th:block>
+    <div class="app">
+        <aside th:replace="~{fragments/layout :: side('settings')}"></aside>
+
+        <main class="main" id="main" th:with="f=${e.field}">
+            <header th:replace="~{fragments/m1m5 :: topbar(${e.heading}, ${e.currentText})}"></header>
+
+            <div class="narrow">
+                <a class="back" href="/settings/profile"><svg class="i" aria-hidden="true">
+                        <use href="#arrow-left" />
+                    </svg>Profile</a>
+
+                <form class="card" method="post" th:action="${f.href}" data-check novalidate>
+                    <div class="head">
+                        <h2 th:text="${f.title}">Contact number</h2>
+                    </div>
+
+                    <div th:class="${e.fieldClass}">
+                        <label for="value" th:text="${f.label}">Mobile number</label>
+                        <textarea th:if="${f.multiline}" id="value" name="value" rows="3" maxlength="200"
+                            th:text="${e.value}" data-required th:data-pattern="${f.pattern}"
+                            th:data-invalid="${f.invalid}" th:attr="autocomplete=${f.autocomplete}"
+                            aria-describedby="value-hint value-err"></textarea>
+                        <input th:unless="${f.multiline}" id="value" name="value" maxlength="80" th:value="${e.value}"
+                            data-required th:data-pattern="${f.pattern}" th:data-invalid="${f.invalid}"
+                            th:attr="type=${f.inputType},autocomplete=${f.autocomplete},inputmode=${f.inputMode}"
+                            aria-describedby="value-hint value-err">
+                        <small class="hint" id="value-hint" th:text="${f.hint}">Hint</small>
+                        <small class="err" id="value-err" th:text="${e.error}"></small>
+                    </div>
+
+                    <th:block th:if="${e.showIdentity}">
+                        <div class="kv"><span>NRIC</span><b class="nowrap" th:text="${e.maskedNric}">010203-**-****</b></div>
+                        <div class="kv"><span>Date of birth</span><b th:text="${e.dateOfBirthText}">3 Feb 2001</b></div>
+                        <p class="muted mt">Your NRIC and date of birth come from your MyKad. To correct them, visit any
+                            Etiqa branch with your MyKad.</p>
+                    </th:block>
+
+                    <div class="btnrow">
+                        <button class="btn dark" type="submit">Save changes</button>
+                        <a class="btn ghost" href="/settings/profile">Cancel</a>
+                    </div>
+                </form>
+            </div>
+
+            <footer th:replace="~{fragments/m1m5 :: footer}"></footer>
+        </main>
+    </div>
+    <th:block th:replace="~{fragments/m1m5 :: scripts}"></th:block>
+</body>
+
+</html>

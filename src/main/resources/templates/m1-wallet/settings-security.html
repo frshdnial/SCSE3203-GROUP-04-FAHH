@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/m1m5 :: head('Security')}"></head>
+
+<body>
+    <th:block th:replace="~{fragments/icons :: sprite}"></th:block>
+    <div class="app">
+        <aside th:replace="~{fragments/layout :: side('settings')}"></aside>
+
+        <main class="main" id="main">
+            <header th:replace="~{fragments/m1m5 :: topbar('Security', 'Change the 6-digit PIN you use to sign in.')}"></header>
+
+            <div class="narrow">
+                <a class="back" href="/settings"><svg class="i" aria-hidden="true">
+                        <use href="#arrow-left" />
+                    </svg>Settings</a>
+
+                <form class="card" method="post" action="/settings/security" data-check novalidate>
+                    <div class="head">
+                        <h2>Change PIN</h2>
+                    </div>
+
+                    <div th:class="${pc.fieldClass('current')}">
+                        <label for="current">Current PIN</label>
+                        <input id="current" name="current" type="password" inputmode="numeric" maxlength="6"
+                            autocomplete="current-password" data-required th:data-pattern="${pinPattern}"
+                            data-invalid="Enter your current 6-digit PIN." aria-describedby="current-err">
+                        <small class="err" id="current-err" th:text="${pc.error('current')}"></small>
+                    </div>
+                    <div class="fgrid">
+                        <div th:class="${pc.fieldClass('pin')}">
+                            <label for="pin">New PIN</label>
+                            <input id="pin" name="pin" type="password" inputmode="numeric" maxlength="6"
+                                autocomplete="new-password" data-required th:data-pattern="${pinPattern}"
+                                data-invalid="Your new PIN must be exactly 6 digits." aria-describedby="pin-hint pin-err">
+                            <small class="hint" id="pin-hint">6 digits. Avoid your birthday or 123456.</small>
+                            <small class="err" id="pin-err" th:text="${pc.error('pin')}"></small>
+                        </div>
+                        <div th:class="${pc.fieldClass('pin2')}">
+                            <label for="pin2">Re-enter new PIN</label>
+                            <input id="pin2" name="pin2" type="password" inputmode="numeric" maxlength="6"
+                                autocomplete="new-password" data-required data-match="pin"
+                                data-invalid="The two new PINs do not match." aria-describedby="pin2-err">
+                            <small class="err" id="pin2-err" th:text="${pc.error('pin2')}"></small>
+                        </div>
+                    </div>
+
+                    <div class="btnrow">
+                        <button class="btn dark" type="submit">Change PIN</button>
+                        <a class="btn ghost" href="/settings">Cancel</a>
+                    </div>
+                </form>
+
+                <div class="banner t-warn mt">
+                    <svg class="i" aria-hidden="true">
+                        <use href="#lock" />
+                    </svg>
+                    <div><b>We will never ask for your PIN.</b>
+                        <p>Etiqa staff do not ask for your PIN by phone, SMS or email. Forgot it? Sign out and choose
+                            Forgot PIN.</p>
+                    </div>
+                </div>
+            </div>
+
+            <footer th:replace="~{fragments/m1m5 :: footer}"></footer>
+        </main>
+    </div>
+    <th:block th:replace="~{fragments/m1m5 :: scripts}"></th:block>
+</body>
+
+</html>

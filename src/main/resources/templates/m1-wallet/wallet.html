@@ -12,6 +12,16 @@
             <header th:replace="~{fragments/m1m5 :: topbar('My Wallet', ${o.subtitle})}"></header>
             <nav th:replace="~{fragments/m1m5 :: walletTabs('overview')}"></nav>
 
+            <div class="banner t-ok" th:if="${closureRequested}" role="status">
+                <svg class="i" aria-hidden="true">
+                    <use href="#check" />
+                </svg>
+                <div>
+                    <b>Closure requested</b>
+                    <p th:text="${o.closureText}">We will close wallet W001 within 3 working days.</p>
+                </div>
+            </div>
+
             <div class="banner" th:if="${o.hasNotice()}" th:classappend="${o.noticeTone}" role="status">
                 <svg class="i" aria-hidden="true">
                     <use href="#lock" />

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/m1m5 :: head('Close wallet')}"></head>
+
+<body>
+    <th:block th:replace="~{fragments/icons :: sprite}"></th:block>
+    <div class="app">
+        <aside th:replace="~{fragments/layout :: side('settings')}"></aside>
+
+        <main class="main" id="main" th:with="w=${c.wallet}">
+            <header th:replace="~{fragments/m1m5 :: topbar('Close wallet', 'A wallet can only be closed when it is empty.')}"></header>
+
+            <div class="narrow">
+                <a class="back" href="/settings/account"><svg class="i" aria-hidden="true">
+                        <use href="#arrow-left" />
+                    </svg>Wallet account</a>
+
+                <section class="card" aria-labelledby="cl-h">
+                    <div class="head">
+                        <h2 id="cl-h" th:text="'eWallet ' + ${w.id}">eWallet W001</h2>
+                        <span class="chip" th:classappend="${w.statusClass}" th:text="${w.statusLabel}">Active</span>
+                    </div>
+                    <div class="kv"><span>Balance</span><b class="num nowrap" th:text="${c.balanceText}">RM 4,224.05</b></div>
+                    <div class="kv"><span>Holder</span><b th:text="${w.customerName}">Nur Aisyah binti Rahman</b></div>
+
+                    <th:block th:if="${c.allowed}">
+                        <div class="banner t-ok mt" role="status">
+                            <svg class="i" aria-hidden="true">
+                                <use href="#check" />
+                            </svg>
+                            <div><b>Your balance is RM 0.00. You can close this wallet.</b>
+                                <p th:if="${c.zeroDemo}">Demo: the balance is shown as RM 0.00 so you can try this step.</p>
+                            </div>
+                        </div>
+                        <ol class="numsteps">
+                            <li><b>We close the wallet within 3 working days</b>
+                                <p class="muted">You can still sign in and see your history until then.</p>
+                            </li>
+                            <li><b>Future payouts go to your bank account</b>
+                                <p class="muted">Claims officers will see that this wallet cannot receive payouts.</p>
+                            </li>
+                            <li><b>You can open a new wallet later</b>
+                                <p class="muted">A closed wallet cannot be opened again.</p>
+                            </li>
+                        </ol>
+                        <div class="btnrow">
+                            <button class="btn bad" type="button" data-open="closeDlg">Close wallet</button>
+                            <a class="btn ghost" href="/settings/account">Keep my wallet</a>
+                        </div>
+                    </th:block>
+
+                    <th:block th:unless="${c.allowed}">
+                        <div class="banner t-warn mt" role="status">
+                            <svg class="i" aria-hidden="true">
+                                <use href="#alert" />
+                            </svg>
+                            <div><b th:text="${c.blockedTitle}">Your balance must be RM 0.00.</b>
+                                <p th:text="${c.blockedText}">Withdraw or donate it first.</p>
+                            </div>
+                        </div>
+                        <div class="btnrow">
+                            <a class="btn dark" href="/customer/wallet/withdraw" th:if="${c.showWithdraw}">Withdraw to my
+                                bank</a>
+                            <a class="btn ghost" href="/settings/account/close?balance=0" th:if="${w.active}">See it at RM
+                                0.00 (demo)</a>
+                        </div>
+                    </th:block>
+                </section>
+            </div>
+
+            <footer th:replace="~{fragments/m1m5 :: footer}"></footer>
+        </main>
+    </div>
+
+    <dialog class="dlg" id="closeDlg" aria-labelledby="closeDlg-h" th:if="${c.allowed}">
+        <form method="post" action="/settings/account/close" data-check novalidate>
+            <input type="hidden" name="balance" value="0" th:if="${c.zeroDemo}">
+            <div class="dlg-head">
+                <h2 id="closeDlg-h" th:text="${c.dialogTitle}">Close wallet W001?</h2>
+                <button type="button" class="dlg-x" data-close aria-label="Close"><svg class="i" aria-hidden="true">
+                        <use href="#close" />
+                    </svg></button>
+            </div>
+            <div class="dlg-body">
+                <p>This cannot be undone. Payouts can no longer be paid into this wallet.</p>
+                <div class="f">
+                    <label class="check" for="confirmClose">
+                        <input id="confirmClose" name="confirm" type="checkbox" value="true" data-required
+                            data-invalid="Tick the box to confirm you want to close your wallet."
+                            aria-describedby="confirmClose-err">
+                        <span>I understand that my wallet will be closed for good.</span>
+                    </label>
+                    <small class="err" id="confirmClose-err"></small>
+                </div>
+            </div>
+            <div class="dlg-foot">
+                <button type="button" class="btn ghost" data-close>Keep my wallet</button>
+                <button type="submit" class="btn bad">Close wallet</button>
+            </div>
+        </form>
+    </dialog>
+    <th:block th:replace="~{fragments/m1m5 :: scripts}"></th:block>
+</body>
+
+</html>

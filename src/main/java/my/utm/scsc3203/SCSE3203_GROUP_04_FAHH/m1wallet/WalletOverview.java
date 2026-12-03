@@ -41,6 +41,12 @@ public class WalletOverview {
 	/** "true" when the tile is disabled, otherwise null so the attribute is left out. */
 	public String tileDisabled() { return isActionsEnabled() ? null : "true"; }
 
+	/** Shown once after the customer asks to close the wallet from Settings. */
+	public String getClosureText() {
+		return "We will close wallet " + wallet.getId()
+				+ " within 3 working days and email you when it is done. This demo does not save it.";
+	}
+
 	// ---------------------------------------------------------------- frozen / closed banner
 
 	public boolean hasNotice() { return !wallet.isActive(); }

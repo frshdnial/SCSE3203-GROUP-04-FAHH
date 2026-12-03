@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/m1m5 :: head('Wallet account')}"></head>
+
+<body>
+    <th:block th:replace="~{fragments/icons :: sprite}"></th:block>
+    <div class="app">
+        <aside th:replace="~{fragments/layout :: side('settings')}"></aside>
+
+        <main class="main" id="main">
+            <header th:replace="~{fragments/m1m5 :: topbar('Wallet account', 'The status of your Etiqa+ eWallet.')}"></header>
+
+            <div class="narrow">
+                <a class="back" href="/settings"><svg class="i" aria-hidden="true">
+                        <use href="#arrow-left" />
+                    </svg>Settings</a>
+
+                <section class="card" aria-labelledby="acct-h">
+                    <div class="head">
+                        <h2 id="acct-h" th:text="'eWallet ' + ${w.id}">eWallet W001</h2>
+                        <span class="chip" th:classappend="${w.statusClass}" th:text="${w.statusLabel}">Active</span>
+                    </div>
+                    <div class="kv"><span>Holder</span><b th:text="${w.customerName}">Nur Aisyah binti Rahman</b></div>
+                    <div class="kv"><span>Status</span><b th:text="${w.statusLabel}">Active</b></div>
+                    <div class="kv"><span>Balance</span><b class="num nowrap" th:text="${w.balanceText}">RM 4,224.05</b></div>
+                    <div class="kv"><span>Opened</span><b th:text="${w.openedDateText}">14 May 2026</b></div>
+                    <div class="kv"><span>Last activity</span><b th:text="${w.lastActivityText}">20 Nov 2026</b></div>
+                    <a class="link" href="/customer/wallet">Go to My Wallet</a>
+                </section>
+
+                <section class="card mt" aria-labelledby="close-h">
+                    <div class="head">
+                        <div>
+                            <h2 id="close-h">Close wallet</h2>
+                            <p>Closing is permanent. Your balance must be RM 0.00 first.</p>
+                        </div>
+                    </div>
+                    <a class="btn ghost danger" href="/settings/account/close">Close wallet</a>
+                </section>
+            </div>
+
+            <footer th:replace="~{fragments/m1m5 :: footer}"></footer>
+        </main>
+    </div>
+    <th:block th:replace="~{fragments/m1m5 :: scripts}"></th:block>
+</body>
+
+</html>

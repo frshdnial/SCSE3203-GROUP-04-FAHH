@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/m1m5 :: head('Settings')}"></head>
+
+<body>
+    <th:block th:replace="~{fragments/icons :: sprite}"></th:block>
+    <div class="app">
+        <aside th:replace="~{fragments/layout :: side('settings')}"></aside>
+
+        <main class="main" id="main">
+            <header th:replace="~{fragments/m1m5 :: topbar('Settings', 'Your profile, PIN and account.')}"></header>
+
+            <div class="narrow">
+                <section class="card who" aria-label="Signed in as">
+                    <span class="who-av" aria-hidden="true" th:text="${me.initials}">AR</span>
+                    <div class="who-text">
+                        <h2 th:text="${me.name}">Aisyah Rahman</h2>
+                        <p th:text="${me.title}">Customer</p>
+                        <small th:text="${me.email}">aisyah@etiqa.demo</small>
+                    </div>
+                </section>
+
+                <nav class="card mt" aria-label="Settings">
+                    <a th:replace="~{fragments/ui :: settingRow('/settings/profile', 'user', 'Profile', 'Your name and how we reach you')}"></a>
+                    <a th:replace="~{fragments/ui :: settingRow('/settings/security', 'lock', 'Security', 'Change your 6-digit PIN')}"></a>
+                    <th:block th:if="${me.customer}">
+                        <a th:replace="~{fragments/ui :: settingRow('/settings/account', 'wallet', 'Wallet account', 'Wallet status and closing your wallet')}"></a>
+                    </th:block>
+                    <a th:replace="~{fragments/ui :: settingRow('/logout', 'logout', 'Sign out', 'End this session on this device')}"></a>
+                </nav>
+            </div>
+
+            <footer th:replace="~{fragments/m1m5 :: footer}"></footer>
+        </main>
+    </div>
+    <th:block th:replace="~{fragments/m1m5 :: scripts}"></th:block>
+</body>
+
+</html>

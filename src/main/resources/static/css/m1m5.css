@@ -2129,3 +2129,56 @@ td small {
     color: var(--ink);
     font-size: 13.5px
 }
+
+/* ---------- Settings ---------- */
+
+.narrow {
+    max-width: 760px
+}
+
+.who {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap
+}
+
+.who-av {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    flex: none;
+    background: var(--yellow);
+    color: var(--ink);
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    font-size: 22px
+}
+
+.who-text {
+    min-width: 0
+}
+
+.who-text h2 {
+    font-size: clamp(18px, 2.4vw, 22px)
+}
+
+.who-text p {
+    color: var(--muted)
+}
+
+.who-text small {
+    color: var(--muted);
+    overflow-wrap: anywhere
+}
+
+.setrow-text small {
+    color: var(--muted);
+    overflow-wrap: anywhere
+}
+
+.narrow .numsteps {
+    margin-top: 16px
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/m1m5 :: head('Profile')}"></head>
+
+<body>
+    <th:block th:replace="~{fragments/icons :: sprite}"></th:block>
+    <div class="app">
+        <aside th:replace="~{fragments/layout :: side('settings')}"></aside>
+
+        <main class="main" id="main">
+            <header th:replace="~{fragments/m1m5 :: topbar('Profile', 'Choose a detail to change it.')}"></header>
+
+            <div class="narrow">
+                <a class="back" href="/settings"><svg class="i" aria-hidden="true">
+                        <use href="#arrow-left" />
+                    </svg>Settings</a>
+
+                <section class="card" aria-labelledby="profile-h">
+                    <div class="head">
+                        <div>
+                            <h2 id="profile-h">Your details</h2>
+                            <p th:text="${p.intro}">These details belong to eWallet W001.</p>
+                        </div>
+                    </div>
+                    <th:block th:each="f : ${p.fields}">
+                        <a th:replace="~{fragments/ui :: settingRow(${f.href}, ${f.icon}, ${f.title}, ${p.summary(f)})}"></a>
+                    </th:block>
+                </section>
+            </div>
+
+            <footer th:replace="~{fragments/m1m5 :: footer}"></footer>
+        </main>
+    </div>
+    <th:block th:replace="~{fragments/m1m5 :: scripts}"></th:block>
+</body>
+
+</html>
