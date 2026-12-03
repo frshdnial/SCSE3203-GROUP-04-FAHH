@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/m6 :: head('Disbursement performance')}"></head>
+
+<body>
+    <th:block th:replace="~{fragments/icons :: sprite}"></th:block>
+    <div class="app">
+        <aside th:replace="~{fragments/layout :: side('fin-performance')}"></aside>
+
+        <main class="main" id="main">
+            <header
+                th:replace="~{fragments/m1m5 :: topbar('Disbursement performance', 'How fast and how reliably approved payouts reach customer wallets. Read only.')}"></header>
+
+            <nav th:replace="~{fragments/m6 :: tabs('performance', ${failedCount})}"></nav>
+
+            <div class="m6-banner" th:if="${failedCount > 0}" role="status">
+                <div>
+                    <b th:text="${failedCount} + (${failedCount == 1} ? ' payout needs' : ' payouts need') + ' your attention'">3 payouts need your attention</b>
+                    <p>These failed after 3 automatic tries. Check the reason and retry by hand.</p>
+                </div>
+                <a class="m1-btn m1-dark m1-sm" href="/finance/disbursements/failed">Open failed queue</a>
+            </div>
+
+            <p class="result-line" role="status"
+                th:text="'As at ' + ${asAt} + '. Service target: money in the wallet within ' + ${sla} + ' minutes of approval.'">As at
+                30 Nov 2026.</p>
+
+            <section class="kpis k4" aria-label="Disbursement totals">
+                <article th:each="k : ${p.kpis}" th:class="'kpi ' + ${k.css}">
+                    <span th:text="${k.label}">Average turnaround</span>
+                    <b class="num" th:text="${k.value}">12 min</b>
+                    <small class="muted" th:text="${k.note}">Approval to credit</small>
+                </article>
+            </section>
+
+            <div class="pair mt">
+                <section class="card" aria-labelledby="days-h">
+                    <div class="m1-head">
+                        <div>
+                            <h2 id="days-h">Payouts per day</h2>
+                            <p id="days-sum"
+                                th:text="${p.total} + ' approved payouts in the last 7 days, ' + ${p.creditedTotalText} + ' credited.'">Summary</p>
+                        </div>
+                    </div>
+                    <div class="m6-days" role="img" aria-labelledby="days-h days-sum">
+                        <div class="m6-day" th:each="d : ${p.days}" th:title="${d.title}">
+                            <b th:text="${d.total}">3</b>
+                            <div class="m6-stack">
+                                <span class="m6-seg m6-open" th:style="'height:' + ${d.openHeight}"></span>
+                                <span class="m6-seg m6-bad" th:style="'height:' + ${d.failedHeight}"></span>
+                                <span class="m6-seg m6-ok" th:style="'height:' + ${d.creditedHeight}"></span>
+                            </div>
+                            <small th:text="${d.label}">30 Nov</small>
+                        </div>
+                    </div>
+                    <ul class="m6-legend">
+                        <li><i class="m6-ok"></i>Credited</li>
+                        <li><i class="m6-bad"></i>Failed</li>
+                        <li><i class="m6-open"></i>Processing or retrying</li>
+                    </ul>
+                    <details class="as-table">
+                        <summary>View as table</summary>
+                        <div class="m1-tbl scroll">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Day</th>
+                                        <th scope="col" class="r">Credited</th>
+                                        <th scope="col" class="r">Failed</th>
+                                        <th scope="col" class="r">Open</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="d : ${p.days}">
+                                        <th scope="row" th:text="${d.label}">30 Nov</th>
+                                        <td class="r num" th:text="${d.credited}">1</td>
+                                        <td class="r num" th:text="${d.failed}">0</td>
+                                        <td class="r num" th:text="${d.open}">0</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </details>
+                </section>
+
+                <section class="card" aria-labelledby="why-h">
+                    <div class="m1-head">
+                        <div>
+                            <h2 id="why-h">Why payouts failed</h2>
+                            <p>Every failed attempt in the log, grouped by the gateway's reason.</p>
+                        </div>
+                    </div>
+                    <ul class="hbars" th:if="${p.hasReasons()}">
+                        <li class="s-out" th:each="r : ${p.reasons}">
+                            <span class="hb-label" th:text="${r.label}">Bank gateway timeout</span>
+                            <b class="num" th:text="${r.countText}">4 attempts</b>
+                            <svg class="hbar" aria-hidden="true">
+                                <rect class="track" width="100%" height="10" rx="5" />
+                                <rect class="fill" height="10" rx="5" th:attr="width=${r.widthText}" />
+                            </svg>
+                            <small class="muted" th:text="${r.note}">40% of failed attempts</small>
+                        </li>
+                    </ul>
+                    <th:block th:unless="${p.hasReasons()}">
+                        <div th:replace="~{fragments/ui :: empty('check', 'No failures', 'Every attempt was credited.')}"></div>
+                    </th:block>
+                </section>
+            </div>
+
+            <section class="card mt" aria-labelledby="sla-h">
+                <div class="m1-head">
+                    <div>
+                        <h2 id="sla-h">SLA breaches</h2>
+                        <p th:text="'Payouts that were credited after ' + ${sla} + ' minutes, failed, or are still waiting past that time.'">Late payouts</p>
+                    </div>
+                </div>
+                <div class="m1-tbl flush" th:if="${p.hasBreaches()}">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Disbursement</th>
+                                <th scope="col">Customer</th>
+                                <th scope="col" class="r">Amount</th>
+                                <th scope="col">Approved</th>
+                                <th scope="col" class="r">Turnaround</th>
+                                <th scope="col">Status</th>
+                                <th scope="col" class="r"><span class="sr-only">Open</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="d : ${p.breaches}">
+                                <td data-label="Disbursement"><b th:text="${d.id}">DB-1001</b></td>
+                                <td data-label="Customer" th:text="${d.customerName}">Name</td>
+                                <td data-label="Amount" class="r num nowrap" th:text="${d.amountText}">RM 0.00</td>
+                                <td data-label="Approved" class="nowrap" th:text="${d.approvedText}">date</td>
+                                <td data-label="Turnaround" class="r num nowrap" th:text="${d.turnaroundText}">41 min</td>
+                                <td data-label="Status"><span class="chip" th:classappend="${d.css}"
+                                        th:text="${d.statusLabel}">Status</span></td>
+                                <td class="r"><a class="m1-btn m1-sm ghost" th:href="@{/finance/disbursements/{id}(id=${d.id})}"
+                                        th:attr="aria-label='View ' + ${d.id}">View</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <th:block th:unless="${p.hasBreaches()}">
+                    <div th:replace="~{fragments/ui :: empty('check', 'No SLA breaches', 'Every payout reached its wallet in time.')}"></div>
+                </th:block>
+            </section>
+
+            <footer th:replace="~{fragments/m1m5 :: footer}"></footer>
+        </main>
+    </div>
+    <th:block th:replace="~{fragments/m1m5 :: scripts}"></th:block>
+</body>
+
+</html>
