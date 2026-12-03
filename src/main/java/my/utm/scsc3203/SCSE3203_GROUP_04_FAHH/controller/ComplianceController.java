@@ -1,6 +1,7 @@
 package my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.controller;
 
 import java.util.List;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -135,7 +136,7 @@ public class ComplianceController {
         return "compliance/alerts-detail";
     }
 
-    @PostMapping("/alerts/{walletId}/decide")
+   @PostMapping("/alerts/{walletId}/decide")
     public String decideAccount(@PathVariable String walletId,
                                 @RequestParam String decision,
                                 @RequestParam(defaultValue = "") String remarks,
@@ -143,8 +144,14 @@ public class ComplianceController {
         User u = (User) session.getAttribute("user");
         if (u == null) return "redirect:/login";
 
-        store.decideAlert(walletId, decision, remarks);
-        ra.addFlashAttribute("success", "Account " + walletId + " has been marked as " + decision + ".");
-        return "redirect:/compliance/alerts/" + walletId;
+        try {
+            store.decideAlert(walletId, decision, remarks);
+            ra.addFlashAttribute("success",
+                    "Account " + walletId + " has been marked as " + decision + ".");
+            return "redirect:/compliance/alerts/" + walletId;
+        } catch (IllegalArgumentException e) {
+            ra.addFlashAttribute("error", e.getMessage());
+            return "redirect:/compliance/alerts";
+        }
     }
 }
