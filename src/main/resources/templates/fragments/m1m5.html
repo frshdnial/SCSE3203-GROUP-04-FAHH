@@ -46,8 +46,7 @@
                     aria-hidden="true">
                     <use href="#bell" />
                 </svg><i></i></button>
-            <a class="me" href="/settings" th:aria-label="'Settings for ' + ${currentUser.name}"
-                th:text="${currentUser.initials}">AR</a>
+            <th:block th:replace="~{fragments/layout :: profileMenu}"></th:block>
         </div>
     </header>
 
