@@ -5,7 +5,8 @@ public class User {
 		CUSTOMER("a customer", "Customer", "/customer/", "/customer/dashboard"),
 		OFFICER("an officer", "Claims officer", "/officer/", "/officer/payouts"),
 		ADMIN("an admin", "Admin", "/admin/", "/admin/wallets"),
-		COMPLIANCE("a compliance officer", "Compliance officer", "/compliance/", "/compliance/dashboard");
+		COMPLIANCE("a compliance officer", "Compliance officer", "/compliance/", "/compliance/dashboard"),
+		FINANCE("a finance officer", "Finance officer", "/finance/", "/finance/disbursements");
 
 		private final String article, tabLabel, area, home;
 
@@ -42,6 +43,7 @@ public class User {
 	public boolean isOfficer() { return role == Role.OFFICER; }
 	public boolean isAdmin() { return role == Role.ADMIN; }
 	public boolean isCompliance() { return role == Role.COMPLIANCE; }
+	public boolean isFinance() { return role == Role.FINANCE; }
 	public String getFirstName() { return name.split(" ")[0]; }
 	public String getInitials() {
 		String[] p = name.split(" ");
