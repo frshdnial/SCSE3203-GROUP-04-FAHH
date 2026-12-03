@@ -8,7 +8,9 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.domain.PayoutType;
 import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.domain.StatusEvent;
@@ -17,6 +19,7 @@ import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.domain.TransactionType;
 import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.domain.Wallet;
 import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.domain.WalletFilter;
 import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.domain.WalletStatus;
+import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.model.User;
 
 /**
  * In-memory sample wallets for M1 and M5. Resets every time the app restarts.
@@ -24,8 +27,6 @@ import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.domain.WalletStatus;
  */
 @Service
 public class MockDataService {
-
-	public static final String CUSTOMER_WALLET_ID = "W001";
 
 	private static final String SELF = "Customer (self-service)";
 	private static final String OPENED_DETAIL = "Opened online with MyKad and selfie check (eKYC).";
@@ -48,19 +49,24 @@ public class MockDataService {
 		return wallets.stream().filter(w -> w.getId().equalsIgnoreCase(id.trim())).findFirst();
 	}
 
-	/** The signed-in customer's wallet. In this prototype every customer sees W001. */
-	public Wallet currentCustomerWallet() {
-		return findById(CUSTOMER_WALLET_ID).orElseThrow();
+	/**
+	 * The signed-in customer's own wallet, matched by the sign-in email. 404 when the account has no wallet,
+	 * so one customer can never see another customer's wallet.
+	 */
+	public synchronized Wallet walletOf(User customer) {
+		return wallets.stream().filter(w -> w.getEmail().equalsIgnoreCase(customer.getEmail())).findFirst()
+				.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No eWallet for this account"));
 	}
 
-	/** W001 ... W016 exist, so this returns "W017". */
+	/** W001 ... W017 exist, so this returns "W018". */
 	public synchronized String nextWalletId() {
 		int max = wallets.stream().mapToInt(w -> Integer.parseInt(w.getId().substring(1))).max().orElse(0);
 		return String.format("W%03d", max + 1);
 	}
 
 	/**
-	 * Matches the query against name, wallet ID or NRIC (dashes ignored), then applies the status filter.
+	 * Matches the query against name (every word, any order), wallet ID, email or NRIC (dashes ignored),
+	 * then applies the status filter.
 	 * A blank query returns every wallet that passes the filter.
 	 */
 	public synchronized List<Wallet> search(String query, String filter) {
@@ -70,10 +76,19 @@ public class MockDataService {
 		return allWallets().stream()
 				.filter(f::matches)
 				.filter(w -> q.isEmpty()
-						|| w.getCustomerName().toLowerCase(Locale.ROOT).contains(q)
+						|| nameHasEveryWord(w.getCustomerName(), q)
 						|| w.getId().toLowerCase(Locale.ROOT).contains(q)
+						|| w.getEmail().toLowerCase(Locale.ROOT).contains(q)
 						|| (!digits.isEmpty() && digits.chars().allMatch(Character::isDigit) && w.getNric().contains(digits)))
 				.toList();
+	}
+
+	/** "aisyah rahman" matches "Nur Aisyah binti Rahman": every word of the query appears in the name. */
+	private static boolean nameHasEveryWord(String name, String query) {
+		String n = name.toLowerCase(Locale.ROOT);
+		for (String word : query.split("\\s+"))
+			if (!n.contains(word)) return false;
+		return true;
 	}
 
 	/** Active wallets with no transaction for more than 90 days, longest inactive first. */
@@ -202,6 +217,13 @@ public class MockDataService {
 		out(w, d(2026, 4, 3), TransactionType.WITHDRAWAL, "Remaining balance paid to next of kin", "3000.00");
 		w.changeStatus(WalletStatus.CLOSED, d(2026, 4, 10), "Wallet closed",
 				"Customer passed away. The remaining balance was paid to the next of kin.", "Lim Mei Ling");
+
+		// the second demo customer sign-in (daniel@etiqa.demo), so officers and admins can find him by name or email
+		w = wallet("W017", "Daniel Lim Wei Ming", "910318145527", "012-618 5527", "daniel@etiqa.demo",
+				"No. 8, Jalan SS 2/24, 47300 Petaling Jaya, Selangor", d(2026, 6, 8), WalletStatus.ACTIVE);
+		payout(w, d(2026, 7, 14), PayoutType.MEDICAL, "Medical claim - outpatient specialist", "1850.00");
+		out(w, d(2026, 7, 20), TransactionType.WITHDRAWAL, "Withdrawal to CIMB Bank ****5678", "1000.00");
+		payout(w, d(2026, 10, 10), PayoutType.TAKAFUL_DIVIDEND, "Takaful surplus dividend, third quarter 2026", "95.40");
 	}
 
 	// ---------------------------------------------------------------- helpers
