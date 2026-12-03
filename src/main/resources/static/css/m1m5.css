@@ -1422,6 +1422,14 @@ td small {
     align-items: flex-start
 }
 
+/* the hint sits under the search box, so line the button up with the box, not the hint */
+
+@media (min-width: 600px) {
+    .m1-filters.lookup-form {
+        align-items: flex-start
+    }
+}
+
 .verdict {
     display: flex;
     gap: 12px;
