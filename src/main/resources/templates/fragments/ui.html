@@ -6,6 +6,9 @@
   Empty state:   <div th:replace="~{fragments/ui :: empty('inbox', 'No transactions yet', 'Payouts you receive will show here.')}"></div>
   Settings row:  <a th:replace="~{fragments/ui :: settingRow('/settings/security', 'lock', 'Security', 'PIN and sign-in')}"></a>
   Pager:         <nav th:replace="~{fragments/ui :: pager(${pager})}"></nav>   (pager is a shared.Pager)
+  Status dialog: <dialog th:replace="~{fragments/ui :: statusDialog(${todayText})}"></dialog>
+                 opened by <button data-status-toggle data-action="freeze" data-wallet="W013" data-name="...">
+                 m1m5.js then updates [data-chip-for], [data-status-text-for], [data-history-for] for that wallet.
 -->
 
 <body>
@@ -36,6 +39,39 @@
             <a class="btn ghost sm" th:if="${p.hasNext()}" th:href="${p.nextHref}" rel="next">Next</a>
         </div>
     </nav>
+
+    <dialog th:fragment="statusDialog(todayText)" class="dlg" id="statusDlg" aria-labelledby="statusDlg-h"
+        th:attr="data-by=${currentUser.name},data-date=${todayText}">
+        <form method="dialog" data-check data-status-form novalidate>
+            <div class="dlg-head">
+                <h2 id="statusDlg-h"><span data-when="freeze">Freeze wallet </span><span data-when="reactivate"
+                        hidden>Reactivate wallet </span><span data-fill="wallet">W000</span>?</h2>
+                <button type="button" class="dlg-x" data-close aria-label="Close"><svg class="i" aria-hidden="true">
+                        <use href="#close" />
+                    </svg></button>
+            </div>
+            <div class="dlg-body">
+                <p data-when="freeze"><b data-fill="name">Customer</b> will not be able to withdraw, reinvest or
+                    donate until an admin reactivates the wallet.</p>
+                <p data-when="reactivate" hidden><b data-fill="name">Customer</b> will be able to withdraw, reinvest
+                    and donate again straight away.</p>
+                <div class="f">
+                    <label for="statusReason">Reason</label>
+                    <textarea id="statusReason" name="reason" rows="3" data-required data-pattern="^[\s\S]{5,}$"
+                        data-invalid="Enter a reason of at least 5 characters. It is kept in the status history."
+                        aria-describedby="statusReason-hint statusReason-err"></textarea>
+                    <small class="hint" id="statusReason-hint">The customer sees this reason on their My Wallet
+                        page.</small>
+                    <small class="err" id="statusReason-err"></small>
+                </div>
+            </div>
+            <div class="dlg-foot">
+                <button type="button" class="btn ghost" data-close>Cancel</button>
+                <button type="submit" class="btn bad" data-when="freeze">Freeze wallet</button>
+                <button type="submit" class="btn ok" data-when="reactivate" hidden>Reactivate wallet</button>
+            </div>
+        </form>
+    </dialog>
 
 </body>
 

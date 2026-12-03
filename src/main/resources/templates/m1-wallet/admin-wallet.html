@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/m1m5 :: head(${r.wallet.id} + ' ' + ${r.wallet.customerName})}"></head>
+
+<body>
+    <th:block th:replace="~{fragments/icons :: sprite}"></th:block>
+    <div class="app">
+        <aside th:replace="~{fragments/layout :: side('wallets')}"></aside>
+
+        <main class="main" id="main" th:with="w=${r.wallet}">
+            <a class="back" href="/admin/wallets"><svg class="i" aria-hidden="true">
+                    <use href="#arrow-left" />
+                </svg>All wallets</a>
+            <header
+                th:replace="~{fragments/m1m5 :: topbar(${w.customerName}, 'Wallet ' + ${w.id} + ' - opened ' + ${w.openedDateText})}">
+            </header>
+
+            <section class="duo">
+                <div class="card hero">
+                    <div class="hero-top">
+                        <p class="lbl">Balance</p>
+                        <span class="chips">
+                            <span class="chip" th:classappend="${w.statusClass}" th:text="${w.statusLabel}"
+                                th:attr="data-chip-for=${w.id}">Active</span>
+                            <span class="chip st-dormant" th:if="${w.dormant}"
+                                th:attr="data-dormant-for=${w.id}">Dormant</span>
+                        </span>
+                    </div>
+                    <div class="big num"><small>RM</small><span th:text="${w.balanceAmountText}">4,224.05</span></div>
+                    <div class="hero-stats">
+                        <div class="hero-stat"><b class="num" th:text="${w.totalReceivedText}">RM 18,524.05</b><span>Total
+                                received</span></div>
+                        <div class="hero-stat"><b class="num" th:text="${w.totalUsedText}">RM 14,300.00</b><span>Total
+                                used</span></div>
+                        <div class="hero-stat"><b th:text="${w.transactions.size()}">15</b><span>Transactions</span>
+                        </div>
+                    </div>
+                    <div class="btnrow">
+                        <button type="button" th:if="${r.hasAction()}" th:class="${r.action.buttonClass}"
+                            data-status-toggle
+                            th:attr="data-action=${r.action.key},data-wallet=${w.id},data-name=${w.customerName}"
+                            th:text="${r.action.label}">Freeze</button>
+                        <p th:unless="${r.hasAction()}">Closed wallets cannot be frozen or reactivated.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="head">
+                        <h2>Customer details</h2>
+                    </div>
+                    <div class="kv"><span>Name</span><b th:text="${w.customerName}">Name</b></div>
+                    <div class="kv"><span>NRIC</span><b class="nowrap" th:text="${w.maskedNric}">010203-**-****</b>
+                    </div>
+                    <div class="kv"><span>Date of birth</span><b th:text="${w.dateOfBirthText}">3 Feb 2001</b></div>
+                    <div class="kv"><span>Mobile</span><b class="nowrap" th:text="${w.mobile}">012-345 6789</b></div>
+                    <div class="kv"><span>Email</span><b th:text="${w.email}">email</b></div>
+                    <div class="kv"><span>Address</span><b th:text="${w.address}">Address</b></div>
+                    <div class="kv"><span>Opened</span><b th:text="${w.openedDateText}">14 May 2026</b></div>
+                    <div class="kv"><span>Status</span><b th:text="${w.statusLabel}"
+                            th:attr="data-status-text-for=${w.id}">Active</b></div>
+                    <div class="kv"><span>Last activity</span><b
+                            th:text="${w.lastActivityText} + ' (' + ${w.lastActivityAgo} + ')'">20 Nov 2026</b></div>
+                </div>
+            </section>
+
+            <section class="duo mt">
+                <div class="card" aria-labelledby="tx-h">
+                    <div class="head">
+                        <h2 id="tx-h">All transactions</h2>
+                        <span class="muted" th:text="${w.transactions.size()} + ' in total, newest first'">15 in
+                            total</span>
+                    </div>
+                    <div class="tbl flush" th:if="${w.hasTransactions()}">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Date</th>
+                                    <th scope="col">Type</th>
+                                    <th scope="col">Description</th>
+                                    <th scope="col" class="r">Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="t : ${w.transactions}">
+                                    <td data-label="Date" class="nowrap" th:text="${t.dateText}">20 Nov 2026</td>
+                                    <td data-label="Type" th:text="${t.title}">Reinvestment</td>
+                                    <td data-label="Description" th:text="${t.description}">Description</td>
+                                    <td data-label="Amount" class="r num" th:classappend="${t.amountClass}"
+                                        th:text="${t.signedAmountText}">- RM 2,000.00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <th:block th:unless="${w.hasTransactions()}">
+                        <div
+                            th:replace="~{fragments/ui :: empty('inbox', 'No transactions yet', 'Payouts and withdrawals for this wallet will show here.')}">
+                        </div>
+                    </th:block>
+                </div>
+
+                <div class="card" aria-labelledby="hist-h">
+                    <div class="head">
+                        <h2 id="hist-h">Status history</h2>
+                    </div>
+                    <ol class="timeline" th:attr="data-history-for=${w.id}">
+                        <li th:each="e : ${w.history}" th:class="${e.tone}">
+                            <b th:text="${e.title}">Wallet opened</b>
+                            <small th:text="${e.metaText}">14 May 2026 - Customer</small>
+                            <p th:text="${e.detail}">Detail</p>
+                        </li>
+                    </ol>
+                </div>
+            </section>
+
+            <footer th:replace="~{fragments/m1m5 :: footer}"></footer>
+        </main>
+    </div>
+    <dialog th:replace="~{fragments/ui :: statusDialog(${todayText})}"></dialog>
+    <th:block th:replace="~{fragments/m1m5 :: scripts}"></th:block>
+</body>
+
+</html>

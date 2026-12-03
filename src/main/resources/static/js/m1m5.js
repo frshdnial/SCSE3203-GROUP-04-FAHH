@@ -76,6 +76,11 @@
             e.preventDefault();
             firstBad.focus();
             toast('Please fix the highlighted fields.');
+            return;
+        }
+        if (form.hasAttribute('data-status-form')) {
+            e.preventDefault();
+            applyStatus(form);
         }
     });
 
@@ -89,9 +94,82 @@
         });
     });
 
+    /* ---------- admin freeze / reactivate (demo only, nothing is saved) ----------
+     * <button data-status-toggle data-action="freeze|reactivate" data-wallet="W013" data-name="...">
+     * opens <dialog id="statusDlg"> (fragments/ui :: statusDialog). On confirm, every element marked
+     * data-chip-for / data-status-text-for / data-dormant-for / data-history-for that wallet is updated.
+     */
+    var statusDlg = document.getElementById('statusDlg');
+    var statusOpener = null;
+
+    var STATUS = {
+        freeze: { chip: 'chip st-frozen', label: 'Frozen', next: 'reactivate', button: 'Reactivate',
+            removeTone: 'danger', addTone: 'okay', title: 'Wallet frozen', tone: 't-bad' },
+        reactivate: { chip: 'chip st-active', label: 'Active', next: 'freeze', button: 'Freeze',
+            removeTone: 'okay', addTone: 'danger', title: 'Wallet reactivated', tone: 't-ok' }
+    };
+
+    function openStatusDialog(btn) {
+        var action = btn.dataset.action;
+        statusOpener = btn;
+        statusDlg.dataset.action = action;
+        statusDlg.dataset.wallet = btn.dataset.wallet;
+        statusDlg.querySelectorAll('[data-when]').forEach(function (el) { el.hidden = el.dataset.when !== action; });
+        statusDlg.querySelectorAll('[data-fill="wallet"]').forEach(function (el) { el.textContent = btn.dataset.wallet; });
+        statusDlg.querySelectorAll('[data-fill="name"]').forEach(function (el) { el.textContent = btn.dataset.name; });
+        var form = statusDlg.querySelector('form');
+        form.reset();
+        form.classList.remove('checked');
+        form.querySelectorAll('.err').forEach(function (el) { el.textContent = ''; });
+        form.querySelectorAll('.f.bad').forEach(function (el) { el.classList.remove('bad'); });
+        statusDlg.showModal();
+        var reason = form.querySelector('textarea');
+        if (reason) reason.focus();
+    }
+
+    function applyStatus(form) {
+        var s = STATUS[statusDlg.dataset.action];
+        var id = statusDlg.dataset.wallet;
+        if (!s || !id) return;
+        var sel = function (attr) { return document.querySelectorAll('[' + attr + '="' + id + '"]'); };
+
+        sel('data-chip-for').forEach(function (el) { el.className = s.chip; el.textContent = s.label; });
+        sel('data-status-text-for').forEach(function (el) { el.textContent = s.label; });
+        sel('data-dormant-for').forEach(function (el) { el.hidden = true; });
+        document.querySelectorAll('[data-status-toggle][data-wallet="' + id + '"]').forEach(function (b) {
+            b.dataset.action = s.next;
+            b.textContent = s.button;
+            b.classList.remove(s.removeTone);
+            b.classList.add(s.addTone);
+        });
+        sel('data-history-for').forEach(function (list) {
+            var li = document.createElement('li');
+            li.className = s.tone;
+            var b = document.createElement('b');
+            b.textContent = s.title;
+            var meta = document.createElement('small');
+            meta.textContent = statusDlg.dataset.date + ' - ' + statusDlg.dataset.by + ' (demo, not saved)';
+            var p = document.createElement('p');
+            p.textContent = form.querySelector('textarea').value.trim();
+            li.append(b, meta, p);
+            list.prepend(li);
+        });
+
+        statusDlg.close();
+        if (statusOpener) statusOpener.focus();
+        toast('Demo only: the change is not saved');
+    }
+
     /* ---------- clicks: dialogs and "coming soon" ---------- */
 
     document.addEventListener('click', function (e) {
+        var toggle = e.target.closest('[data-status-toggle]');
+        if (toggle && statusDlg) {
+            e.preventDefault();
+            openStatusDialog(toggle);
+            return;
+        }
+
         var opener = e.target.closest('[data-open]');
         if (opener) {
             var dlg = document.getElementById(opener.dataset.open);

@@ -209,7 +209,7 @@ public class MockDataService {
 	private Wallet wallet(String id, String name, String nric, String mobile, String email, String address,
 			LocalDate opened, WalletStatus status) {
 		Wallet w = new Wallet(id, name, nric, mobile, email, address, opened, status);
-		w.addEvent(new StatusEvent(opened, "Wallet opened", OPENED_DETAIL, SELF));
+		w.addEvent(new StatusEvent(opened, "Wallet opened", OPENED_DETAIL, SELF, "t-ok"));
 		wallets.add(w);
 		return w;
 	}

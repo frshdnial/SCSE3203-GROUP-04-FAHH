@@ -104,7 +104,7 @@ public class RegistrationService {
 		Wallet w = new Wallet(data.nextWalletId(), f.getFullName(), Nric.normalize(f.getNric()), f.getMobile(),
 				f.getEmail(), f.getAddress(), today, WalletStatus.ACTIVE);
 		w.addEvent(new StatusEvent(today, "Wallet opened", "Opened online with MyKad and selfie check (eKYC).",
-				"Customer (self-service)"));
+				"Customer (self-service)", "t-ok"));
 		return w;
 	}
 

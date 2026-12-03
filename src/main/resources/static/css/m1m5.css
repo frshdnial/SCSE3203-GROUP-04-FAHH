@@ -2008,3 +2008,89 @@ a.tile[href]:hover {
         grid-row: 1
     }
 }
+
+/* ============================================================ admin wallet directory + detail */
+/* the hidden attribute must win over display rules such as .btn { display: inline-flex } */
+[hidden] {
+    display: none !important
+}
+
+.btn.ghost.danger {
+    color: var(--bad)
+}
+
+.btn.ghost.danger:hover {
+    border-color: var(--bad)
+}
+
+.btn.ghost.okay {
+    color: var(--ok)
+}
+
+.btn.ghost.okay:hover {
+    border-color: var(--ok)
+}
+
+.result-line {
+    color: var(--muted);
+    font-weight: 600;
+    margin: 0 0 12px
+}
+
+.chips {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    flex-wrap: wrap
+}
+
+td small {
+    margin-top: 2px
+}
+
+/* table that sits inside a card with a heading */
+.tbl.flush {
+    padding: 0;
+    border: 0;
+    border-radius: 0
+}
+
+@media (max-width: 599.98px) {
+    .actions .btn {
+        flex: 1
+    }
+
+    .tbl.flush tbody tr {
+        border: 0;
+        border-bottom: 1px dashed var(--line);
+        border-radius: 0;
+        padding: 4px 0;
+        margin: 0
+    }
+
+    .tbl.flush tbody tr:last-child {
+        border-bottom: 0
+    }
+}
+
+.btn {
+    white-space: nowrap
+}
+
+.dlg-body p {
+    margin-bottom: 14px
+}
+
+/* phones: row buttons share the full card width */
+@media (max-width: 599.98px) {
+    .tbl:not(.scroll) td .actions {
+        flex: 1;
+        justify-content: stretch
+    }
+}

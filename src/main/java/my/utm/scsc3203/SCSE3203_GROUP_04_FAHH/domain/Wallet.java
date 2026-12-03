@@ -48,7 +48,12 @@ public class Wallet {
 	/** Changes the status and records why in the history. */
 	public void changeStatus(WalletStatus newStatus, LocalDate date, String title, String detail, String by) {
 		this.status = newStatus;
-		addEvent(new StatusEvent(date, title, detail, by));
+		String tone = switch (newStatus) {
+			case ACTIVE -> "t-ok";
+			case FROZEN -> "t-bad";
+			case CLOSED -> "t-mute";
+		};
+		addEvent(new StatusEvent(date, title, detail, by, tone));
 	}
 
 	public String getId() { return id; }

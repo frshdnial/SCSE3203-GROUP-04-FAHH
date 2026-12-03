@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/m1m5 :: head('Wallet directory')}"></head>
+
+<body>
+    <th:block th:replace="~{fragments/icons :: sprite}"></th:block>
+    <div class="app">
+        <aside th:replace="~{fragments/layout :: side('wallets')}"></aside>
+
+        <main class="main" id="main">
+            <header
+                th:replace="~{fragments/m1m5 :: topbar('Wallet directory', 'Find any customer wallet, check its activity, and freeze or reactivate it.')}">
+            </header>
+
+            <form class="filters" method="get" action="/admin/wallets" role="search">
+                <div class="f grow">
+                    <label for="q" class="sr-only">Search wallets</label>
+                    <input id="q" name="q" type="search" th:value="${d.query}"
+                        placeholder="Search by name, NRIC or wallet ID" autocomplete="off">
+                </div>
+                <div class="f">
+                    <label for="status" class="sr-only">Status</label>
+                    <select id="status" name="status">
+                        <option th:each="f : ${d.filterOptions}" th:value="${f.key}" th:text="${f.text}"
+                            th:selected="${f.selected}">All (16)</option>
+                    </select>
+                </div>
+                <button class="btn dark" type="submit"><svg class="i" aria-hidden="true">
+                        <use href="#search" />
+                    </svg>Search</button>
+                <a class="btn ghost" href="/admin/wallets" th:if="${d.filtered}">Clear</a>
+            </form>
+
+            <p class="result-line" role="status" th:text="${d.resultLine}">16 wallets</p>
+
+            <th:block th:if="${d.empty}">
+                <div class="card">
+                    <div
+                        th:replace="~{fragments/ui :: empty('search', 'No wallets match', 'Try another name, NRIC or wallet ID, or set the status to All.')}">
+                    </div>
+                </div>
+            </th:block>
+
+            <div class="card tbl" th:unless="${d.empty}">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Wallet</th>
+                            <th scope="col">Customer</th>
+                            <th scope="col">NRIC</th>
+                            <th scope="col" class="r">Balance</th>
+                            <th scope="col">Last activity</th>
+                            <th scope="col">Status</th>
+                            <th scope="col" class="r"><span class="sr-only">Actions</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="r : ${d.rows}" th:with="w=${r.wallet}">
+                            <td data-label="Wallet"><b th:text="${w.id}">W001</b></td>
+                            <td data-label="Customer" th:text="${w.customerName}">Nur Aisyah binti Rahman</td>
+                            <td data-label="NRIC" class="nowrap" th:text="${w.maskedNric}">010203-**-****</td>
+                            <td data-label="Balance" class="r num" th:text="${w.balanceText}">RM 4,224.05</td>
+                            <td data-label="Last activity"><span><span class="nowrap"
+                                        th:text="${w.lastActivityText}">20 Nov 2026</span><small
+                                        th:text="${w.lastActivityAgo}">10 days ago</small></span></td>
+                            <td data-label="Status">
+                                <span class="chips">
+                                    <span class="chip" th:classappend="${w.statusClass}" th:text="${w.statusLabel}"
+                                        th:attr="data-chip-for=${w.id}">Active</span>
+                                    <span class="chip st-dormant" th:if="${w.dormant}"
+                                        th:attr="data-dormant-for=${w.id}">Dormant</span>
+                                </span>
+                            </td>
+                            <td>
+                                <div class="actions">
+                                    <a class="btn sm ghost" th:href="${r.href}"
+                                        th:aria-label="'View wallet ' + ${w.id}">View</a>
+                                    <button type="button" th:if="${r.hasAction()}"
+                                        th:class="${r.action.smallButtonClass}" data-status-toggle
+                                        th:attr="data-action=${r.action.key},data-wallet=${w.id},data-name=${w.customerName}"
+                                        th:text="${r.action.label}">Freeze</button>
+                                    <span class="muted nowrap" th:unless="${r.hasAction()}">No actions</span>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <nav th:replace="~{fragments/ui :: pager(${d.pager})}"></nav>
+            </div>
+
+            <footer th:replace="~{fragments/m1m5 :: footer}"></footer>
+        </main>
+    </div>
+    <dialog th:replace="~{fragments/ui :: statusDialog(${d.todayText})}"></dialog>
+    <th:block th:replace="~{fragments/m1m5 :: scripts}"></th:block>
+</body>
+
+</html>
