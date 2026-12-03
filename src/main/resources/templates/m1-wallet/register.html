@@ -5,159 +5,141 @@
 
 <body>
     <th:block th:replace="~{fragments/icons :: sprite}"></th:block>
-    <header th:replace="~{fragments/m1m5 :: publicTop('/login', 'Log in')}"></header>
+    <header th:replace="~{fragments/m1m5 :: publicTop('/login', 'Sign in')}"></header>
 
     <main class="pub" id="main">
 
-        <th:block th:unless="${result.created}">
+        <section class="pub-narrow" th:unless="${result.created}">
             <div class="pub-intro">
-                <span class="eyebrow">M1 Customer Onboarding &amp; Wallet</span>
-                <h1>Open your Etiqa+ wallet</h1>
-                <p>Takes about two minutes. Claim payouts and matured benefits are paid straight into your wallet.</p>
+                <span class="eyebrow">eWallet registration</span>
+                <h1>Register for an Etiqa+ eWallet</h1>
+                <p>Approved claim payouts and matured policy benefits are credited directly to your eWallet.
+                    Registration takes approximately two minutes.</p>
+            </div>
+
+            <div class="card m1-head">
+                <div>
+                    <h2>Existing eWallet holder?</h2>
+                    <p>Sign in with your registered email address and PIN.</p>
+                </div>
+                <div class="actions">
+                    <a class="m1-btn ghost" href="/login">Sign in</a>
+                    <a class="m1-btn ghost" href="/login/forgot">Reset PIN</a>
+                </div>
             </div>
 
             <div class="banner t-bad" role="alert" th:if="${result.hasErrors()}">
                 <svg class="i" aria-hidden="true">
                     <use href="#alert" />
                 </svg>
-                <div><b th:text="'Please fix ' + ${result.errorCount} + ' field(s) below.'">Please fix the fields
-                        below.</b>
-                    <p>Your details are kept, but please enter your PIN again.</p>
+                <div><b th:text="'Please correct ' + ${result.errorCount} + ' field(s) below.'">Please correct the
+                        fields below.</b>
+                    <p>Your details have been retained. For your security, please re-enter your PIN.</p>
                 </div>
             </div>
 
-            <div class="duo">
-                <form class="card" method="post" action="/register" data-check novalidate>
+            <form class="card" method="post" action="/register" data-check novalidate>
 
-                    <fieldset class="fs">
-                        <legend>About you</legend>
-                        <div th:class="${result.fieldClass('fullName')}">
-                            <label for="fullName">Full name as on MyKad</label>
-                            <input id="fullName" name="fullName" type="text" autocomplete="name" maxlength="80"
-                                th:value="${result.form.fullName}" data-required th:data-pattern="${patterns['name']}"
-                                data-invalid="Enter your full name exactly as on your MyKad (letters only, e.g. Nur Aisyah binti Rahman)."
-                                aria-describedby="fullName-err">
-                            <small class="err" id="fullName-err" th:text="${result.error('fullName')}"></small>
-                        </div>
-                        <div class="fgrid">
-                            <div th:class="${result.fieldClass('nric')}">
-                                <label for="nric">NRIC (MyKad number)</label>
-                                <input id="nric" name="nric" type="text" inputmode="numeric" maxlength="14"
-                                    placeholder="010203-01-7765" th:value="${result.form.nric}" data-required
-                                    th:data-pattern="${patterns['nric']}"
-                                    data-invalid="Enter the 12 digits on your MyKad, e.g. 010203-01-7765."
-                                    aria-describedby="nric-hint nric-err">
-                                <small class="hint" id="nric-hint">12 digits. Dashes are optional.</small>
-                                <small class="err" id="nric-err" th:text="${result.error('nric')}"></small>
-                            </div>
-                            <div th:class="${result.fieldClass('dob')}">
-                                <label for="dob">Date of birth</label>
-                                <input id="dob" name="dob" type="date" autocomplete="bday" th:max="${maxDob}"
-                                    th:data-max="${maxDob}" th:value="${result.form.dob}" data-required
-                                    data-invalid="Enter your date of birth. You must be 18 or older."
-                                    aria-describedby="dob-hint dob-err">
-                                <small class="hint" id="dob-hint">You must be 18 or older.</small>
-                                <small class="err" id="dob-err" th:text="${result.error('dob')}"></small>
-                            </div>
-                        </div>
-                    </fieldset>
-
-                    <fieldset class="fs">
-                        <legend>How we reach you</legend>
-                        <div class="fgrid">
-                            <div th:class="${result.fieldClass('mobile')}">
-                                <label for="mobile">Mobile number</label>
-                                <input id="mobile" name="mobile" type="tel" autocomplete="tel" inputmode="tel"
-                                    placeholder="012-345 6789" th:value="${result.form.mobile}" data-required
-                                    th:data-pattern="${patterns['mobile']}"
-                                    data-invalid="Enter a Malaysian mobile number, e.g. 012-345 6789."
-                                    aria-describedby="mobile-err">
-                                <small class="err" id="mobile-err" th:text="${result.error('mobile')}"></small>
-                            </div>
-                            <div th:class="${result.fieldClass('email')}">
-                                <label for="email">Email</label>
-                                <input id="email" name="email" type="email" autocomplete="email"
-                                    placeholder="name@example.com" th:value="${result.form.email}" data-required
-                                    th:data-pattern="${patterns['email']}"
-                                    data-invalid="Enter a valid email address, e.g. name@example.com."
-                                    aria-describedby="email-err">
-                                <small class="err" id="email-err" th:text="${result.error('email')}"></small>
-                            </div>
-                        </div>
-                        <div th:class="${result.fieldClass('address')}">
-                            <label for="address">Home address</label>
-                            <textarea id="address" name="address" rows="3" autocomplete="street-address"
-                                th:text="${result.form.address}" data-required data-pattern="^[\s\S]{10,}$"
-                                data-invalid="Enter your full home address, including postcode and state."
-                                aria-describedby="address-err"></textarea>
-                            <small class="err" id="address-err" th:text="${result.error('address')}"></small>
-                        </div>
-                    </fieldset>
-
-                    <fieldset class="fs">
-                        <legend>Your 6-digit PIN</legend>
-                        <div class="fgrid">
-                            <div th:class="${result.fieldClass('pin')}">
-                                <label for="pin">PIN</label>
-                                <input id="pin" name="pin" type="password" inputmode="numeric" maxlength="6"
-                                    autocomplete="new-password" data-required th:data-pattern="${patterns['pin']}"
-                                    data-invalid="Your PIN must be exactly 6 digits." aria-describedby="pin-hint pin-err">
-                                <small class="hint" id="pin-hint">Avoid your birthday or 123456.</small>
-                                <small class="err" id="pin-err" th:text="${result.error('pin')}"></small>
-                            </div>
-                            <div th:class="${result.fieldClass('pin2')}">
-                                <label for="pin2">Re-enter PIN</label>
-                                <input id="pin2" name="pin2" type="password" inputmode="numeric" maxlength="6"
-                                    autocomplete="new-password" data-required data-match="pin"
-                                    data-invalid="The two PINs do not match." aria-describedby="pin2-err">
-                                <small class="err" id="pin2-err" th:text="${result.error('pin2')}"></small>
-                            </div>
-                        </div>
-                    </fieldset>
-
-                    <div th:class="${result.fieldClass('terms')}">
-                        <label class="check" for="terms">
-                            <input id="terms" name="terms" type="checkbox" value="true" th:checked="${result.form.terms}"
-                                data-required data-invalid="Please accept the terms to open a wallet."
-                                aria-describedby="terms-err">
-                            <span>I agree to the Etiqa+ eWallet terms and conditions and the privacy notice, and confirm
-                                the details above are mine.</span>
-                        </label>
-                        <small class="err" id="terms-err" th:text="${result.error('terms')}"></small>
+                <fieldset class="fs">
+                    <legend>Personal information</legend>
+                    <div th:class="${result.fieldClass('fullName')}">
+                        <label for="fullName">Full name (as per MyKad)</label>
+                        <input id="fullName" name="fullName" type="text" autocomplete="name" maxlength="80"
+                            th:value="${result.form.fullName}" data-required th:data-pattern="${patterns['name']}"
+                            data-invalid="Please enter your full name as it appears on your MyKad, e.g. Nur Aisyah binti Rahman."
+                            aria-describedby="fullName-err">
+                        <small class="err" id="fullName-err" th:text="${result.error('fullName')}"></small>
                     </div>
-
-                    <button class="m1-btn m1-dark" type="submit">Open my wallet</button>
-                </form>
-
-                <aside class="stack">
-                    <div class="card">
-                        <h2>What you need</h2>
-                        <ul class="rows">
-                            <li><span class="bub t-info"><svg class="i" aria-hidden="true">
-                                        <use href="#card" />
-                                    </svg></span><span class="m1-t"><b>Your MyKad</b><small>Name and NRIC must match it
-                                        exactly.</small></span></li>
-                            <li><span class="bub t-ok"><svg class="i" aria-hidden="true">
-                                        <use href="#bell" />
-                                    </svg></span><span class="m1-t"><b>A Malaysian mobile number</b><small>We send payout
-                                        alerts and PIN reset codes here.</small></span></li>
-                            <li><span class="bub t-warn"><svg class="i" aria-hidden="true">
-                                        <use href="#lock" />
-                                    </svg></span><span class="m1-t"><b>A 6-digit PIN</b><small>You use it to sign in and to
-                                        approve withdrawals.</small></span></li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h2>Already have a wallet?</h2>
-                        <p class="muted">Sign in with your email and PIN.</p>
-                        <div class="m1-btnrow">
-                            <a class="m1-btn ghost" href="/login">Log in</a>
-                            <a class="link" href="/login/forgot">Forgot PIN?</a>
+                    <div class="fgrid">
+                        <div th:class="${result.fieldClass('nric')}">
+                            <label for="nric">NRIC number</label>
+                            <input id="nric" name="nric" type="text" inputmode="numeric" maxlength="14"
+                                placeholder="010203-01-7765" th:value="${result.form.nric}" data-required
+                                th:data-pattern="${patterns['nric']}"
+                                data-invalid="Please enter a valid 12-digit NRIC number, e.g. 010203-01-7765."
+                                aria-describedby="nric-hint nric-err">
+                            <small class="hint" id="nric-hint">12 digits; dashes are optional.</small>
+                            <small class="err" id="nric-err" th:text="${result.error('nric')}"></small>
+                        </div>
+                        <div th:class="${result.fieldClass('dob')}">
+                            <label for="dob">Date of birth</label>
+                            <input id="dob" name="dob" type="date" autocomplete="bday" th:max="${maxDob}"
+                                th:data-max="${maxDob}" th:value="${result.form.dob}" data-required
+                                data-invalid="Please enter your date of birth. Applicants must be at least 18 years of age."
+                                aria-describedby="dob-hint dob-err">
+                            <small class="hint" id="dob-hint">Applicants must be at least 18 years of age.</small>
+                            <small class="err" id="dob-err" th:text="${result.error('dob')}"></small>
                         </div>
                     </div>
-                </aside>
-            </div>
-        </th:block>
+                </fieldset>
+
+                <fieldset class="fs">
+                    <legend>Contact details</legend>
+                    <div class="fgrid">
+                        <div th:class="${result.fieldClass('mobile')}">
+                            <label for="mobile">Mobile number</label>
+                            <input id="mobile" name="mobile" type="tel" autocomplete="tel" inputmode="tel"
+                                placeholder="012-345 6789" th:value="${result.form.mobile}" data-required
+                                th:data-pattern="${patterns['mobile']}"
+                                data-invalid="Please enter a valid Malaysian mobile number, e.g. 012-345 6789."
+                                aria-describedby="mobile-err">
+                            <small class="err" id="mobile-err" th:text="${result.error('mobile')}"></small>
+                        </div>
+                        <div th:class="${result.fieldClass('email')}">
+                            <label for="email">Email address</label>
+                            <input id="email" name="email" type="email" autocomplete="email"
+                                placeholder="name@example.com" th:value="${result.form.email}" data-required
+                                th:data-pattern="${patterns['email']}"
+                                data-invalid="Please enter a valid email address, e.g. name@example.com."
+                                aria-describedby="email-err">
+                            <small class="err" id="email-err" th:text="${result.error('email')}"></small>
+                        </div>
+                    </div>
+                    <div th:class="${result.fieldClass('address')}">
+                        <label for="address">Residential address</label>
+                        <textarea id="address" name="address" rows="3" autocomplete="street-address"
+                            th:text="${result.form.address}" data-required data-pattern="^[\s\S]{10,}$"
+                            data-invalid="Please enter your full residential address, including postcode and state."
+                            aria-describedby="address-err"></textarea>
+                        <small class="err" id="address-err" th:text="${result.error('address')}"></small>
+                    </div>
+                </fieldset>
+
+                <fieldset class="fs">
+                    <legend>Security PIN</legend>
+                    <div class="fgrid">
+                        <div th:class="${result.fieldClass('pin')}">
+                            <label for="pin">6-digit PIN</label>
+                            <input id="pin" name="pin" type="password" inputmode="numeric" maxlength="6"
+                                autocomplete="new-password" data-required th:data-pattern="${patterns['pin']}"
+                                data-invalid="Your PIN must consist of exactly 6 digits." aria-describedby="pin-hint pin-err">
+                            <small class="hint" id="pin-hint">Do not use your date of birth or a sequence such as 123456.</small>
+                            <small class="err" id="pin-err" th:text="${result.error('pin')}"></small>
+                        </div>
+                        <div th:class="${result.fieldClass('pin2')}">
+                            <label for="pin2">Confirm PIN</label>
+                            <input id="pin2" name="pin2" type="password" inputmode="numeric" maxlength="6"
+                                autocomplete="new-password" data-required data-match="pin"
+                                data-invalid="The PINs entered do not match." aria-describedby="pin2-err">
+                            <small class="err" id="pin2-err" th:text="${result.error('pin2')}"></small>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div th:class="${result.fieldClass('terms')}">
+                    <label class="check" for="terms">
+                        <input id="terms" name="terms" type="checkbox" value="true" th:checked="${result.form.terms}"
+                            data-required data-invalid="You must accept the Terms and Conditions to proceed."
+                            aria-describedby="terms-err">
+                        <span>I have read and agree to the Etiqa+ eWallet Terms and Conditions and Privacy Notice, and
+                            I confirm that the information provided is true and accurate.</span>
+                    </label>
+                    <small class="err" id="terms-err" th:text="${result.error('terms')}"></small>
+                </div>
+
+                <button class="m1-btn m1-dark" type="submit">Submit registration</button>
+            </form>
+        </section>
 
         <section class="pub-narrow" th:if="${result.created}" th:with="w=${result.wallet}">
             <div class="card hero" role="status">
@@ -165,8 +147,8 @@
                         <use href="#check" />
                     </svg></span>
                 <div class="hero-text">
-                    <h1 th:text="'Wallet ' + ${w.id} + ' created'">Wallet W017 created</h1>
-                    <p th:text="'Welcome, ' + ${w.customerName} + '. Your wallet is ready to receive payouts.'">
+                    <h1 th:text="'eWallet ' + ${w.id} + ' registered'">eWallet W017 registered</h1>
+                    <p th:text="'Welcome, ' + ${w.customerName} + '. Your eWallet is now active and ready to receive payouts.'">
                         Welcome.</p>
                 </div>
                 <div class="hero-text">
@@ -177,30 +159,30 @@
 
             <div class="card mt">
                 <div class="m1-head">
-                    <h2>Wallet details</h2><span class="chip" th:classappend="${w.statusClass}"
+                    <h2>eWallet details</h2><span class="chip" th:classappend="${w.statusClass}"
                         th:text="${w.statusLabel}">Active</span>
                 </div>
-                <div class="kv"><span>Wallet ID</span><b th:text="${w.id}">W017</b></div>
-                <div class="kv"><span>Name</span><b th:text="${w.customerName}">Name</b></div>
+                <div class="kv"><span>eWallet ID</span><b th:text="${w.id}">W017</b></div>
+                <div class="kv"><span>Full name</span><b th:text="${w.customerName}">Name</b></div>
                 <div class="kv"><span>NRIC</span><b class="nowrap" th:text="${w.maskedNric}">010203-**-****</b></div>
                 <div class="kv"><span>Date of birth</span><b th:text="${w.dateOfBirthText}">3 Feb 2001</b></div>
-                <div class="kv"><span>Mobile</span><b th:text="${w.mobile}">012-345 6789</b></div>
-                <div class="kv"><span>Email</span><b th:text="${w.email}">name@example.com</b></div>
-                <div class="kv"><span>Opened</span><b th:text="${w.openedDateText}">30 Nov 2026</b></div>
+                <div class="kv"><span>Mobile number</span><b th:text="${w.mobile}">012-345 6789</b></div>
+                <div class="kv"><span>Email address</span><b th:text="${w.email}">name@example.com</b></div>
+                <div class="kv"><span>Registration date</span><b th:text="${w.openedDateText}">30 Nov 2026</b></div>
             </div>
 
             <div class="banner t-info mt">
                 <svg class="i" aria-hidden="true">
                     <use href="#info" />
                 </svg>
-                <div><b>Prototype: nothing was saved.</b>
-                    <p>Log in with a demo customer account to see a wallet with payouts and transactions.</p>
+                <div><b>Prototype notice: no data has been saved.</b>
+                    <p>Sign in with a demonstration customer account to view an eWallet with payouts and transactions.</p>
                 </div>
             </div>
 
             <div class="m1-btnrow">
-                <a class="m1-btn m1-dark" href="/login">Go to log in</a>
-                <a class="m1-btn ghost" href="/register">Open another wallet</a>
+                <a class="m1-btn m1-dark" href="/login">Proceed to sign in</a>
+                <a class="m1-btn ghost" href="/register">Register another eWallet</a>
             </div>
         </section>
 

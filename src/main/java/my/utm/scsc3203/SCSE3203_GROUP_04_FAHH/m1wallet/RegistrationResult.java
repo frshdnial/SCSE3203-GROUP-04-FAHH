@@ -16,7 +16,7 @@ public class RegistrationResult {
 	}
 
 	public RegistrationForm getForm() { return form; }
-	/** Field name -> message, e.g. "nric" -> "Enter the 12 digits on your MyKad." */
+	/** Field name -> message, e.g. "nric" -> "Please enter a valid 12-digit NRIC number." */
 	public Map<String, String> getErrors() { return errors; }
 	public Wallet getWallet() { return wallet; }
 	public boolean isCreated() { return wallet != null; }

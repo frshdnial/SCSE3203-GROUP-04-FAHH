@@ -61,39 +61,39 @@ public class RegistrationService {
 		Map<String, String> e = new LinkedHashMap<>();
 
 		if (!f.getFullName().matches(NAME_PATTERN))
-			e.put("fullName", "Enter your full name exactly as on your MyKad (letters only, e.g. Nur Aisyah binti Rahman).");
+			e.put("fullName", "Please enter your full name as it appears on your MyKad, e.g. Nur Aisyah binti Rahman.");
 
 		String nric = Nric.normalize(f.getNric());
 		Optional<LocalDate> nricDob = Nric.birthDate(nric);
 		if (!f.getNric().matches(NRIC_PATTERN) || nricDob.isEmpty())
-			e.put("nric", "Enter the 12 digits on your MyKad, e.g. 010203-01-7765.");
+			e.put("nric", "Please enter a valid 12-digit NRIC number, e.g. 010203-01-7765.");
 		else if (data.allWallets().stream().anyMatch(w -> w.getNric().equals(nric)))
-			e.put("nric", "A wallet already exists for this NRIC. Sign in instead, or use Forgot PIN.");
+			e.put("nric", "An eWallet is already registered under this NRIC. Please sign in or reset your PIN.");
 
 		LocalDate dob = parseDate(f.getDob());
 		if (dob == null)
-			e.put("dob", "Enter your date of birth.");
+			e.put("dob", "Please enter your date of birth.");
 		else if (dob.isAfter(latestBirthDate()))
-			e.put("dob", "You must be " + MIN_AGE + " or older to open a wallet.");
+			e.put("dob", "Applicants must be at least " + MIN_AGE + " years of age.");
 		else if (nricDob.isPresent() && !nricDob.get().equals(dob))
-			e.put("dob", "Date of birth does not match the first 6 digits of your NRIC.");
+			e.put("dob", "The date of birth does not match the first 6 digits of your NRIC number.");
 
 		if (!f.getMobile().matches(MOBILE_PATTERN))
-			e.put("mobile", "Enter a Malaysian mobile number, e.g. 012-345 6789.");
+			e.put("mobile", "Please enter a valid Malaysian mobile number, e.g. 012-345 6789.");
 
 		if (!f.getEmail().matches(EMAIL_PATTERN))
-			e.put("email", "Enter a valid email address, e.g. name@example.com.");
+			e.put("email", "Please enter a valid email address, e.g. name@example.com.");
 
 		if (f.getAddress().length() < 10)
-			e.put("address", "Enter your full home address, including postcode and state.");
+			e.put("address", "Please enter your full residential address, including postcode and state.");
 
 		if (!f.getPin().matches(PIN_PATTERN))
-			e.put("pin", "Your PIN must be exactly 6 digits.");
+			e.put("pin", "Your PIN must consist of exactly 6 digits.");
 		else if (!f.getPin().equals(f.getPin2()))
-			e.put("pin2", "The two PINs do not match.");
+			e.put("pin2", "The PINs entered do not match.");
 
 		if (!f.isTerms())
-			e.put("terms", "Please accept the terms to open a wallet.");
+			e.put("terms", "You must accept the Terms and Conditions to proceed.");
 
 		return e;
 	}
