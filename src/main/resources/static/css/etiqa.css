@@ -3553,7 +3553,8 @@ button.me {
 .pmenu-list {
     position: absolute;
     top: calc(100% + 8px);
-    right: 0;
+    left: 50%;
+    transform: translateX(-50%);
     z-index: 50;
     display: flex;
     flex-direction: column;
@@ -3604,12 +3605,12 @@ button.me {
 @keyframes pmdrop {
     from {
         opacity: 0;
-        transform: translateY(-8px) scaleY(.85)
+        transform: translateX(-50%) translateY(-8px) scaleY(.85)
     }
 
     to {
         opacity: 1;
-        transform: none
+        transform: translateX(-50%)
     }
 }
 
