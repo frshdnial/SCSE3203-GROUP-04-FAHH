@@ -9,10 +9,7 @@
         <th:block th:replace="~{fragments/layout :: side('alerts')}"></th:block>
 
         <main class="main">
-            <header class="top">
-                <h1>Fraud Risk Scoring &amp; Alert Queue</h1>
-                <p>Automated BNM RMiT behavioral risk scoring and suspicious account monitoring.</p>
-            </header>
+            <header th:replace="~{fragments/layout :: topbar('Fraud Risk Scoring & Alert Queue', 'Automated BNM RMiT behavioral risk scoring and suspicious account monitoring.')}"></header>
 
             <div class="flash ok" th:if="${success}" th:text="${success}">Simulated</div>
             <div class="flash bad" th:if="${error}" th:text="${error}">Error</div>

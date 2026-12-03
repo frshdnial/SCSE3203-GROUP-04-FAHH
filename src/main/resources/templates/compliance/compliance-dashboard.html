@@ -27,11 +27,10 @@
 
         <main class="main">
             <!-- Header & Time Period Dropdown Filter -->
-            <header class="top">
-                <h1>Compliance &amp; Fraud Analytics</h1>
-                <p>BNM RMiT governance overview, risk trends, and customer wallet health.</p>
+            <header th:replace="~{fragments/layout :: topbar('Compliance & Fraud Analytics', 'BNM RMiT governance overview, risk trends, and customer wallet health.')}"></header>
 
-                <form method="get" action="/compliance/dashboard" style="margin-top: 12px; display: inline-block;">
+            <div style="margin-bottom: 18px;">
+                <form method="get" action="/compliance/dashboard" style="display: inline-block;">
                     <select name="period" onchange="this.form.submit()"
                             style="padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line, #ccc); font-weight: 600; background: #fff; cursor: pointer;">
                         <option value="TODAY" th:selected="${period == 'TODAY'}">Today</option>
@@ -39,7 +38,7 @@
                         <option value="30D" th:selected="${period == '30D'}">Last 30 days</option>
                     </select>
                 </form>
-            </header>
+            </div>
 
             <div class="flash ok" th:if="${success}" th:text="${success}">Exported</div>
             <div class="flash bad" th:if="${error}" th:text="${error}">Error</div>
