@@ -1,0 +1,122 @@
+/* M6 Disbursement & Performance Analytics. Adds only what the finance pages need on top of etiqa.css and m1m5.css. */
+
+.m6-tabs { margin: 4px 0 18px }
+
+.m6-count {
+    display: inline-block;
+    min-width: 22px;
+    margin-left: 8px;
+    padding: 1px 7px;
+    border-radius: 99px;
+    background: var(--bad);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center
+}
+
+.pills a[aria-current="page"] .m6-count { background: #fff; color: var(--bad) }
+
+/* four KPI tiles */
+.kpis.k4 { grid-template-columns: minmax(0, 1fr) }
+@media (min-width: 600px) { .kpis.k4 { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+@media (min-width: 1025px) { .kpis.k4 { grid-template-columns: repeat(4, minmax(0, 1fr)) } }
+
+.m6-banner {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    background: var(--warn-soft);
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--warn);
+    border-radius: var(--r-lg);
+    padding: 14px 16px;
+    margin-bottom: 16px
+}
+
+.m6-banner p { margin: 2px 0 0; font-size: 14px }
+
+/* disbursements per day: stacked columns, drawn with plain divs */
+.m6-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 10px;
+    align-items: end
+}
+
+.m6-day { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0 }
+.m6-day b { font-size: 13px }
+.m6-day small { color: var(--muted); font-size: 12px; text-align: center }
+
+.m6-stack {
+    width: 100%;
+    max-width: 44px;
+    height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    border-radius: 6px 6px 0 0;
+    overflow: hidden;
+    background: var(--line)
+}
+
+.m6-seg { display: block; width: 100% }
+.m6-ok { background: var(--ok) }
+.m6-bad { background: var(--bad) }
+.m6-open { background: var(--warn) }
+
+.m6-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--muted) }
+.m6-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px }
+
+/* system run strip on the log page */
+.m6-run {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px
+}
+
+.m6-run p { margin: 2px 0 0; color: var(--muted); font-size: 14px; max-width: 62ch }
+
+/* attempt log */
+.m6-log { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column }
+
+.m6-log li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr) auto;
+    gap: 4px 12px;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+    align-items: start
+}
+
+.m6-log li:first-child { border-top: 0 }
+
+.m6-dot { width: 12px; height: 12px; border-radius: 50%; margin-top: 5px; background: var(--c, var(--muted)) }
+.m6-log li.approved .m6-dot { --c: var(--ok) }
+.m6-log li.rejected .m6-dot { --c: var(--bad) }
+.m6-log b { display: block }
+.m6-log small { color: var(--muted); display: block }
+
+/* locked fields on the retry form */
+.m6-lock { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); margin-bottom: 12px }
+@media (min-width: 600px) { .m6-lock { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+.m6-lock input[readonly] { background: #F4F0E3; color: var(--muted); cursor: not-allowed }
+
+.m6-reason {
+    background: var(--bad-soft);
+    color: var(--bad);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    font-weight: 600
+}
+
+.m6-reason small { display: block; font-weight: 500; color: var(--ink); margin-top: 2px }
+
+.m6-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end }
