@@ -100,6 +100,8 @@ public class Wallet {
 	/** CSS class for the status chip in m1m5.css: st-active, st-frozen or st-closed. */
 	public String getStatusClass() { return "st-" + status.name().toLowerCase(); }
 	public String getMaskedNric() { return Fmt.maskNric(nric); }
+	/** "W**3", for view-only screens such as the officer wallet lookup. */
+	public String getMaskedId() { return Fmt.maskId(id); }
 	public String getDateOfBirthText() { return Fmt.date(getDateOfBirth()); }
 	public String getOpenedDateText() { return Fmt.date(openedDate); }
 	public String getLastActivityText() { return Fmt.date(getLastActivityDate()); }

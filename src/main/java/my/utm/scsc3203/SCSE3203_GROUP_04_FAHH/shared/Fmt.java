@@ -36,6 +36,12 @@ public final class Fmt {
 		return date == null ? "" : DATE.format(date);
 	}
 
+	/** "W013" -> "W**3" (first and last character kept) */
+	public static String maskId(String id) {
+		if (id == null || id.length() < 3) return id;
+		return id.charAt(0) + "*".repeat(id.length() - 2) + id.charAt(id.length() - 1);
+	}
+
 	/** "010203017765" -> "010203-**-****" */
 	public static String maskNric(String nric) {
 		return nric.substring(0, 6) + "-**-****";
