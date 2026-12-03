@@ -22,11 +22,11 @@
                 </div>
             </div>
 
-            <form class="m1-filters" method="get" action="/officer/wallet-lookup" role="search">
+            <form class="m1-filters lookup-form" method="get" action="/officer/wallet-lookup" role="search">
                 <div class="f m1-grow">
-                    <label for="q" class="sr-only">Customer name, NRIC or wallet ID</label>
+                    <label for="q" class="sr-only">Customer name, NRIC, wallet ID or email</label>
                     <input id="q" name="q" type="search" th:value="${l.query}" minlength="3"
-                        placeholder="Customer name, NRIC or wallet ID" autocomplete="off" aria-describedby="q-hint">
+                        placeholder="Customer name, NRIC, wallet ID or email" autocomplete="off" aria-describedby="q-hint">
                     <small class="hint" id="q-hint">At least 3 characters.</small>
                 </div>
                 <button class="m1-btn m1-dark" type="submit"><svg class="i" aria-hidden="true">
@@ -37,7 +37,7 @@
             <th:block th:if="${l.start}">
                 <div class="card">
                     <div
-                        th:replace="~{fragments/ui :: empty('search', 'Search for a customer', 'Enter a name, NRIC or wallet ID to see whether their eWallet can receive a payout.')}">
+                        th:replace="~{fragments/ui :: empty('search', 'Search for a customer', 'Enter a name, NRIC, wallet ID or email to see whether their eWallet can receive a payout.')}">
                     </div>
                 </div>
             </th:block>
