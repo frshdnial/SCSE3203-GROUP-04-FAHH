@@ -136,7 +136,8 @@
         <button class="ic" aria-label="Notifications" data-go="Notifications"><svg class="i">
                 <use href="#bell" />
             </svg><i></i></button>
-        <div class="me" th:text="${currentUser.initials}" th:aria-label="${currentUser.name}">AR</div>
+        <a class="me" th:href="@{/settings}" th:aria-label="${currentUser.name}"
+           th:text="${currentUser.initials}">AR</a>
     </header>
 
     <footer th:fragment="footer" class="proto">Prototype with sample data. Buttons show where each flow will lead.
