@@ -86,6 +86,9 @@
                 <a href="/customer/insights" th:classappend="${active == 'insights'} ? 'on'"><svg class="i">
                         <use href="#chart" />
                     </svg><span>Insights</span></a>
+                <a href="/customer/payouts" th:classappend="${active == 'payouts'} ? 'on'"><svg class="i">
+                        <use href="#card" />
+                    </svg><span>Payouts</span></a>
                 <a href="/customer/policies" class="soon" th:classappend="${active == 'policies'} ? 'on'"><svg
                         class="i">
                         <use href="#shield" />
@@ -97,7 +100,7 @@
             <th:block th:if="${currentUser.officer}">
                 <a href="/officer/payouts" th:classappend="${active == 'payouts'} ? 'on'"><svg class="i">
                         <use href="#card" />
-                    </svg><span>Payout queue</span></a>
+                    </svg><span>Payouts</span></a>
                 <a href="/officer/wallet-lookup" th:classappend="${active == 'wallet-lookup'} ? 'on'"><svg class="i">
                         <use href="#search" />
                     </svg><span>Wallet lookup</span></a>
