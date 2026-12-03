@@ -1,3 +1,4 @@
+
 package my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.controller;
 
 import org.springframework.stereotype.Controller;
@@ -14,50 +15,92 @@ import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.service.DataStore;
 @Controller
 public class AuthController {
 
-	private final DataStore store;
+    private final DataStore store;
 
-	public AuthController(DataStore store) { this.store = store; }
+    public AuthController(DataStore store) {
+        this.store = store;
+    }
 
-	public static String homeFor(User u) {
-		return u.getRole().getHome();
-	}
+    public static String homeFor(User u) {
+        return u.getRole().getHome();
+    }
 
-	@GetMapping("/")
-	public String root(HttpSession session) {
-		User u = (User) session.getAttribute("user");
-		return "redirect:" + (u == null ? "/login" : homeFor(u));
-	}
+    @GetMapping("/")
+    public String root(HttpSession session) {
 
-	@GetMapping("/login")
-	public String loginPage(HttpSession session, Model model) {
-		User u = (User) session.getAttribute("user");
-		if (u != null) return "redirect:" + homeFor(u);
-		model.addAttribute("demoUsers", store.getUsers());
-		return "login";
-	}
+        User u = (User) session.getAttribute("user");
 
-	@PostMapping("/login")
-	public String login(@RequestParam String email, @RequestParam String password,
-			@RequestParam(defaultValue = "CUSTOMER") String role, HttpSession session, RedirectAttributes ra) {
-		User u = store.authenticate(email.trim(), password).orElse(null);
-		if (u == null) {
-			ra.addFlashAttribute("error", "Email or password is incorrect.");
-			ra.addFlashAttribute("email", email);
-			return "redirect:/login";
-		}
-		if (!u.getRole().name().equals(role)) {
-			ra.addFlashAttribute("error", "This is " + u.getRole().getArticle()
-					+ " account. Switch to the " + u.getRole().getTabLabel() + " tab.");
-			ra.addFlashAttribute("email", email);
-			return "redirect:/login";
-		}
-		session.setAttribute("user", u);
-		return "redirect:" + homeFor(u);
-	}
+        return "redirect:" + (u == null ? "/login" : homeFor(u));
+    }
 
-	@GetMapping("/logout")
-	public String logout(HttpSession session) {
-		session.invalidate();
-		return "redirect:/login";
-	}
+    @GetMapping("/login")
+    public String loginPage(HttpSession session, Model model) {
+
+        User u = (User) session.getAttribute("user");
+
+        if (u != null) {
+            return "redirect:" + homeFor(u);
+        }
+
+        model.addAttribute("demoUsers", store.getUsers());
+
+        return "login";
+    }
+
+    @PostMapping("/login")
+    public String login(
+            @RequestParam String email,
+            @RequestParam String password,
+            @RequestParam(defaultValue = "CUSTOMER") String role,
+            HttpSession session,
+            RedirectAttributes ra) {
+
+        User u = store.authenticate(email.trim(), password).orElse(null);
+
+        if (u == null) {
+
+            ra.addFlashAttribute(
+                    "error",
+                    "Email or password is incorrect."
+            );
+
+            ra.addFlashAttribute("email", email);
+
+            return "redirect:/login";
+        }
+
+        boolean officerGroup =
+                "OFFICER_GROUP".equals(role)
+                && (
+                    u.getRole() == User.Role.OFFICER
+                    || u.getRole() == User.Role.COMPLIANCE
+                    || u.getRole() == User.Role.FINANCE
+                );
+
+        if (!officerGroup && !u.getRole().name().equals(role)) {
+
+            ra.addFlashAttribute(
+                    "error",
+                    "This is " + u.getRole().getArticle()
+                    + " account. Switch to the "
+                    + u.getRole().getTabLabel() + " tab."
+            );
+
+            ra.addFlashAttribute("email", email);
+
+            return "redirect:/login";
+        }
+
+        session.setAttribute("user", u);
+
+        return "redirect:" + homeFor(u);
+    }
+
+    @GetMapping("/logout")
+    public String logout(HttpSession session) {
+
+        session.invalidate();
+
+        return "redirect:/login";
+    }
 }
