@@ -35,4 +35,13 @@ public class Transaction {
 	public String getAmountText() { return Fmt.money(amount); }
 	/** "+ RM 2,500.00" or "- RM 2,000.00" */
 	public String getSignedAmountText() { return (isCredit() ? "+ " : "- ") + Fmt.money(amount); }
+
+	/** Payout type for payouts ("Medical claim"), otherwise the type ("Withdrawal"). */
+	public String getTitle() { return payoutType == null ? type.getLabel() : payoutType.getLabel(); }
+	/** "Withdrawal to Maybank ****1098 - 20 Nov 2026" */
+	public String getMetaText() { return description + " - " + getDateText(); }
+	public String getIcon() { return type.getIcon(); }
+	public String getTone() { return type.getTone(); }
+	/** "amt plus" (green, money in) or "amt minus" */
+	public String getAmountClass() { return isCredit() ? "amt plus" : "amt minus"; }
 }

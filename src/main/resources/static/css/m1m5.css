@@ -1851,3 +1851,160 @@ section.pub-narrow {
         padding: 8px 24px 56px
     }
 }
+
+/* ============================================================ My Wallet: sub-menu tabs, hero, action tiles */
+.wtabs {
+    margin-bottom: 18px
+}
+
+.wtabs a[aria-current="page"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff
+}
+
+.hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap
+}
+
+.hero .chip {
+    background: var(--card)
+}
+
+/* 2 per row on phones, 4 per row from tablet up */
+.tiles {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+}
+
+.tile {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 120px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    text-decoration: none;
+    transition: transform .15s, border-color .15s
+}
+
+.tile .bub {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: var(--s);
+    color: var(--c)
+}
+
+.tile b {
+    font-size: 15px
+}
+
+.tile small {
+    line-height: 1.35
+}
+
+a.tile[href]:hover {
+    border-color: var(--ink);
+    transform: translateY(-2px)
+}
+
+.tile.off {
+    opacity: .45;
+    cursor: not-allowed
+}
+
+/* coming-soon placeholder */
+.soon-card {
+    max-width: 720px
+}
+
+.soon-card .bub {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: var(--s);
+    color: var(--c);
+    margin-bottom: 12px
+}
+
+.soon-card h2 {
+    margin-bottom: 4px
+}
+
+.soon-kv {
+    margin-top: 14px;
+    border-top: 1px dashed var(--line)
+}
+
+/* phones: tab row scrolls sideways instead of wrapping */
+@media (max-width: 599.98px) {
+    .wtabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        margin-inline: -16px;
+        padding: 0 16px 4px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch
+    }
+
+    .wtabs::-webkit-scrollbar {
+        display: none
+    }
+
+    .wtabs a {
+        flex: none;
+        white-space: nowrap
+    }
+}
+
+@media (min-width: 600px) {
+    .tiles {
+        grid-template-columns: repeat(4, minmax(0, 1fr))
+    }
+}
+
+/* phones: transaction rows put the amount beside the title and let the description use the full width */
+@media (max-width: 599.98px) {
+    .rows li {
+        display: grid;
+        grid-template-columns: 40px minmax(0, 1fr) auto;
+        column-gap: 12px;
+        row-gap: 2px;
+        align-items: start
+    }
+
+    .rows li .bub {
+        grid-row: 1 / span 2
+    }
+
+    .rows li .t {
+        display: contents
+    }
+
+    .rows li .t b {
+        grid-column: 2;
+        grid-row: 1
+    }
+
+    .rows li .t small {
+        grid-column: 2 / -1;
+        grid-row: 2
+    }
+
+    .rows li .amt {
+        grid-column: 3;
+        grid-row: 1
+    }
+}

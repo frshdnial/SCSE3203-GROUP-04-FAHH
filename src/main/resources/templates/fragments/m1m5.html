@@ -58,6 +58,23 @@
         <script src="/js/m1m5.js" defer></script>
     </th:block>
 
+    <!--
+      My Wallet sub-menu. current = overview | withdraw | reinvest | donate | limits
+      <nav th:replace="~{fragments/m1m5 :: walletTabs('withdraw')}"></nav>
+    -->
+    <nav th:fragment="walletTabs(current)" class="pills wtabs" aria-label="My Wallet sections">
+        <a href="/customer/wallet" th:classappend="${current == 'overview'} ? 'on'"
+            th:aria-current="${current == 'overview'} ? 'page' : null">Overview</a>
+        <a href="/customer/wallet/withdraw" th:classappend="${current == 'withdraw'} ? 'on'"
+            th:aria-current="${current == 'withdraw'} ? 'page' : null">Withdraw</a>
+        <a href="/customer/wallet/reinvest" th:classappend="${current == 'reinvest'} ? 'on'"
+            th:aria-current="${current == 'reinvest'} ? 'page' : null">Reinvest</a>
+        <a href="/customer/wallet/donate" th:classappend="${current == 'donate'} ? 'on'"
+            th:aria-current="${current == 'donate'} ? 'page' : null">Donate</a>
+        <a href="/customer/wallet/limits" th:classappend="${current == 'limits'} ? 'on'"
+            th:aria-current="${current == 'limits'} ? 'page' : null">Limits</a>
+    </nav>
+
     <header th:fragment="publicTop(linkHref, linkText)" class="public-top">
         <a class="brand" href="/"><b class="display" aria-hidden="true">e+</b><span class="display">Etiqa+</span></a>
         <a class="btn ghost" th:href="${linkHref}" th:text="${linkText}">Log in</a>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/m1m5 :: head('My Wallet')}"></head>
+
+<body>
+    <th:block th:replace="~{fragments/icons :: sprite}"></th:block>
+    <div class="app">
+        <aside th:replace="~{fragments/layout :: side('wallet')}"></aside>
+
+        <main class="main" id="main" th:with="w=${o.wallet}">
+            <header th:replace="~{fragments/m1m5 :: topbar('My Wallet', ${o.subtitle})}"></header>
+            <nav th:replace="~{fragments/m1m5 :: walletTabs('overview')}"></nav>
+
+            <div class="banner" th:if="${o.hasNotice()}" th:classappend="${o.noticeTone}" role="status">
+                <svg class="i" aria-hidden="true">
+                    <use href="#lock" />
+                </svg>
+                <div>
+                    <b th:text="${o.noticeTitle}">Your wallet is frozen.</b>
+                    <p th:text="${o.noticeDetail}">Reason.</p>
+                    <small th:text="${o.noticeMeta}">Since date, by officer.</small>
+                </div>
+            </div>
+
+            <section class="duo">
+                <div class="stack">
+                    <div class="card hero">
+                        <div class="hero-top">
+                            <p class="lbl">Available balance</p>
+                            <span class="chip" th:classappend="${w.statusClass}" th:text="${w.statusLabel}">Active</span>
+                        </div>
+                        <div class="big num"><small>RM</small><span th:text="${w.balanceAmountText}">4,224.05</span>
+                        </div>
+                        <div class="hero-stats">
+                            <div class="hero-stat"><b class="num" th:text="${w.totalReceivedText}">RM 18,524.05</b><span>Total
+                                    received</span></div>
+                            <div class="hero-stat"><b class="num" th:text="${w.totalUsedText}">RM 14,300.00</b><span>Total
+                                    used</span></div>
+                            <div class="hero-stat"><b th:text="${w.lastActivityText}">20 Nov 2026</b><span
+                                    th:text="'Last activity, ' + ${w.lastActivityAgo}">Last activity</span></div>
+                        </div>
+                    </div>
+
+                    <div class="tiles" role="group" aria-label="Wallet actions">
+                        <a th:each="s : ${o.sections}" th:class="${o.tileClass(s)}"
+                            th:attr="href=${o.tileHref(s)},aria-disabled=${o.tileDisabled()}">
+                            <span class="bub"><svg class="i" aria-hidden="true">
+                                    <use th:href="'#' + ${s.icon}" />
+                                </svg></span>
+                            <b th:text="${s.label}">Withdraw</b>
+                            <small th:text="${s.blurb}">Send money to your bank</small>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="head">
+                        <h2>Wallet details</h2>
+                        <span class="chip" th:classappend="${w.statusClass}" th:text="${w.statusLabel}">Active</span>
+                    </div>
+                    <div class="kv"><span>Wallet ID</span><b th:text="${w.id}">W001</b></div>
+                    <div class="kv"><span>Holder</span><b th:text="${w.customerName}">Nur Aisyah binti Rahman</b></div>
+                    <div class="kv"><span>Status</span><b th:text="${w.statusLabel}">Active</b></div>
+                    <div class="kv"><span>Opened</span><b th:text="${w.openedDateText}">14 May 2026</b></div>
+                    <div class="kv"><span>Mobile</span><b class="nowrap" th:text="${w.mobile}">012-345 6789</b></div>
+                    <div class="kv"><span>NRIC</span><b class="nowrap" th:text="${w.maskedNric}">010203-**-****</b></div>
+                    <a class="link" href="/customer/insights">See your insights</a>
+                </div>
+            </section>
+
+            <section class="card mt" aria-labelledby="recent-h">
+                <div class="head">
+                    <div>
+                        <h2 id="recent-h">Recent activity</h2>
+                        <p>Your last 5 transactions. Money in is green.</p>
+                    </div>
+                    <a class="link" href="/customer/insights" th:if="${o.hasRecent()}">View all</a>
+                </div>
+                <ul class="rows" th:if="${o.hasRecent()}">
+                    <li th:each="t : ${o.recent}">
+                        <span class="bub" th:classappend="${t.tone}"><svg class="i" aria-hidden="true">
+                                <use th:href="'#' + ${t.icon}" />
+                            </svg></span>
+                        <span class="t"><b th:text="${t.title}">Medical claim</b><small th:text="${t.metaText}">Detail -
+                                date</small></span>
+                        <span th:class="${t.amountClass}" th:text="${t.signedAmountText}">+ RM 2,500.00</span>
+                    </li>
+                </ul>
+                <th:block th:unless="${o.hasRecent()}">
+                    <div
+                        th:replace="~{fragments/ui :: empty('inbox', 'No transactions yet', 'Payouts from your claims and matured policies will show here.')}">
+                    </div>
+                </th:block>
+            </section>
+
+            <footer th:replace="~{fragments/m1m5 :: footer}"></footer>
+        </main>
+    </div>
+    <th:block th:replace="~{fragments/m1m5 :: scripts}"></th:block>
+</body>
+
+</html>

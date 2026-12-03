@@ -16,8 +16,19 @@ public final class Fmt {
 
 	/** 12450 -> "RM 12,450.00" */
 	public static String money(BigDecimal amount) {
-		DecimalFormat f = new DecimalFormat("#,##0.00", DecimalFormatSymbols.getInstance(Locale.US));
-		return "RM " + f.format(amount);
+		return "RM " + amount(amount);
+	}
+
+	/** 12450 -> "12,450.00" (no currency, for layouts that style "RM" separately) */
+	public static String amount(BigDecimal amount) {
+		return new DecimalFormat("#,##0.00", DecimalFormatSymbols.getInstance(Locale.US)).format(amount);
+	}
+
+	/** 0 -> "today", 1 -> "yesterday", 12 -> "12 days ago" */
+	public static String daysAgo(long days) {
+		if (days <= 0) return "today";
+		if (days == 1) return "yesterday";
+		return days + " days ago";
 	}
 
 	/** 2026-11-30 -> "30 Nov 2026" */

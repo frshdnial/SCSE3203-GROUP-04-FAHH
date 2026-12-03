@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/m1m5 :: head(${section.label})}"></head>
+
+<body>
+    <th:block th:replace="~{fragments/icons :: sprite}"></th:block>
+    <div class="app">
+        <aside th:replace="~{fragments/layout :: side('wallet')}"></aside>
+
+        <main class="main" id="main">
+            <header th:replace="~{fragments/m1m5 :: topbar(${section.label}, ${section.blurb})}"></header>
+            <nav th:replace="~{fragments/m1m5 :: walletTabs(${section.key})}"></nav>
+
+            <section class="card soon-card" th:classappend="${section.tone}" aria-labelledby="soon-h">
+                <span class="bub"><svg class="i" aria-hidden="true">
+                        <use th:href="'#' + ${section.icon}" />
+                    </svg></span>
+                <span class="eyebrow">Coming soon</span>
+                <h2 id="soon-h" th:text="${section.label} + ' is being built'">Withdraw is being built</h2>
+                <p class="muted">This page belongs to another team module. It will appear here, inside My Wallet, when
+                    it is ready.</p>
+
+                <div class="soon-kv">
+                    <div class="kv"><span>Page</span><b th:text="${section.label}">Withdraw</b></div>
+                    <div class="kv"><span>Module</span><b th:text="${section.module}">M3 Withdrawal, Reinvestment &amp;
+                            Donation</b></div>
+                    <div class="kv"><span>Owner</span><b th:text="${section.owner}">apis</b></div>
+                    <div class="kv"><span>Your balance now</span><b class="num nowrap"
+                            th:text="${wallet.balanceText}">RM 4,224.05</b></div>
+                </div>
+
+                <div class="btnrow">
+                    <a class="btn dark" href="/customer/wallet"><svg class="i" aria-hidden="true">
+                            <use href="#arrow-left" />
+                        </svg>Back to My Wallet</a>
+                </div>
+            </section>
+
+            <footer th:replace="~{fragments/m1m5 :: footer}"></footer>
+        </main>
+    </div>
+    <th:block th:replace="~{fragments/m1m5 :: scripts}"></th:block>
+</body>
+
+</html>

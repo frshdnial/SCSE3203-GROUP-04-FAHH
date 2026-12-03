@@ -101,4 +101,8 @@ public class Wallet {
 	public String getTotalReceivedText() { return Fmt.money(getTotalReceived()); }
 	public String getTotalUsedText() { return Fmt.money(getTotalUsed()); }
 	public String getBalanceText() { return Fmt.money(getBalance()); }
+	/** Balance without "RM", e.g. "4,224.05" */
+	public String getBalanceAmountText() { return Fmt.amount(getBalance()); }
+	/** "10 days ago" */
+	public String getLastActivityAgo() { return Fmt.daysAgo(getDaysInactive()); }
 }
