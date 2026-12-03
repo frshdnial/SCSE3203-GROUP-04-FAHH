@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!--
+  SVG line chart for M5. All geometry comes from Java (m5insights.LineChart), so this only places it.
+  The SVG has a viewBox and is drawn at width 100%.
+
+  <figure th:replace="~{fragments/chart-line :: line(${c}, 'bal-h bal-sum')}"></figure>
+  The second argument is the ids of the chart's heading and summary text.
+
+  The line and bar charts live in separate files: with both in one file, Thymeleaf lost the
+  fragment's parameter inside its loops when both charts were on the same page.
+-->
+
+<body>
+
+    <figure th:fragment="line(lc, labelledBy)" class="chart chart-scroll">
+        <svg th:attr="viewBox=${lc.viewBox},aria-labelledby=${labelledBy}" role="img">
+            <g th:each="lg : ${lc.gridLines}">
+                <line class="gridline" th:attr="x1=${lc.plotLeftText},x2=${lc.plotRightText},y1=${lg.yText},y2=${lg.yText}" />
+                <text class="ylab" text-anchor="end" th:attr="x=${lc.axisXText},y=${lg.labelYText}" th:text="${lg.label}">0</text>
+            </g>
+            <path class="area s-left" th:if="${lc.hasArea()}" th:attr="d=${lc.areaPath}" />
+            <path class="line s-ink" th:attr="d=${lc.path}" />
+            <g th:each="p : ${lc.points}" class="pt">
+                <rect class="hit" y="0" th:attr="x=${p.hitXText},width=${p.hitWidthText},height=${lc.heightText}">
+                    <title th:text="${p.title}">Nov 2026: RM 4,224.05</title>
+                </rect>
+                <circle class="dot s-ink" r="4.5" th:attr="cx=${p.xText},cy=${p.yText}" />
+                <text text-anchor="middle" th:attr="x=${p.xText},y=${lc.monthLabelYText}" th:text="${p.item.shortLabel}">Nov</text>
+            </g>
+            <text class="val" th:attr="x=${lc.last.xText},y=${lc.lastLabelYText},text-anchor=${lc.lastLabelAnchor}"
+                th:text="${lc.last.item.valueText}">RM 4,224.05</text>
+        </svg>
+    </figure>
+
+</body>
+
+</html>

@@ -70,27 +70,7 @@
                             <p id="bal-sum" th:text="${c.summary}">Summary</p>
                         </div>
                     </div>
-                    <figure class="chart chart-scroll">
-                        <svg th:attr="viewBox=${c.viewBox}" role="img" aria-labelledby="bal-h bal-sum">
-                            <g th:each="g : ${c.gridLines}">
-                                <line class="gridline" th:attr="x1=${c.plotLeftText},x2=${c.plotRightText},y1=${g.yText},y2=${g.yText}" />
-                                <text class="ylab" text-anchor="end" th:attr="x=${c.axisXText},y=${g.labelYText}"
-                                    th:text="${g.label}">0</text>
-                            </g>
-                            <path class="area s-left" th:attr="d=${c.areaPath}" />
-                            <path class="line s-ink" th:attr="d=${c.path}" />
-                            <g th:each="p : ${c.points}" class="pt">
-                                <rect class="hit" th:attr="x=${p.hitXText},width=${p.hitWidthText},height=${c.heightText}" y="0">
-                                    <title th:text="${p.title}">Nov 2026: RM 4,224.05</title>
-                                </rect>
-                                <circle class="dot s-ink" r="4.5" th:attr="cx=${p.xText},cy=${p.yText}" />
-                                <text text-anchor="middle" th:attr="x=${p.xText},y=${c.monthLabelYText}"
-                                    th:text="${p.month.shortLabel}">Nov</text>
-                            </g>
-                            <text class="val" text-anchor="end" th:attr="x=${c.last.xText},y=${c.lastLabelYText}"
-                                th:text="${c.last.month.endBalanceText}">RM 4,224.05</text>
-                        </svg>
-                    </figure>
+                    <figure th:replace="~{fragments/chart-line :: line(${c}, 'bal-h bal-sum')}"></figure>
                     <details class="as-table">
                         <summary>View as table</summary>
                         <div class="tbl scroll">
@@ -102,7 +82,7 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr th:each="m : ${c.months}">
+                                    <tr th:each="m : ${i.months}">
                                         <th scope="row" th:text="${m.label}">Nov 2026</th>
                                         <td class="r num" th:text="${m.endBalanceText}">RM 4,224.05</td>
                                     </tr>
@@ -123,27 +103,7 @@
                         <li><i class="sw s-in" aria-hidden="true"></i><span>Received</span></li>
                         <li><i class="sw s-out" aria-hidden="true"></i><span>Used</span></li>
                     </ul>
-                    <figure class="chart chart-scroll">
-                        <svg th:attr="viewBox=${c.viewBox}" role="img" aria-labelledby="flow-h flow-sum">
-                            <g th:each="g : ${c.gridLines}">
-                                <line class="gridline" th:attr="x1=${c.plotLeftText},x2=${c.plotRightText},y1=${g.yText},y2=${g.yText}" />
-                                <text class="ylab" text-anchor="end" th:attr="x=${c.axisXText},y=${g.labelYText}"
-                                    th:text="${g.label}">0</text>
-                            </g>
-                            <g th:each="gr : ${c.groups}" class="pt">
-                                <rect class="hit" th:attr="x=${gr.hitXText},width=${gr.hitWidthText},height=${c.heightText}" y="0">
-                                    <title th:text="${gr.title}">Nov 2026</title>
-                                </rect>
-                                <th:block th:each="b : ${gr.bars}">
-                                    <path th:if="${b.drawn}" th:class="${b.seriesClass}" th:attr="d=${b.path}">
-                                        <title th:text="${b.title}">Nov 2026 received</title>
-                                    </path>
-                                </th:block>
-                                <text text-anchor="middle" th:attr="x=${gr.labelXText},y=${c.monthLabelYText}"
-                                    th:text="${gr.month.shortLabel}">Nov</text>
-                            </g>
-                        </svg>
-                    </figure>
+                    <figure th:replace="~{fragments/chart-bars :: bars(${c}, 'flow-h flow-sum')}"></figure>
                     <details class="as-table">
                         <summary>View as table</summary>
                         <div class="tbl scroll">
@@ -157,7 +117,7 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr th:each="m : ${c.months}">
+                                    <tr th:each="m : ${i.months}">
                                         <th scope="row" th:text="${m.label}">Nov 2026</th>
                                         <td class="r num" th:text="${m.receivedText}">RM 2,500.00</td>
                                         <td class="r num" th:text="${m.usedText}">RM 2,000.00</td>

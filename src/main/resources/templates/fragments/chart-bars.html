@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!--
+  SVG bar chart for M5. All geometry comes from Java (m5insights.BarChart), so this only places it.
+  The SVG has a viewBox and is drawn at width 100%.
+
+  <figure th:replace="~{fragments/chart-bars :: bars(${c}, 'flow-h flow-sum')}"></figure>
+  The second argument is the ids of the chart's heading and summary text.
+-->
+
+<body>
+
+    <figure th:fragment="bars(bc, labelledBy)" class="chart chart-scroll">
+        <svg th:attr="viewBox=${bc.viewBox},aria-labelledby=${labelledBy}" role="img">
+            <g th:each="bg : ${bc.gridLines}">
+                <line class="gridline" th:attr="x1=${bc.plotLeftText},x2=${bc.plotRightText},y1=${bg.yText},y2=${bg.yText}" />
+                <text class="ylab" text-anchor="end" th:attr="x=${bc.axisXText},y=${bg.labelYText}" th:text="${bg.label}">0</text>
+            </g>
+            <g th:each="gr : ${bc.groups}" class="pt">
+                <rect class="hit" y="0" th:attr="x=${gr.hitXText},width=${gr.hitWidthText},height=${bc.heightText}">
+                    <title th:text="${gr.title}">Nov 2026</title>
+                </rect>
+                <th:block th:each="b : ${gr.bars}">
+                    <path th:if="${b.drawn}" th:class="${b.barClass}" th:attr="d=${b.path}">
+                        <title th:text="${b.title}">Nov 2026 received</title>
+                    </path>
+                </th:block>
+                <text text-anchor="middle" th:attr="x=${gr.labelXText},y=${bc.monthLabelYText}" th:text="${gr.shortLabel}">Nov</text>
+            </g>
+        </svg>
+    </figure>
+
+</body>
+
+</html>

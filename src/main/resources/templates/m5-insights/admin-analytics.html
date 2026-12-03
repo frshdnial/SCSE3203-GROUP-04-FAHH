@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/m1m5 :: head('Analytics')}"></head>
+
+<body>
+    <th:block th:replace="~{fragments/icons :: sprite}"></th:block>
+    <div class="app">
+        <aside th:replace="~{fragments/layout :: side('analytics')}"></aside>
+
+        <main class="main" id="main" th:with="p=${a.period}">
+            <header th:replace="~{fragments/m1m5 :: topbar('Analytics', 'How customers use their Etiqa+ eWallets. Read only.')}"></header>
+
+            <form class="filters" method="get" action="/admin/analytics" aria-label="Analytics filters">
+                <div class="f">
+                    <label for="range">Range</label>
+                    <select id="range" name="range">
+                        <option th:each="o : ${p.rangeOptions}" th:value="${o.key}" th:text="${o.text}"
+                            th:selected="${o.selected}">Last 6 months</option>
+                    </select>
+                </div>
+                <div class="f">
+                    <label for="from">From month</label>
+                    <input id="from" name="from" type="month" th:value="${p.fromValue}"
+                        th:attr="min=${a.minMonth},max=${a.maxMonth}" aria-describedby="month-hint">
+                </div>
+                <div class="f">
+                    <label for="to">To month</label>
+                    <input id="to" name="to" type="month" th:value="${p.toValue}"
+                        th:attr="min=${a.minMonth},max=${a.maxMonth}" aria-describedby="month-hint">
+                </div>
+                <div class="f">
+                    <label for="type">Payout type</label>
+                    <select id="type" name="type">
+                        <option th:each="o : ${a.typeOptions}" th:value="${o.key}" th:text="${o.text}"
+                            th:selected="${o.selected}">All payout types</option>
+                    </select>
+                </div>
+                <button class="btn dark" type="submit"><svg class="i" aria-hidden="true">
+                        <use href="#sliders" />
+                    </svg>Apply</button>
+                <a class="btn ghost" href="/admin/analytics" th:if="${a.filtered}">Reset</a>
+                <small class="hint filters-hint" id="month-hint">From and To months are used when Range is
+                    Custom (up to 12 months).</small>
+            </form>
+
+            <div class="banner t-info" th:if="${p.hasNote()}" role="status">
+                <svg class="i" aria-hidden="true">
+                    <use href="#info" />
+                </svg>
+                <div><b th:text="${p.note}">We could not read that range.</b></div>
+            </div>
+
+            <p class="result-line" role="status" th:text="${a.resultLine}">Showing Jun 2026 to Nov 2026.</p>
+
+            <section class="kpis k5" aria-label="Wallet totals">
+                <article th:each="k : ${a.kpis}" th:class="${k.cardClass}">
+                    <span th:text="${k.label}">Total wallets</span>
+                    <b class="num" th:text="${k.value}">16</b>
+                    <small class="muted" th:text="${k.note}">12 active</small>
+                </article>
+            </section>
+
+            <div class="pair mt">
+                <section class="card" aria-labelledby="new-h" th:with="c=${a.newWallets}">
+                    <div class="head">
+                        <div>
+                            <h2 id="new-h">New wallets per month</h2>
+                            <p id="new-sum" th:text="${c.summary}">Summary</p>
+                        </div>
+                    </div>
+                    <th:block th:if="${a.hasNewWallets}">
+                        <figure th:replace="~{fragments/chart-line :: line(${c}, 'new-h new-sum')}"></figure>
+                        <details class="as-table">
+                            <summary>View as table</summary>
+                            <div class="tbl scroll">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Month</th>
+                                            <th scope="col" class="r">New wallets</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="v : ${c.values}">
+                                            <th scope="row" th:text="${v.label}">Nov 2026</th>
+                                            <td class="r num" th:text="${v.valueText}">1 wallet</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </details>
+                    </th:block>
+                    <th:block th:unless="${a.hasNewWallets}">
+                        <div th:replace="~{fragments/ui :: empty('wallet', 'No new wallets', 'No customer opened a wallet in this period. Try a longer range.')}"></div>
+                    </th:block>
+                </section>
+
+                <section class="card" aria-labelledby="pay-h" th:with="c=${a.payouts}">
+                    <div class="head">
+                        <div>
+                            <h2 id="pay-h">Payout volume per month</h2>
+                            <p id="pay-sum" th:text="${c.summary}">Summary</p>
+                        </div>
+                    </div>
+                    <th:block th:if="${a.hasPayouts}">
+                        <figure th:replace="~{fragments/chart-bars :: bars(${c}, 'pay-h pay-sum')}"></figure>
+                        <details class="as-table">
+                            <summary>View as table</summary>
+                            <div class="tbl scroll">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Month</th>
+                                            <th scope="col" class="r">Payouts</th>
+                                            <th scope="col" class="r">Amount</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="m : ${a.payoutMonths}">
+                                            <th scope="row" th:text="${m.label}">Nov 2026</th>
+                                            <td class="r num" th:text="${m.count}">2</td>
+                                            <td class="r num" th:text="${m.amountText}">RM 2,500.00</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </details>
+                    </th:block>
+                    <th:block th:unless="${a.hasPayouts}">
+                        <div th:replace="~{fragments/ui :: empty('inbox', 'No payouts in this period', 'Try a longer range or another payout type.')}"></div>
+                    </th:block>
+                </section>
+            </div>
+
+            <div class="pair mt">
+                <section class="card" aria-labelledby="bytype-h">
+                    <div class="head">
+                        <div>
+                            <h2 id="bytype-h" th:text="${a.payoutTypeTitle}">Payouts by type</h2>
+                            <p>Money paid into wallets in this period.</p>
+                        </div>
+                    </div>
+                    <ul class="hbars" th:if="${a.hasPayouts}">
+                        <li th:each="h : ${a.payoutsByType}" th:class="${h.itemClass}">
+                            <span class="hb-label" th:text="${h.label}">Medical claim</span>
+                            <b class="num" th:text="${h.amountText}">RM 2,500.00</b>
+                            <svg class="hbar" aria-hidden="true">
+                                <rect class="track" width="100%" height="10" rx="5" />
+                                <rect class="fill" height="10" rx="5" th:attr="width=${h.widthText}" />
+                            </svg>
+                            <small class="muted" th:text="${h.note}">2 payouts, 40% of the total</small>
+                        </li>
+                    </ul>
+                    <th:block th:unless="${a.hasPayouts}">
+                        <div th:replace="~{fragments/ui :: empty('inbox', 'No payouts in this period', 'Try a longer range or another payout type.')}"></div>
+                    </th:block>
+                </section>
+
+                <section class="card" aria-labelledby="used-h">
+                    <div class="head">
+                        <div>
+                            <h2 id="used-h">Money used</h2>
+                            <p th:text="${a.moneyUsedSummary}">Summary</p>
+                        </div>
+                    </div>
+                    <ul class="hbars" th:if="${a.hasMoneyUsed}">
+                        <li th:each="h : ${a.moneyUsed}" th:class="${h.itemClass}">
+                            <span class="hb-label" th:text="${h.label}">Withdrawn</span>
+                            <b class="num" th:text="${h.amountText}">RM 6,500.00</b>
+                            <svg class="hbar" aria-hidden="true">
+                                <rect class="track" width="100%" height="10" rx="5" />
+                                <rect class="fill" height="10" rx="5" th:attr="width=${h.widthText}" />
+                            </svg>
+                            <small class="muted" th:text="${h.note}">3 times, 45% of money used</small>
+                        </li>
+                    </ul>
+                    <th:block th:unless="${a.hasMoneyUsed}">
+                        <div th:replace="~{fragments/ui :: empty('wallet', 'No money used in this period', 'No withdrawals, reinvestments or donations were made.')}"></div>
+                    </th:block>
+                </section>
+            </div>
+
+            <section class="card mt" aria-labelledby="dorm-h">
+                <div class="head">
+                    <div>
+                        <h2 id="dorm-h">Dormant wallets</h2>
+                        <p>Active wallets with no activity for over 90 days, as of today. The range does not change this list.</p>
+                    </div>
+                </div>
+                <div class="tbl flush" th:if="${a.hasDormant}">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Wallet</th>
+                                <th scope="col">Customer</th>
+                                <th scope="col" class="r">Balance</th>
+                                <th scope="col">Last activity</th>
+                                <th scope="col" class="r">Days inactive</th>
+                                <th scope="col" class="r"><span class="sr-only">Open</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="d : ${a.dormant}" th:with="w=${d.wallet}">
+                                <td data-label="Wallet"><b th:text="${w.id}">W005</b></td>
+                                <td data-label="Customer" th:text="${w.customerName}">Siti Hajar binti Kamal</td>
+                                <td data-label="Balance" class="r num nowrap" th:text="${w.balanceText}">RM 1,000.00</td>
+                                <td data-label="Last activity" class="nowrap" th:text="${w.lastActivityText}">21 Jul 2026</td>
+                                <td data-label="Days inactive" class="r num"><span class="chip st-dormant"
+                                        th:text="${d.daysText}">132 days</span></td>
+                                <td class="r"><a class="btn sm ghost" th:href="${d.href}"
+                                        th:attr="aria-label=${d.linkLabel}">View</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <th:block th:unless="${a.hasDormant}">
+                    <div th:replace="~{fragments/ui :: empty('check', 'No dormant wallets', 'Every active wallet has been used in the last 90 days.')}"></div>
+                </th:block>
+            </section>
+
+            <footer th:replace="~{fragments/m1m5 :: footer}"></footer>
+        </main>
+    </div>
+    <th:block th:replace="~{fragments/m1m5 :: scripts}"></th:block>
+</body>
+
+</html>

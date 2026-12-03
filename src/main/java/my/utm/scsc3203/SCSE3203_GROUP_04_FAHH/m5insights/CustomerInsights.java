@@ -15,14 +15,16 @@ public class CustomerInsights {
 	private final List<Kpi> kpis;
 	private final List<SplitSegment> split;
 	private final String splitSummary;
+	private final List<MonthPoint> months;
 	private final LineChart balanceChart;
 	private final BarChart flowChart;
 	private final HistoryFilter filter;
 	private final List<Transaction> rows;
 
 	CustomerInsights(Wallet wallet, List<Kpi> kpis, List<SplitSegment> split, String splitSummary,
-			LineChart balanceChart, BarChart flowChart, HistoryFilter filter, List<Transaction> rows) {
+			List<MonthPoint> months, LineChart balanceChart, BarChart flowChart, HistoryFilter filter, List<Transaction> rows) {
 		this.wallet = wallet; this.kpis = kpis; this.split = split; this.splitSummary = splitSummary;
+		this.months = months;
 		this.balanceChart = balanceChart; this.flowChart = flowChart; this.filter = filter; this.rows = rows;
 	}
 
@@ -30,6 +32,8 @@ public class CustomerInsights {
 	public List<Kpi> getKpis() { return kpis; }
 	public List<SplitSegment> getSplit() { return split; }
 	public String getSplitSummary() { return splitSummary; }
+	/** The last 6 months, for the chart tables. */
+	public List<MonthPoint> getMonths() { return months; }
 	public LineChart getBalanceChart() { return balanceChart; }
 	public BarChart getFlowChart() { return flowChart; }
 	public HistoryFilter getFilter() { return filter; }

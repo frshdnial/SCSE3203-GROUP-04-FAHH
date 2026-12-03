@@ -1,52 +1,65 @@
 package my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.m5insights;
 
 import java.math.BigDecimal;
+import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.stream.Stream;
+import java.util.stream.Collectors;
 
-/** Money received next to money used, one pair of bars per month. */
+/** One or more bars per month (e.g. received next to used). All geometry is worked out here. */
 public class BarChart {
 
 	public static final double BAR = 20, GAP = 3, RADIUS = 4;
 
-	/** One bar: a path with rounded top corners, anchored to the baseline. */
+	/** What one bar shows: its series name, amount and text, and its colour class. */
+	public record BarValue(String series, BigDecimal amount, String amountText, String seriesClass) {}
+
+	/** The bars of one month, before layout. */
+	public record MonthBars(YearMonth month, List<BarValue> values) {}
+
+	/** One drawn bar: a path with rounded top corners, anchored to the baseline. */
 	public record Bar(String path, String title, String seriesClass) {
 		public boolean isDrawn() { return !path.isEmpty(); }
+		public String getBarClass() { return "bar " + seriesClass; }
 	}
 
-	/** One month: its two bars, the month label and a wide hover area. */
-	public record Group(MonthPoint month, List<Bar> bars, double labelX, double hitX, double hitWidth) {
+	/** One month: its bars, the month label and a wide hover area. */
+	public record Group(YearMonth month, List<Bar> bars, String title, double labelX, double hitX, double hitWidth) {
+		public String getShortLabel() { return MonthValue.shortLabel(month); }
 		public String getLabelXText() { return ChartScale.num(labelX); }
 		public String getHitXText() { return ChartScale.num(hitX); }
 		public String getHitWidthText() { return ChartScale.num(hitWidth); }
-		public String getTitle() {
-			return month.getLabel() + ": received " + month.getReceivedText() + ", used " + month.getUsedText();
-		}
 	}
 
-	private final List<MonthPoint> months;
+	private final String summary;
 	private final ChartScale scale;
 	private final List<Group> groups = new ArrayList<>();
 
-	BarChart(List<MonthPoint> months) {
-		this.months = months;
-		this.scale = new ChartScale(months.stream().flatMap(m -> Stream.of(m.getReceived(), m.getUsed()))
-				.max(Comparator.naturalOrder()).orElse(BigDecimal.ONE));
+	BarChart(List<MonthBars> months, String summary) {
+		this.summary = summary;
+		this.scale = new ChartScale(months.stream().flatMap(m -> m.values().stream()).map(BarValue::amount)
+				.max(Comparator.naturalOrder()).orElse(BigDecimal.ONE), false);
 		double slot = ChartScale.plotWidth() / Math.max(months.size(), 1);
 		for (int i = 0; i < months.size(); i++) {
-			MonthPoint m = months.get(i);
+			MonthBars m = months.get(i);
+			int n = m.values().size();
 			double centre = ChartScale.LEFT + slot * i + slot / 2;
-			Bar in = new Bar(bar(centre - GAP / 2 - BAR, m.getReceived()), m.getLabel() + " received: "
-					+ m.getReceivedText(), "bar s-in");
-			Bar out = new Bar(bar(centre + GAP / 2, m.getUsed()), m.getLabel() + " used: " + m.getUsedText(),
-					"bar s-out");
-			groups.add(new Group(m, List.of(in, out), centre, centre - slot / 2, slot));
+			double x = centre - (n * BAR + (n - 1) * GAP) / 2;
+			String label = MonthValue.label(m.month());
+			List<Bar> bars = new ArrayList<>();
+			for (BarValue v : m.values()) {
+				bars.add(new Bar(bar(x, v.amount()), label + " " + v.series().toLowerCase() + ": " + v.amountText(),
+						v.seriesClass()));
+				x += BAR + GAP;
+			}
+			String title = label + ": " + m.values().stream()
+					.map(v -> v.series().toLowerCase() + " " + v.amountText()).collect(Collectors.joining(", "));
+			groups.add(new Group(m.month(), bars, title, centre, centre - slot / 2, slot));
 		}
 	}
 
-	/** A bar path with 4px rounded top corners; flat on the baseline. */
+	/** A bar path with 4px rounded top corners; flat on the baseline. Empty when the amount is 0. */
 	private String bar(double x, BigDecimal amount) {
 		double base = ChartScale.baseline();
 		double top = scale.y(amount);
@@ -64,20 +77,10 @@ public class BarChart {
 	public String getViewBox() { return ChartScale.getViewBox(); }
 	public List<ChartScale.GridLine> getGridLines() { return scale.gridLines(); }
 	public List<Group> getGroups() { return groups; }
-	public List<MonthPoint> getMonths() { return months; }
+	public String getSummary() { return summary; }
 	public String getAxisXText() { return ChartScale.num(ChartScale.LEFT - 8); }
 	public String getPlotLeftText() { return ChartScale.num(ChartScale.LEFT); }
 	public String getPlotRightText() { return ChartScale.num(ChartScale.WIDTH - ChartScale.RIGHT); }
-	public String getBaselineText() { return ChartScale.num(ChartScale.baseline()); }
 	public String getMonthLabelYText() { return ChartScale.getMonthLabelYText(); }
 	public String getHeightText() { return ChartScale.getHeightText(); }
-	public String getHitHeightText() { return ChartScale.num(ChartScale.plotHeight()); }
-	public String getTopText() { return ChartScale.num(ChartScale.TOP); }
-
-	public String getSummary() {
-		MonthPoint most = months.stream().max(Comparator.comparing(MonthPoint::getReceived)).orElseThrow();
-		long usedMore = months.stream().filter(MonthPoint::isUsedMore).count();
-		return "You received the most in " + most.getLabel() + " (" + most.getReceivedText() + "). You used more than "
-				+ "you received in " + usedMore + " of the last " + months.size() + " months.";
-	}
 }

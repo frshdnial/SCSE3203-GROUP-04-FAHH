@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.YearMonth;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
@@ -32,8 +33,13 @@ public class InsightsService {
 		Wallet w = data.currentCustomerWallet();
 		HistoryFilter filter = HistoryFilter.of(type, from, to);
 		List<MonthPoint> months = lastMonths(w);
-		return new CustomerInsights(w, kpis(w), split(w), splitSummary(w), new LineChart(months),
-				new BarChart(months), filter, history(w, filter));
+		LineChart balance = new LineChart(months.stream().map(MonthPoint::getEndBalanceValue).toList(), false,
+				balanceSummary(months));
+		BarChart flow = new BarChart(months.stream().map(m -> new BarChart.MonthBars(m.getMonth(), List.of(
+				new BarChart.BarValue("Received", m.getReceived(), m.getReceivedText(), "s-in"),
+				new BarChart.BarValue("Used", m.getUsed(), m.getUsedText(), "s-out")))).toList(), flowSummary(months));
+		return new CustomerInsights(w, kpis(w), split(w), splitSummary(w), months, balance, flow, filter,
+				history(w, filter));
 	}
 
 	// ---------------------------------------------------------------- KPIs
@@ -123,6 +129,22 @@ public class InsightsService {
 			list.add(new MonthPoint(m, in, out, balance));
 		}
 		return list;
+	}
+
+	private static String balanceSummary(List<MonthPoint> months) {
+		MonthPoint high = months.stream().max(Comparator.comparing(MonthPoint::getEndBalance)).orElseThrow();
+		MonthPoint low = months.stream().min(Comparator.comparing(MonthPoint::getEndBalance)).orElseThrow();
+		MonthPoint last = months.get(months.size() - 1);
+		return "Your balance was highest at the end of " + high.getLabel() + " (" + high.getEndBalanceText()
+				+ ") and lowest at the end of " + low.getLabel() + " (" + low.getEndBalanceText() + "). It ended "
+				+ last.getLabel() + " at " + last.getEndBalanceText() + ".";
+	}
+
+	private static String flowSummary(List<MonthPoint> months) {
+		MonthPoint most = months.stream().max(Comparator.comparing(MonthPoint::getReceived)).orElseThrow();
+		long usedMore = months.stream().filter(MonthPoint::isUsedMore).count();
+		return "You received the most in " + most.getLabel() + " (" + most.getReceivedText() + "). You used more than "
+				+ "you received in " + usedMore + " of the last " + months.size() + " months.";
 	}
 
 	// ---------------------------------------------------------------- history table
