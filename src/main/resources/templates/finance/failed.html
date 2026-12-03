@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/m6 :: head('Failed queue')}"></head>
+
+<body>
+    <th:block th:replace="~{fragments/icons :: sprite}"></th:block>
+    <div class="app">
+        <aside th:replace="~{fragments/layout :: side('fin-failed')}"></aside>
+
+        <main class="main" id="main">
+            <header
+                th:replace="~{fragments/m1m5 :: topbar('Failed queue', 'Payouts that failed 3 automatic tries. Check the reason, then retry.')}"></header>
+
+            <nav th:replace="~{fragments/m6 :: tabs('failed', ${failedCount})}"></nav>
+
+            <div class="flash ok" th:if="${success}" th:text="${success}" role="status">Done</div>
+            <div class="flash bad" th:if="${error}" th:text="${error}" role="alert">Error</div>
+
+            <div class="banner t-info" role="note">
+                <svg class="i" aria-hidden="true">
+                    <use href="#info" />
+                </svg>
+                <div>
+                    <b>A retry cannot change the amount or the wallet.</b>
+                    <p>If the bank rejected the account details, ask the customer to confirm them first.</p>
+                </div>
+            </div>
+
+            <section class="card" aria-label="Failed disbursements">
+                <div class="m1-tbl flush" th:if="${!#lists.isEmpty(rows)}">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Disbursement</th>
+                                <th scope="col">Customer</th>
+                                <th scope="col" class="r">Amount</th>
+                                <th scope="col">Failure reason</th>
+                                <th scope="col" class="r">Tries</th>
+                                <th scope="col">Approved</th>
+                                <th scope="col" class="r"><span class="sr-only">Open</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="d : ${rows}">
+                                <td data-label="Disbursement"><b th:text="${d.id}">DB-1014</b></td>
+                                <td data-label="Customer"><span><b th:text="${d.customerName}">Name</b><small
+                                            th:text="${d.walletId}">W001</small></span></td>
+                                <td data-label="Amount" class="r num nowrap" th:text="${d.amountText}">RM 0.00</td>
+                                <td data-label="Failure reason"><span class="chip rejected"
+                                        th:text="${d.failReason}">Reason</span></td>
+                                <td data-label="Tries" class="r num" th:text="${d.attemptCount}">3</td>
+                                <td data-label="Approved" class="nowrap" th:text="${d.approvedText}">date</td>
+                                <td class="r"><a class="m1-btn m1-sm m1-dark"
+                                        th:href="@{/finance/disbursements/{id}(id=${d.id})}"
+                                        th:attr="aria-label='Review and retry ' + ${d.id}">Review and retry</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <th:block th:if="${#lists.isEmpty(rows)}">
+                    <div th:replace="~{fragments/ui :: empty('check', 'The failed queue is empty', 'Every approved payout has been credited or is still being processed.')}"></div>
+                </th:block>
+            </section>
+
+            <footer th:replace="~{fragments/m1m5 :: footer}"></footer>
+        </main>
+    </div>
+    <th:block th:replace="~{fragments/m1m5 :: scripts}"></th:block>
+</body>
+
+</html>
