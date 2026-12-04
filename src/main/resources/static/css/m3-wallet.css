@@ -1,4 +1,3 @@
-/* Module 3 (withdraw / reinvest / donate). Scoped to .m3-page and .m3-modal so other modules are not affected. */
 .m3-page,.m3-modal{--m3-yellow:var(--yellow,#FFC20E);--m3-yellow-deep:#D99A00;--m3-yellow-soft:#FFF4D1;--m3-ink:var(--ink,#26231C);--m3-muted:var(--muted,#6F6A5C);--m3-line:var(--line,#ECE6D3);--m3-bg:var(--bg,#FAF7EE);--m3-bad:var(--bad,#C93A30);--m3-ok:var(--ok,#17875B)}
 .m3-page{display:grid;gap:20px;margin-top:20px;color:var(--m3-ink)}
 
