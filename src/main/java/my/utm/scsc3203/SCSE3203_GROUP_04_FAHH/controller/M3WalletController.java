@@ -32,4 +32,11 @@ public class M3WalletController {
         addWallet(model, user, "donate", "Donate", "Support a charity or community fund.");
         return "m3-wallet/donate";
     }
+
+    private void addWallet(Model model, User user, String section, String title, String subtitle) {
+        model.addAttribute("wallet", wallets.walletOf(user));
+        model.addAttribute("section", section);
+        model.addAttribute("pageTitle", title);
+        model.addAttribute("pageSubtitle", subtitle);
+    }
 }
