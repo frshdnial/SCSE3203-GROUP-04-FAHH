@@ -10,31 +10,56 @@
             <nav th:replace="~{fragments/m1m5 :: walletTabs('reinvest')}"></nav>
 
             <div class="m3-page" data-kind="reinvest" th:attr="data-balance=${wallet.balance},data-minimum=0.01">
-                <div class="m3-balance-card">
-                    <div><span class="m3-eyebrow">AVAILABLE EWALLET BALANCE</span><strong>RM <span th:text="${wallet.balanceAmountText}">4,224.05</span></strong></div>
-                    <span class="m3-balance-note">Your current balance</span>
-                </div>
+                <section class="m3-balance-card" aria-label="Available eWallet balance">
+                    <div class="m3-balance-top"><span class="m3-chip" aria-hidden="true"></span><span class="m3-balance-brand">Etiqa+ eWallet</span></div>
+                    <div class="m3-balance-bottom">
+                        <div>
+                            <span class="m3-balance-label">Available eWallet balance</span>
+                            <strong class="m3-balance-amount"><small>RM</small><span th:text="${wallet.balanceAmountText}">4,224.05</span></strong>
+                        </div>
+                        <span class="m3-balance-note">Ready to reinvest</span>
+                    </div>
+                </section>
 
                 <section class="m3-panel" aria-labelledby="m3-form-heading">
-                    <div class="m3-panel-heading"><div><span class="m3-eyebrow">NEW REQUEST</span><h2 id="m3-form-heading">Reinvest your funds</h2><p>Choose an available plan to reinvest part of your eWallet balance.</p></div></div>
+                    <div class="m3-panel-heading"><div><h2 id="m3-form-heading">Reinvest your funds</h2><p>Put part of your eWallet balance into an Etiqa plan.</p></div></div>
                     <form id="m3-request-form" class="m3-form" novalidate>
-                        <div class="m3-form-grid">
-                            <div class="m3-field m3-field-full"><label for="m3-amount">Reinvestment amount (RM)</label><input id="m3-amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div>
-                            <div class="m3-field"><label for="m3-plan">Plan</label><select id="m3-plan" name="plan" required><option value="">Choose a plan</option><option>Etiqa Savings Plan</option><option>Family Takaful Plan</option><option>Education Takaful Plan</option><option>Retirement Savings Plan</option></select></div>
-                            <div class="m3-field"><label for="m3-term">Preferred period</label><select id="m3-term" name="term" required><option value="">Choose a period</option><option>1 year</option><option>3 years</option><option>5 years</option></select></div>
-                            <div class="m3-field m3-field-full"><label for="m3-note">Additional note</label><textarea id="m3-note" name="note" rows="3" maxlength="250" placeholder="Optional note about your plan"></textarea></div>
-                        </div>
-                        <p class="m3-hint">Enter an amount greater than RM 0.00. Requests are shown as a frontend demo and are not sent to the bank or plan provider.</p>
-                        <div class="m3-form-actions"><button class="m3-primary" type="submit" id="m3-submit">Create request</button><button class="m3-secondary" type="button" id="m3-reset">Clear form</button></div>
+                        <fieldset class="m3-fieldset">
+                            <legend>How much would you like to reinvest?</legend>
+                            <div class="m3-amount-box">
+                                <span class="m3-amount-prefix">RM</span>
+                                <input id="m3-amount" name="amount" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="0.00" autocomplete="off" aria-describedby="m3-amount-error m3-after" required>
+                            </div>
+                            <div class="m3-chips" role="group" aria-label="Quick amounts"><button type="button" class="m3-chip-btn" data-amount="100">RM 100</button><button type="button" class="m3-chip-btn" data-amount="500">RM 500</button><button type="button" class="m3-chip-btn" data-amount="1000">RM 1,000</button><button type="button" class="m3-chip-btn" data-amount="max">Max</button></div>
+                            <p class="m3-after" id="m3-after" aria-live="polite"></p>
+                            <p class="m3-error" id="m3-amount-error" data-error-for="amount" role="alert"></p>
+                        </fieldset>
+                        <fieldset class="m3-fieldset">
+                            <legend>Pick a plan</legend>
+                            <div class="m3-choice-grid" role="radiogroup" aria-label="Plan"><label class="m3-choice"><input type="radio" name="plan" value="Etiqa Savings Plan"><span class="m3-choice-body"><span class="m3-choice-badge" aria-hidden="true">E</span><span class="m3-choice-text"><strong>Etiqa Savings Plan</strong><small>Flexible savings with steady growth</small></span></span></label><label class="m3-choice"><input type="radio" name="plan" value="Family Takaful Plan"><span class="m3-choice-body"><span class="m3-choice-badge" aria-hidden="true">F</span><span class="m3-choice-text"><strong>Family Takaful Plan</strong><small>Protection for you and your family</small></span></span></label><label class="m3-choice"><input type="radio" name="plan" value="Education Takaful Plan"><span class="m3-choice-body"><span class="m3-choice-badge" aria-hidden="true">E</span><span class="m3-choice-text"><strong>Education Takaful Plan</strong><small>Build a fund for your child’s studies</small></span></span></label><label class="m3-choice"><input type="radio" name="plan" value="Retirement Savings Plan"><span class="m3-choice-body"><span class="m3-choice-badge" aria-hidden="true">R</span><span class="m3-choice-text"><strong>Retirement Savings Plan</strong><small>Long-term income for later years</small></span></span></label></div>
+                            <p class="m3-error" data-error-for="plan" role="alert"></p>
+                        </fieldset>
+                        <fieldset class="m3-fieldset">
+                            <legend>For how long?</legend>
+                            <div class="m3-segment" role="radiogroup" aria-label="Preferred period"><label class="m3-segment-item"><input type="radio" name="term" value="1 year"><span>1 year</span></label><label class="m3-segment-item"><input type="radio" name="term" value="3 years"><span>3 years</span></label><label class="m3-segment-item"><input type="radio" name="term" value="5 years"><span>5 years</span></label></div>
+                            <p class="m3-error" data-error-for="term" role="alert"></p>
+                        </fieldset>
+                        <fieldset class="m3-fieldset">
+                            <legend>Add a note <span class="m3-optional">(optional)</span></legend>
+                            <div class="m3-field"><textarea id="m3-note" name="note" rows="2" maxlength="250" placeholder="Optional note about your plan" aria-label="Additional note"></textarea></div>
+                        </fieldset>
+                        <p class="m3-hint">You will see a summary to check before anything is submitted. This is a frontend demo: requests are not sent to the bank or plan provider.</p>
+                        <div class="m3-form-actions"><button class="m3-primary" type="submit" id="m3-submit">Review reinvestment</button><button class="m3-secondary" type="button" id="m3-reset">Clear form</button></div>
                     </form>
                 </section>
 
-                <section class="m3-panel m3-requests" aria-labelledby="m3-requests-heading">
-                    <div class="m3-panel-heading m3-list-heading"><div><span class="m3-eyebrow">REQUEST MANAGEMENT</span><h2 id="m3-requests-heading">Your reinvest requests</h2><p>Review your requests. You can edit or cancel a request while it is pending.</p></div><span class="m3-count" id="m3-count">0 requests</span></div>
-                    <div class="m3-empty" id="m3-empty"><span class="m3-empty-icon">↗</span><strong>No requests yet</strong><p>Your new requests will appear here.</p></div>
-                    <div class="m3-table-wrap" id="m3-table-wrap" hidden><table class="m3-table"><thead><tr><th>Request ID</th><th>Details</th><th>Amount</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="m3-request-rows"></tbody></table></div>
+                <section class="m3-panel m3-activity" aria-labelledby="m3-activity-heading">
+                    <div class="m3-panel-heading m3-list-heading"><div><h2 id="m3-activity-heading">Recent activity</h2><p>Your latest reinvestment requests.</p></div><span class="m3-count" id="m3-count">0 requests</span></div>
+                    <div class="m3-empty" id="m3-empty"><span class="m3-empty-icon" aria-hidden="true">↻</span><strong>Nothing here yet</strong><p>Reinvest some funds and your request will show up here.</p></div>
+                    <ul class="m3-activity-list" id="m3-activity-list" hidden></ul>
+                    <button class="m3-more" type="button" id="m3-more" hidden></button>
                 </section>
-                <p class="m3-demo-note"><strong>Demo notice:</strong> This module currently demonstrates create, view, edit and cancel actions in this browser only. It does not perform a real financial transaction or save requests to the project database.</p>
+                <p class="m3-demo-note"><strong>Demo notice:</strong> Requests are stored in this browser only. No real financial transaction takes place and nothing is saved to the project database.</p>
             </div>
             <footer th:replace="~{fragments/m1m5 :: footer}"></footer>
         </main>
