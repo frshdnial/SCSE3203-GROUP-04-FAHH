@@ -216,4 +216,33 @@ public class ComplianceController {
         ra.addFlashAttribute("success", "Account " + walletId + " has been marked as " + decision + ".");
         return "redirect:/compliance/alerts/" + walletId;
     }
+
+    @GetMapping("/limits")
+    public String viewTierLimits(HttpSession session, Model model) {
+        User u = (User) session.getAttribute("user");
+        if (u == null) return "redirect:/login";
+
+        model.addAttribute("currentUser", u);
+        model.addAttribute("tierLimits", store.getTierLimits());
+        return "compliance/limits";
+    }
+
+    @PostMapping("/limits/{tierCode}")
+    public String updateTierLimit(@PathVariable String tierCode,
+                                  @RequestParam double maxBalance,
+                                  @RequestParam double dailyWithdrawal,
+                                  @RequestParam double monthlyTransaction,
+                                  @RequestParam String regulatoryNote,
+                                  HttpSession session, RedirectAttributes ra) {
+        User u = (User) session.getAttribute("user");
+        if (u == null) return "redirect:/login";
+
+        try {
+            store.updateTierLimit(tierCode, maxBalance, dailyWithdrawal, monthlyTransaction, regulatoryNote, u.getName());
+            ra.addFlashAttribute("success", "Regulatory limits for " + tierCode + " updated successfully.");
+        } catch (IllegalArgumentException ex) {
+            ra.addFlashAttribute("error", ex.getMessage());
+        }
+        return "redirect:/compliance/limits";
+    }
 }

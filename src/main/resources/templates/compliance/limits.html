@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Wallet Tier Limits')}"></head>
+
+<body>
+    <th:block th:replace="~{fragments/layout :: icons}"></th:block>
+    <div class="app">
+        <th:block th:replace="~{fragments/layout :: side('limits')}"></th:block>
+
+        <main class="main">
+            <header th:replace="~{fragments/layout :: topbar('Wallet Tier-Based Limits', 'Configure BNM e-Money and RMiT regulatory thresholds by customer KYC tier.')}"></header>
+
+            <div class="flash ok" th:if="${success}" th:text="${success}">Updated</div>
+            <div class="flash bad" th:if="${error}" th:text="${error}">Error</div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px; margin-bottom: 24px;">
+                <section class="card" style="padding: 20px;" th:each="t : ${tierLimits}">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <h3 style="margin: 0;" th:text="${t.tierName}">Tier Name</h3>
+                        <span class="chip t-info" th:text="${t.tierCode}">TIER_1</span>
+                    </div>
+                    <p style="font-size: 0.9rem; opacity: 0.8; margin-top: 0; margin-bottom: 16px;" th:text="${t.kycRequirement}">KYC requirement</p>
+
+                    <form method="post" th:action="@{/compliance/limits/{code}(code=${t.tierCode})}" style="display: grid; gap: 12px;">
+                        <div>
+                            <label style="display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 4px;">Max Wallet Balance Cap (RM)</label>
+                            <input type="number" step="0.01" min="100" name="maxBalance"
+                                   th:value="${#numbers.formatDecimal(t.maxBalance, 1, 2)}" required
+                                   style="width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line, #ccc);">
+                        </div>
+
+                        <div>
+                            <label style="display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 4px;">Daily Withdrawal Limit (RM)</label>
+                            <input type="number" step="0.01" min="50" name="dailyWithdrawal"
+                                   th:value="${#numbers.formatDecimal(t.dailyWithdrawal, 1, 2)}" required
+                                   style="width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line, #ccc);">
+                        </div>
+
+                        <div>
+                            <label style="display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 4px;">Monthly Transaction Limit (RM)</label>
+                            <input type="number" step="0.01" min="100" name="monthlyTransaction"
+                                   th:value="${#numbers.formatDecimal(t.monthlyTransaction, 1, 2)}" required
+                                   style="width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line, #ccc);">
+                        </div>
+
+                        <div>
+                            <label style="display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 4px;">Regulatory Circular / Justification</label>
+                            <input type="text" name="regulatoryNote" th:value="${t.regulatoryNote}" required
+                                   placeholder="e.g. BNM e-Money Policy Document 2026"
+                                   style="width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line, #ccc);">
+                        </div>
+
+                        <small style="opacity: 0.75;" th:text="'Last updated by ' + ${t.updatedBy} + ' on ' + ${t.lastUpdated}">Audit info</small>
+
+                        <button type="submit" class="btn dark" style="margin-top: 4px;">Save Tier Limits</button>
+                    </form>
+                </section>
+            </div>
+
+            <footer th:replace="~{fragments/layout :: footer}"></footer>
+        </main>
+    </div>
+    <th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+
+</html>

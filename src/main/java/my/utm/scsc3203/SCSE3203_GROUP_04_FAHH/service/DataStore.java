@@ -7,6 +7,7 @@ import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.model.User;
 import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.model.User.Role;
 import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.model.RiskAlert;
 import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.model.RiskTransaction;
+import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.model.WalletTierLimit;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -22,6 +23,7 @@ public class DataStore {
 	private final List<Claim> claims = new ArrayList<>();
 	private final List<PayoutRequest> payouts = new ArrayList<>();
 	private final List<RiskAlert> riskAlerts = new ArrayList<>();
+	private final List<WalletTierLimit> tierLimits = new ArrayList<>();
 	private int seq = 1004;
 
 	public DataStore() {
@@ -70,6 +72,14 @@ public class DataStore {
 		r2.getTransactions().add(new RiskTransaction("TX-8990", "2026-12-03 19:40", "Bank Withdrawal", 2400.00, "CIMB Bank ****5678", true));
 		r2.getTransactions().add(new RiskTransaction("TX-8812", "2026-08-30 11:20", "Policy Reinvestment", 350.00, "Etiqa Motor Takaful", false));
 		riskAlerts.add(r2);
+
+		// Wallet Tier Limits (UC402)
+		tierLimits.add(new WalletTierLimit("TIER_1_BASIC", "Tier 1: Basic Wallet", "MyKad number only (Pre-eKYC)",
+				1500.00, 500.00, 1500.00, "Oscar Piastri", "2026-11-01", "BNM e-Money Standard Cap (Basic)"));
+		tierLimits.add(new WalletTierLimit("TIER_2_VERIFIED", "Tier 2: Verified eKYC", "Full MyKad OCR + Live Selfie eKYC",
+				20000.00, 5000.00, 20000.00, "Oscar Piastri", "2026-11-01", "BNM e-Money Standard Cap (Verified)"));
+		tierLimits.add(new WalletTierLimit("TIER_3_PREMIUM", "Tier 3: High-Value Claim", "Verified eKYC + Enhanced Due Diligence (EDD)",
+				100000.00, 25000.00, 100000.00, "Oscar Piastri", "2026-11-01", "BNM RMiT Enhanced Due Diligence Tier"));
 	}
 
 	public List<User> getUsers() { return users; }
@@ -142,5 +152,30 @@ public class DataStore {
 		if (a == null) throw new IllegalArgumentException("Alert record not found.");
 		a.setStatus(decision);
 		a.setOfficerRemarks(remarks);
+	}
+
+	public synchronized List<WalletTierLimit> getTierLimits() {
+		return new ArrayList<>(tierLimits);
+	}
+
+	public synchronized void updateTierLimit(String tierCode, double maxBalance, double dailyWithdrawal,
+											 double monthlyTransaction, String regulatoryNote, String officerName) {
+		if (dailyWithdrawal > maxBalance || dailyWithdrawal > monthlyTransaction) {
+			throw new IllegalArgumentException("Daily withdrawal limit cannot exceed Max Wallet Balance or Monthly Limit.");
+		}
+		if (regulatoryNote == null || regulatoryNote.isBlank()) {
+			throw new IllegalArgumentException("Please state the regulatory guideline or justification.");
+		}
+		WalletTierLimit target = tierLimits.stream()
+				.filter(t -> t.getTierCode().equalsIgnoreCase(tierCode))
+				.findFirst()
+				.orElseThrow(() -> new IllegalArgumentException("Wallet tier not found."));
+
+		target.setMaxBalance(maxBalance);
+		target.setDailyWithdrawal(dailyWithdrawal);
+		target.setMonthlyTransaction(monthlyTransaction);
+		target.setRegulatoryNote(regulatoryNote.trim());
+		target.setUpdatedBy(officerName);
+		target.setLastUpdated(LocalDate.now().toString());
 	}
 }
