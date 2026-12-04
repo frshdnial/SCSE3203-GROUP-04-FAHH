@@ -1,3 +1,4 @@
+/* Module 7: Reconciliation & Unclaimed Funds. Scoped styles keep M1–M6 unchanged. */
 .m7-run{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:18px 0;background:linear-gradient(120deg,#fff 0%,#fff9e8 100%)}
 .m7-run h2,.m7-section-head h2{font-size:19px;margin:4px 0}
 .m7-run p,.m7-section-head p{color:var(--muted);max-width:700px}
@@ -36,6 +37,7 @@
 @media(max-width:900px){.m7-grid{grid-template-columns:1fr}.m7-run{align-items:flex-start;flex-direction:column}}
 @media(max-width:620px){.m7-aging-row{grid-template-columns:1fr auto;gap:7px}.m7-aging-track{grid-column:1/-1;grid-row:2}.m7-aging-amount{grid-column:2;grid-row:1}.m7-actions{width:100%}.m7-actions>*{flex:1}.m7-actions .m1-btn{width:100%}}
 
+/* Keep long Module 7 registers inside compact, independently scrollable panels. */
 .m7-scroll-panel{
   max-height:440px;
   overflow:auto;
