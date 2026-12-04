@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/m1m5 :: head(${pageTitle})}"></head>
+<body>
+    <th:block th:replace="~{fragments/icons :: sprite}"></th:block>
+    <div class="app">
+        <aside th:replace="~{fragments/layout :: side('wallet')}"></aside>
+        <main class="main" id="main">
+            <header th:replace="~{fragments/m1m5 :: topbar(${pageTitle}, ${pageSubtitle})}"></header>
+            <nav th:replace="~{fragments/m1m5 :: walletTabs('donate')}"></nav>
+
+            <div class="m3-page" data-kind="donate" th:attr="data-balance=${wallet.balance},data-minimum=0.01">
+                <section class="m3-balance-card" aria-label="Available eWallet balance">
+                    <div class="m3-balance-top"><span class="m3-chip" aria-hidden="true"></span><span class="m3-balance-brand">Etiqa+ eWallet</span></div>
+                    <div class="m3-balance-bottom">
+                        <div>
+                            <span class="m3-balance-label">Available eWallet balance</span>
+                            <strong class="m3-balance-amount"><small>RM</small><span th:text="${wallet.balanceAmountText}">4,224.05</span></strong>
+                        </div>
+                        <span class="m3-balance-note">Ready to donate</span>
+                    </div>
+                </section>
+
+                <section class="m3-panel" aria-labelledby="m3-form-heading">
+                    <div class="m3-panel-heading"><div><h2 id="m3-form-heading">Make a donation</h2><p>Choose a charity fund and the amount you would like to give.</p></div></div>
+                    <form id="m3-request-form" class="m3-form" novalidate>
+                        <fieldset class="m3-fieldset">
+                            <legend>How much would you like to give?</legend>
+                            <div class="m3-amount-box">
+                                <span class="m3-amount-prefix">RM</span>
+                                <input id="m3-amount" name="amount" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="0.00" autocomplete="off" aria-describedby="m3-amount-error m3-after" required>
+                            </div>
+                            <div class="m3-chips" role="group" aria-label="Quick amounts"><button type="button" class="m3-chip-btn" data-amount="5">RM 5</button><button type="button" class="m3-chip-btn" data-amount="10">RM 10</button><button type="button" class="m3-chip-btn" data-amount="50">RM 50</button><button type="button" class="m3-chip-btn" data-amount="100">RM 100</button></div>
+                            <p class="m3-after" id="m3-after" aria-live="polite"></p>
+                            <p class="m3-error" id="m3-amount-error" data-error-for="amount" role="alert"></p>
+                        </fieldset>
+                        <fieldset class="m3-fieldset">
+                            <legend>Who would you like to support?</legend>
+                            <div class="m3-choice-grid" role="radiogroup" aria-label="Charity fund"><label class="m3-choice"><input type="radio" name="charity" value="National Cancer Society Malaysia"><span class="m3-choice-body"><span class="m3-choice-badge" aria-hidden="true">N</span><span class="m3-choice-text"><strong>National Cancer Society Malaysia</strong><small>Cancer care and support</small></span></span></label><label class="m3-choice"><input type="radio" name="charity" value="Mercy Malaysia"><span class="m3-choice-body"><span class="m3-choice-badge" aria-hidden="true">M</span><span class="m3-choice-text"><strong>Mercy Malaysia</strong><small>Medical and humanitarian aid</small></span></span></label><label class="m3-choice"><input type="radio" name="charity" value="Orphan Care Foundation"><span class="m3-choice-body"><span class="m3-choice-badge" aria-hidden="true">O</span><span class="m3-choice-text"><strong>Orphan Care Foundation</strong><small>Education and care for orphans</small></span></span></label><label class="m3-choice"><input type="radio" name="charity" value="Flood Relief Fund"><span class="m3-choice-body"><span class="m3-choice-badge" aria-hidden="true">F</span><span class="m3-choice-text"><strong>Flood Relief Fund</strong><small>Emergency aid for flood victims</small></span></span></label><label class="m3-choice"><input type="radio" name="charity" value="Community Food Bank"><span class="m3-choice-body"><span class="m3-choice-badge" aria-hidden="true">C</span><span class="m3-choice-text"><strong>Community Food Bank</strong><small>Meals for families in need</small></span></span></label></div>
+                            <p class="m3-error" data-error-for="charity" role="alert"></p>
+                        </fieldset>
+                        <fieldset class="m3-fieldset">
+                            <legend>Privacy</legend>
+                            <label class="m3-switch"><input type="checkbox" name="anonymous" value="Yes"><span class="m3-switch-track" aria-hidden="true"></span><span class="m3-switch-text"><strong>Give anonymously</strong><small>The charity will not see your name.</small></span></label>
+                        </fieldset>
+                        <fieldset class="m3-fieldset">
+                            <legend>Add a note <span class="m3-optional">(optional)</span></legend>
+                            <div class="m3-field"><textarea id="m3-note" name="note" rows="2" maxlength="250" placeholder="Optional message for the charity" aria-label="Additional note"></textarea></div>
+                        </fieldset>
+                        <p class="m3-hint">You will see a summary to check before anything is submitted. This is a frontend demo: requests are not sent to the bank or plan provider.</p>
+                        <div class="m3-form-actions"><button class="m3-primary" type="submit" id="m3-submit">Review donation</button><button class="m3-secondary" type="button" id="m3-reset">Clear form</button></div>
+                    </form>
+                </section>
+
+                <section class="m3-panel m3-activity" aria-labelledby="m3-activity-heading">
+                    <div class="m3-panel-heading m3-list-heading"><div><h2 id="m3-activity-heading">Recent activity</h2><p>Your latest donations.</p></div><span class="m3-count" id="m3-count">0 requests</span></div>
+                    <div class="m3-empty" id="m3-empty"><span class="m3-empty-icon" aria-hidden="true">♥</span><strong>Nothing here yet</strong><p>Make a donation and it will show up here.</p></div>
+                    <ul class="m3-activity-list" id="m3-activity-list" hidden></ul>
+                    <button class="m3-more" type="button" id="m3-more" hidden></button>
+                </section>
+                <p class="m3-demo-note"><strong>Demo notice:</strong> Requests are stored in this browser only. No real financial transaction takes place and nothing is saved to the project database.</p>
+            </div>
+            <footer th:replace="~{fragments/m1m5 :: footer}"></footer>
+        </main>
+    </div>
+    <th:block th:replace="~{fragments/m1m5 :: scripts}"></th:block>
+    <link rel="stylesheet" href="/css/m3-wallet.css">
+    <script src="/js/m3-wallet.js" defer></script>
+</body>
+</html>
