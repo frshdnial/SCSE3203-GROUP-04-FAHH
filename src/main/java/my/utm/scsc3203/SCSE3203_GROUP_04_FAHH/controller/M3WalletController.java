@@ -1,8 +1,23 @@
 package my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.controller;
 
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.SessionAttribute;
+
+import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.service.WalletService;
 
 @Controller
 public class M3WalletController {
     
+    private final WalletService wallets;
+
+    public M3WalletController(WalletService wallets) {
+        this.wallets = wallets;
+    }
+
+    @GetMapping("/customer/wallet/withdraw")
+    public String withdraw(@SessionAttribute("user") User user, Model model) {
+        addWallet(model, user, "withdraw", "Withdraw", "Transfer your eWallet funds to your bank account.");
+        return "m3-wallet/withdraw";
+    }
 }
