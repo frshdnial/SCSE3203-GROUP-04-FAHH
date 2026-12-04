@@ -17,6 +17,16 @@
 
                 <section class="m3-panel" aria-labelledby="m3-form-heading">
                     <div class="m3-panel-heading"><div><span class="m3-eyebrow">NEW REQUEST</span><h2 id="m3-form-heading">Reinvest your funds</h2><p>Choose an available plan to reinvest part of your eWallet balance.</p></div></div>
+                    <form id="m3-request-form" class="m3-form" novalidate>
+                        <div class="m3-form-grid">
+                            <div class="m3-field m3-field-full"><label for="m3-amount">Reinvestment amount (RM)</label><input id="m3-amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div>
+                            <div class="m3-field"><label for="m3-plan">Plan</label><select id="m3-plan" name="plan" required><option value="">Choose a plan</option><option>Etiqa Savings Plan</option><option>Family Takaful Plan</option><option>Education Takaful Plan</option><option>Retirement Savings Plan</option></select></div>
+                            <div class="m3-field"><label for="m3-term">Preferred period</label><select id="m3-term" name="term" required><option value="">Choose a period</option><option>1 year</option><option>3 years</option><option>5 years</option></select></div>
+                            <div class="m3-field m3-field-full"><label for="m3-note">Additional note</label><textarea id="m3-note" name="note" rows="3" maxlength="250" placeholder="Optional note about your plan"></textarea></div>
+                        </div>
+                        <p class="m3-hint">Enter an amount greater than RM 0.00. Requests are shown as a frontend demo and are not sent to the bank or plan provider.</p>
+                        <div class="m3-form-actions"><button class="m3-primary" type="submit" id="m3-submit">Create request</button><button class="m3-secondary" type="button" id="m3-reset">Clear form</button></div>
+                    </form>
                 </section>
 
                 <section class="m3-panel m3-requests" aria-labelledby="m3-requests-heading">
