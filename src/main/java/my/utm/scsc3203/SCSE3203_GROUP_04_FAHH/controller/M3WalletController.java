@@ -8,7 +8,7 @@ import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.service.WalletService;
 
 @Controller
 public class M3WalletController {
-    
+
     private final WalletService wallets;
 
     public M3WalletController(WalletService wallets) {
@@ -19,5 +19,11 @@ public class M3WalletController {
     public String withdraw(@SessionAttribute("user") User user, Model model) {
         addWallet(model, user, "withdraw", "Withdraw", "Transfer your eWallet funds to your bank account.");
         return "m3-wallet/withdraw";
+    }
+
+    @GetMapping("/customer/wallet/reinvest")
+    public String reinvest(@SessionAttribute("user") User user, Model model) {
+        addWallet(model, user, "reinvest", "Reinvest", "Put your available funds into an Etiqa plan.");
+        return "m3-wallet/reinvest";
     }
 }
