@@ -17,6 +17,16 @@
 
                 <section class="m3-panel" aria-labelledby="m3-form-heading">
                     <div class="m3-panel-heading"><div><span class="m3-eyebrow">NEW REQUEST</span><h2 id="m3-form-heading">Make a donation</h2><p>Choose a charity fund and the amount you would like to contribute.</p></div></div>
+                    <form id="m3-request-form" class="m3-form" novalidate>
+                        <div class="m3-form-grid">
+                            <div class="m3-field m3-field-full"><label for="m3-amount">Donation amount (RM)</label><input id="m3-amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div>
+                            <div class="m3-field m3-field-full"><label for="m3-charity">Charity fund</label><select id="m3-charity" name="charity" required><option value="">Choose a charity fund</option><option>National Cancer Society Malaysia</option><option>Mercy Malaysia</option><option>Orphan Care Foundation</option><option>Flood Relief Fund</option><option>Community Food Bank</option></select></div>
+                            <div class="m3-field m3-field-full"><label class="m3-check"><input type="checkbox" name="anonymous" value="Yes"> Make this donation anonymous</label></div>
+                            <div class="m3-field m3-field-full"><label for="m3-note">Additional note</label><textarea id="m3-note" name="note" rows="3" maxlength="250" placeholder="Optional message for the charity"></textarea></div>
+                        </div>
+                        <p class="m3-hint">Enter an amount greater than RM 0.00. Requests are shown as a frontend demo and are not sent to the bank or plan provider.</p>
+                        <div class="m3-form-actions"><button class="m3-primary" type="submit" id="m3-submit">Create request</button><button class="m3-secondary" type="button" id="m3-reset">Clear form</button></div>
+                    </form>
                 </section>
 
                 <section class="m3-panel m3-requests" aria-labelledby="m3-requests-heading">
