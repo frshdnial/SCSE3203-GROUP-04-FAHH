@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/m1m5 :: head('Daily Withdrawal Limits')}"></head>
+
+<body>
+    <th:block th:replace="~{fragments/icons :: sprite}"></th:block>
+    <div class="app">
+        <aside th:replace="~{fragments/layout :: side('wallet')}"></aside>
+
+        <main class="main" id="main">
+            <header th:replace="~{fragments/m1m5 :: topbar('My Wallet', 'Manage your personal daily bank withdrawal cap.')}"></header>
+
+            <nav th:replace="~{fragments/m1m5 :: walletTabs('limits')}"></nav>
+
+            <div class="flash ok" th:if="${success}" th:text="${success}">Updated</div>
+            <div class="flash bad" th:if="${error}" th:text="${error}">Error</div>
+
+            <section class="card" style="max-width: 640px; padding: 24px; margin-top: 16px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <div>
+                        <h2 style="margin: 0;">Daily Outflow Limit</h2>
+                        <small style="opacity: 0.75;" th:text="'Account Tier: ' + ${tierLimit.tierName} + ' (Max RM ' + ${#numbers.formatDecimal(tierLimit.dailyWithdrawal,1,'COMMA',2,'POINT')} + ')'">Tier info</small>
+                    </div>
+                    <span class="chip t-ok" th:text="'Active: RM ' + ${#numbers.formatDecimal(setting.currentDailyLimit,1,'COMMA',2,'POINT')}">Active: RM 2,000.00</span>
+                </div>
+
+                <!-- 12-Hour Cooling-Off Pending Banner (BNM Anti-Scam Requirement) -->
+                <div th:if="${setting.hasPendingUpdate()}"
+                     style="background: #fff8e6; border: 1px solid #f0ad4e; padding: 12px 14px; border-radius: 10px; margin-bottom: 18px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+                        <div>
+                            <strong style="color: #9a6700;">12-Hour Security Cooling-Off Period</strong>
+                            <p style="margin: 4px 0 0; font-size: 0.9rem;">
+                                Requested increase to <b th:text="'RM ' + ${#numbers.formatDecimal(setting.pendingDailyLimit,1,'COMMA',2,'POINT')}">RM 3,000.00</b>
+                                will automatically take effect on <b th:text="${setting.formattedEffectiveAt}">05 Dec 2026, 04:00 PM</b>.
+                            </p>
+                        </div>
+                        <form method="post" action="/customer/wallet/limits/cancel">
+                            <button type="submit" class="btn sm">Cancel</button>
+                        </form>
+                    </div>
+                </div>
+
+                <form method="post" action="/customer/wallet/limits">
+                    <div style="text-align: center; padding: 18px; background: var(--bg, #f8f9fa); border-radius: 12px; margin-bottom: 16px;">
+                        <small style="text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.7;">Selected Daily Limit</small>
+                        <div id="limitDisplay" style="font-size: 2rem; font-weight: 800; margin-top: 4px;"
+                             th:text="'RM ' + ${#numbers.formatDecimal(setting.currentDailyLimit,1,'COMMA',2,'POINT')}">
+                            RM 2,000.00
+                        </div>
+                    </div>
+
+                    <!-- Bank-Style Range Slider -->
+                    <div style="margin-bottom: 14px;">
+                        <input type="range" id="limitSlider" name="newLimit"
+                               min="100" th:max="${tierLimit.dailyWithdrawal}" step="100"
+                               th:value="${setting.currentDailyLimit}"
+                               style="width: 100%; accent-color: #111; cursor: pointer;">
+                        <div style="display: flex; justify-content: space-between; font-size: 0.85rem; opacity: 0.75; margin-top: 4px;">
+                            <span>RM 100.00</span>
+                            <span th:text="'RM ' + ${#numbers.formatDecimal(tierLimit.dailyWithdrawal,1,'COMMA',2,'POINT')}">RM 5,000.00</span>
+                        </div>
+                    </div>
+
+                    <!-- Quick Preset Buttons (RM 500 / RM 1,000 / RM 2,000 / Max) -->
+                    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px;">
+                        <button type="button" class="btn sm preset-btn" data-val="500">RM 500</button>
+                        <button type="button" class="btn sm preset-btn" data-val="1000">RM 1,000</button>
+                        <button type="button" class="btn sm preset-btn" data-val="2000">RM 2,000</button>
+                        <button type="button" class="btn sm preset-btn" th:data-val="${tierLimit.dailyWithdrawal}"
+                                th:text="'Max (RM ' + ${#numbers.formatDecimal(tierLimit.dailyWithdrawal,1,'COMMA',0,'POINT')} + ')'">Max</button>
+                    </div>
+
+                    <p style="font-size: 0.85rem; opacity: 0.8; margin-bottom: 16px;">
+                        Note: Decreasing your limit applies immediately. Increasing your limit requires a mandatory <b>12-hour cooling-off period</b> under BNM fraud prevention guidelines.
+                    </p>
+
+                    <button type="submit" class="btn dark" style="width: 100%;">Update Daily Limit</button>
+                </form>
+            </section>
+
+            <footer th:replace="~{fragments/m1m5 :: footer}"></footer>
+        </main>
+    </div>
+    <th:block th:replace="~{fragments/m1m5 :: scripts}"></th:block>
+
+    <script>
+        const slider = document.getElementById('limitSlider');
+        const display = document.getElementById('limitDisplay');
+        const maxVal = parseFloat(slider.max);
+
+        function updateDisplay(val) {
+            const num = Math.min(parseFloat(val), maxVal);
+            slider.value = num;
+            display.textContent = 'RM ' + num.toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        slider.addEventListener('input', (e) => updateDisplay(e.target.value));
+
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+            btn.addEventListener('click', () => updateDisplay(btn.dataset.val));
+        });
+    </script>
+</body>
+
+</html>

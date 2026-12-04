@@ -8,9 +8,11 @@ import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.model.User.Role;
 import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.model.RiskAlert;
 import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.model.RiskTransaction;
 import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.model.WalletTierLimit;
+import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.model.CustomerLimitSetting;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -24,6 +26,7 @@ public class DataStore {
 	private final List<PayoutRequest> payouts = new ArrayList<>();
 	private final List<RiskAlert> riskAlerts = new ArrayList<>();
 	private final List<WalletTierLimit> tierLimits = new ArrayList<>();
+	private final List<CustomerLimitSetting> customerLimits = new ArrayList<>();
 	private int seq = 1004;
 
 	public DataStore() {
@@ -80,6 +83,10 @@ public class DataStore {
 				20000.00, 5000.00, 20000.00, "Oscar Piastri", "2026-11-01", "BNM e-Money Standard Cap (Verified)"));
 		tierLimits.add(new WalletTierLimit("TIER_3_PREMIUM", "Tier 3: High-Value Claim", "Verified eKYC + Enhanced Due Diligence (EDD)",
 				100000.00, 25000.00, 100000.00, "Oscar Piastri", "2026-11-01", "BNM RMiT Enhanced Due Diligence Tier"));
+
+		// Customer Personal Daily Limits (UC403)
+		customerLimits.add(new CustomerLimitSetting("aisyah@etiqa.demo", "TIER_2_VERIFIED", 2000.00));
+		customerLimits.add(new CustomerLimitSetting("daniel@etiqa.demo", "TIER_1_BASIC", 500.00));
 	}
 
 	public List<User> getUsers() { return users; }
@@ -177,5 +184,65 @@ public class DataStore {
 		target.setRegulatoryNote(regulatoryNote.trim());
 		target.setUpdatedBy(officerName);
 		target.setLastUpdated(LocalDate.now().toString());
+	}
+
+	public synchronized WalletTierLimit findTierLimit(String tierCode) {
+		return tierLimits.stream()
+				.filter(t -> t.getTierCode().equalsIgnoreCase(tierCode))
+				.findFirst()
+				.orElse(tierLimits.get(0));
+	}
+
+	public synchronized CustomerLimitSetting getCustomerLimit(String email) {
+		CustomerLimitSetting setting = customerLimits.stream()
+				.filter(c -> c.getCustomerEmail().equalsIgnoreCase(email))
+				.findFirst()
+				.orElseGet(() -> {
+					CustomerLimitSetting created = new CustomerLimitSetting(email, "TIER_2_VERIFIED", 2000.00);
+					customerLimits.add(created);
+					return created;
+				});
+
+		// Auto-apply pending limit if 12 hours have elapsed
+		if (setting.hasPendingUpdate() && !LocalDateTime.now().isBefore(setting.getEffectiveAt())) {
+			setting.setCurrentDailyLimit(setting.getPendingDailyLimit());
+			setting.setPendingDailyLimit(null);
+			setting.setEffectiveAt(null);
+		}
+		return setting;
+	}
+
+	public synchronized String requestCustomerDailyLimit(String email, double newLimit) {
+		CustomerLimitSetting setting = getCustomerLimit(email);
+		WalletTierLimit tier = findTierLimit(setting.getTierCode());
+
+		if (newLimit < 100.00 || newLimit > tier.getDailyWithdrawal()) {
+			throw new IllegalArgumentException(String.format(
+					"Limit must be between RM 100.00 and your tier maximum of RM %,.2f.", tier.getDailyWithdrawal()));
+		}
+		if (Double.compare(newLimit, setting.getCurrentDailyLimit()) == 0) {
+			setting.setPendingDailyLimit(null);
+			setting.setEffectiveAt(null);
+			return "Your daily withdrawal limit remains at RM " + String.format("%,.2f", newLimit) + ".";
+		}
+		if (newLimit < setting.getCurrentDailyLimit()) {
+			// Lowering limit applies immediately
+			setting.setCurrentDailyLimit(newLimit);
+			setting.setPendingDailyLimit(null);
+			setting.setEffectiveAt(null);
+			return String.format("Daily withdrawal limit lowered to RM %,.2f immediately.", newLimit);
+		} else {
+			// Raising limit takes effect after 12 hours
+			setting.setPendingDailyLimit(newLimit);
+			setting.setEffectiveAt(LocalDateTime.now().plusHours(12));
+			return String.format("Increase to RM %,.2f scheduled. It will take effect in 12 hours (%s).",
+					newLimit, setting.getFormattedEffectiveAt());
+		}
+	}
+
+	public synchronized void cancelPendingCustomerLimit(String email) {
+		CustomerLimitSetting setting = getCustomerLimit(email);
+		setting.setPendingDailyLimit(null);
+		setting.setEffectiveAt(null);
 	}
 }
