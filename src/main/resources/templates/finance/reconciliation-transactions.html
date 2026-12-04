@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/m6 :: head('Transaction matching')}"></head>
+<body><th:block th:replace="~{fragments/icons :: sprite}"></th:block><div class="app">
+<aside th:replace="~{fragments/layout :: side('fin-recon-transactions')}"></aside>
+<main class="main" id="main">
+<header th:replace="~{fragments/m1m5 :: topbar('Transaction matching', 'Search and inspect the eWallet and bank statement reconciliation results.')}"></header>
+<nav class="pills m6-tabs"><a href="/finance/reconciliation">Overview</a><a href="/finance/reconciliation/transactions" aria-current="page">Transaction matching</a><a href="/finance/reconciliation/unclaimed">Unclaimed funds</a></nav>
+<section class="card mt">
+<div class="m7-section-head"><div><span class="m7-eyebrow">TRANSACTION REGISTER</span><h2>Reconciliation records</h2><p th:text="${totalRows} + ' matching records · showing up to 100 rows'">Records</p></div><a class="m1-btn ghost" href="/finance/reconciliation/export">Export CSV</a></div>
+<form class="m7-filter" method="get" action="/finance/reconciliation/transactions">
+<label>Search reference, customer or bank<input type="search" name="q" th:value="${q}" placeholder="e.g. EW00001234"></label>
+<label>Match status<select name="status"><option value="ALL" th:selected="${status == 'ALL'}">All statuses</option><option value="MATCHED" th:selected="${status == 'MATCHED'}">Matched</option><option value="MISSING_BANK" th:selected="${status == 'MISSING_BANK'}">Missing bank entry</option><option value="BANK_ONLY" th:selected="${status == 'BANK_ONLY'}">Bank only</option><option value="AMOUNT_MISMATCH" th:selected="${status == 'AMOUNT_MISMATCH'}">Amount mismatch</option></select></label>
+<button class="m1-btn m1-dark" type="submit">Apply filters</button><a class="m1-btn ghost" href="/finance/reconciliation/transactions">Reset</a>
+</form>
+<div class="m7-counts"><span th:each="entry : ${statusCounts}"><b th:text="${entry.value}">0</b><small th:text="${entry.key}">ALL</small></span></div>
+<div class="m1-tbl scroll m7-scroll-panel"><table><thead><tr><th>eWallet reference</th><th>Bank reference</th><th>Customer</th><th>Bank</th><th>Date</th><th class="r">eWallet (RM)</th><th class="r">Bank (RM)</th><th>Status</th></tr></thead>
+<tbody><tr th:each="r : ${rows}"><td><b th:text="${r.ewalletRef}">EW0001</b></td><td th:text="${r.bankRef}">BK0001</td><td th:text="${r.customer}">Customer</td><td th:text="${r.bank}">Maybank</td><td class="nowrap" th:text="${r.dateText}">date</td><td class="r num" th:text="${r.ewalletAmountText}">RM 0</td><td class="r num" th:text="${r.bankAmountText}">RM 0</td><td><span class="chip" th:classappend="${r.css}" th:text="${r.statusLabel}">Matched</span><small th:text="${r.note}">Note</small></td></tr>
+<tr th:if="${#lists.isEmpty(rows)}"><td colspan="8" class="empty">No records match your search.</td></tr></tbody></table></div>
+<p class="m7-footnote">The demo engine uses deterministic synthetic records. A production integration would ingest signed bank files, validate file totals and retain immutable run history.</p>
+</section><footer th:replace="~{fragments/layout :: footer}"></footer>
+</main></div><th:block th:replace="~{fragments/layout :: scripts}"></th:block></body></html>
