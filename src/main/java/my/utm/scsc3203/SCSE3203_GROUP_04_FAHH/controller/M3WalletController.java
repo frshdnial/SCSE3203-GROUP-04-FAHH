@@ -26,4 +26,10 @@ public class M3WalletController {
         addWallet(model, user, "reinvest", "Reinvest", "Put your available funds into an Etiqa plan.");
         return "m3-wallet/reinvest";
     }
+
+    @GetMapping("/customer/wallet/donate")
+    public String donate(@SessionAttribute("user") User user, Model model) {
+        addWallet(model, user, "donate", "Donate", "Support a charity or community fund.");
+        return "m3-wallet/donate";
+    }
 }
