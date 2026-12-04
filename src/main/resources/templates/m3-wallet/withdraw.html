@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/m1m5 :: head(${pageTitle})}"></head>
+<body>
+    <th:block th:replace="~{fragments/icons :: sprite}"></th:block>
+    <div class="app">
+        <aside th:replace="~{fragments/layout :: side('wallet')}"></aside>
+        <main class="main" id="main">
+            <header th:replace="~{fragments/m1m5 :: topbar(${pageTitle}, ${pageSubtitle})}"></header>
+            <nav th:replace="~{fragments/m1m5 :: walletTabs('withdraw')}"></nav>
+
+            <div class="m3-page" data-kind="withdraw" th:attr="data-balance=${wallet.balance},data-minimum=0.01">
+                <div class="m3-balance-card">
+                    <div><span class="m3-eyebrow">AVAILABLE EWALLET BALANCE</span><strong>RM <span th:text="${wallet.balanceAmountText}">4,224.05</span></strong></div>
+                    <span class="m3-balance-note">Your current balance</span>
+                </div>
+
+                <section class="m3-panel" aria-labelledby="m3-form-heading">
+                    <div class="m3-panel-heading"><div><span class="m3-eyebrow">NEW REQUEST</span><h2 id="m3-form-heading">Withdraw funds</h2><p>Send money from your Etiqa+ eWallet to your own bank account.</p></div></div>
+                </section>
+
+                <section class="m3-panel m3-requests" aria-labelledby="m3-requests-heading">
+                    <div class="m3-panel-heading m3-list-heading"><div><span class="m3-eyebrow">REQUEST MANAGEMENT</span><h2 id="m3-requests-heading">Your withdrawal requests</h2><p>Review your requests. You can edit or cancel a request while it is pending.</p></div><span class="m3-count" id="m3-count">0 requests</span></div>
+                    <div class="m3-empty" id="m3-empty"><span class="m3-empty-icon">↗</span><strong>No requests yet</strong><p>Your new requests will appear here.</p></div>
+                    <div class="m3-table-wrap" id="m3-table-wrap" hidden><table class="m3-table"><thead><tr><th>Request ID</th><th>Details</th><th>Amount</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="m3-request-rows"></tbody></table></div>
+                </section>
+                <p class="m3-demo-note"><strong>Demo notice:</strong> This module currently demonstrates create, view, edit and cancel actions in this browser only. It does not perform a real financial transaction or save requests to the project database.</p>
+            </div>
+            <footer th:replace="~{fragments/m1m5 :: footer}"></footer>
+        </main>
+    </div>
+    <th:block th:replace="~{fragments/m1m5 :: scripts}"></th:block>
+    <link rel="stylesheet" href="/css/m3-wallet.css">
+    <script src="/js/m3-wallet.js" defer></script>
+</body>
+</html>
