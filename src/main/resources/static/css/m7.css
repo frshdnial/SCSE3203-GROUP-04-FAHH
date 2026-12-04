@@ -1,0 +1,56 @@
+.m7-run{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:18px 0;background:linear-gradient(120deg,#fff 0%,#fff9e8 100%)}
+.m7-run h2,.m7-section-head h2{font-size:19px;margin:4px 0}
+.m7-run p,.m7-section-head p{color:var(--muted);max-width:700px}
+.m7-eyebrow{font-size:10px;letter-spacing:.12em;font-weight:800;color:#8a6b0b}
+.m7-actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.m7-actions form{margin:0}
+.m7-kpis{margin-top:16px}
+.m7-kpis .kpi{min-width:0}
+.m7-kpis .kpi.good{border-left:5px solid var(--ok)}
+.m7-kpis .kpi.warn{border-left:5px solid var(--warn)}
+.m7-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:18px}
+.m7-section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:16px}
+.m7-value-row{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+.m7-value-row span{color:var(--muted)}
+.m7-value-row b,.m7-aging-amount{font-variant-numeric:tabular-nums}
+.m7-value-row.emphasis{border:0;margin-top:4px;padding-top:16px;font-weight:800}
+.m7-value-row.emphasis b{font-size:19px;color:var(--bad)}
+.m7-footnote{margin-top:14px;color:var(--muted);font-size:11px;line-height:1.6}
+.m7-big-total{display:block;font:800 32px 'Bricolage Grotesque',sans-serif;margin:8px 0 16px}
+.m7-mini-note{margin-top:16px;padding:12px;background:var(--bg);border-radius:10px;color:var(--muted)}
+.m7-mini-note b{color:var(--ink)}
+.m7-aging-list{display:grid;gap:15px}
+.m7-aging-row{display:grid;grid-template-columns:135px 1fr 150px;align-items:center;gap:16px}
+.m7-aging-row small{font-size:11px}
+.m7-aging-track{height:11px;border-radius:99px;background:#f0ede4;overflow:hidden}
+.m7-aging-fill{display:block;height:100%;border-radius:99px;background:#8db9a3;min-width:2px}
+.m7-aging-fill.watch{background:#d8b65d}.m7-aging-fill.attention{background:#dc9952}
+.m7-aging-fill.high{background:#d97757}.m7-aging-fill.critical{background:#b94b42}
+.m7-aging-amount{text-align:right;font-size:13px}
+.m7-filter{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:18px 0}
+.m7-filter label{display:grid;gap:6px;font-size:12px;font-weight:700;flex:1;min-width:210px}
+.m7-filter input,.m7-filter select{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;min-height:42px}
+.m7-counts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}
+.m7-counts span{display:grid;gap:2px;padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-width:90px}
+.m7-counts b{font-size:17px}.m7-counts small{font-size:9px;letter-spacing:.04em}
+@media(max-width:900px){.m7-grid{grid-template-columns:1fr}.m7-run{align-items:flex-start;flex-direction:column}}
+@media(max-width:620px){.m7-aging-row{grid-template-columns:1fr auto;gap:7px}.m7-aging-track{grid-column:1/-1;grid-row:2}.m7-aging-amount{grid-column:2;grid-row:1}.m7-actions{width:100%}.m7-actions>*{flex:1}.m7-actions .m1-btn{width:100%}}
+
+.m7-scroll-panel{
+  max-height:440px;
+  overflow:auto;
+  border:1px solid var(--line);
+  border-radius:12px;
+  scrollbar-gutter:stable;
+  overscroll-behavior:contain;
+}
+.m7-scroll-panel table{width:100%; border-collapse:separate; border-spacing:0;}
+.m7-scroll-panel thead th{
+  position:sticky;
+  top:0;
+  z-index:2;
+  background:#f8f5ec;
+  box-shadow:0 1px 0 var(--line);
+}
+.m7-scroll-panel tbody tr:last-child td{border-bottom:0;}
+@media(max-width:620px){.m7-scroll-panel{max-height:360px;}}
