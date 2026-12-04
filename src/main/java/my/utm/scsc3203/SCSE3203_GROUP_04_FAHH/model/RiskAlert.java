@@ -9,13 +9,16 @@ public class RiskAlert {
     private final String customerEmail;
     private final String tierName;
     private final double currentBalance;
+    private double walletBalance;
     private int riskScore;
+    private String triggerSummary;
     private String primaryTrigger;
     private String lastActivity;
     private String status; // "FLAGGED", "UNDER_REVIEW", "FROZEN", "CLEARED"
     private String officerRemarks;
     private final List<String> explanations = new ArrayList<>();
     private final List<RiskTransaction> transactions = new ArrayList<>();
+    
 
     public RiskAlert(String walletId, String customerName, String customerEmail, String tierName,
                      double currentBalance, int riskScore, String primaryTrigger,
@@ -36,8 +39,10 @@ public class RiskAlert {
     public String getCustomerEmail() { return customerEmail; }
     public String getTierName() { return tierName; }
     public double getCurrentBalance() { return currentBalance; }
+    public void setWalletBalance(double walletBalance) { this.walletBalance = walletBalance; }
     public int getRiskScore() { return riskScore; }
     public void setRiskScore(int riskScore) { this.riskScore = riskScore; }
+    public void setTriggerSummary(String triggerSummary) { this.triggerSummary = triggerSummary; }
     public String getPrimaryTrigger() { return primaryTrigger; }
     public void setPrimaryTrigger(String primaryTrigger) { this.primaryTrigger = primaryTrigger; }
     public String getLastActivity() { return lastActivity; }

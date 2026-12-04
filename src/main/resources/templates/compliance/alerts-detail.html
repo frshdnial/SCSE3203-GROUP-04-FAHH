@@ -11,6 +11,12 @@
         <main class="main">
             <header th:replace="~{fragments/layout :: topbar('Account Investigation: ' + ${alert.walletId}, 'Detailed RMiT risk score breakdown, transaction audit trail, and account containment.')}"></header>
 
+            <div style="margin-bottom: 16px;">
+                <a href="/compliance/alerts" class="btn sm" style="display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
+                    <svg class="i"><use href="#arrow-left" /></svg> Back to Risk Alerts
+                </a>
+            </div>
+            
             <div class="flash ok" th:if="${success}" th:text="${success}">Updated</div>
 
             <!-- Top 2-Column Grid: Account Details & Explainable Risk Breakdown -->

@@ -53,7 +53,7 @@ public class DataStore {
 
 		// Risk Alert Module 8
 		RiskAlert r1 = new RiskAlert("WLT-1001", "Aisyah Rahman", "aisyah@etiqa.demo", "TIER_2_VERIFIED",
-				14060.00, 88, "High velocity: 4 withdrawals in 10 mins", "2026-12-03 21:14", "FLAGGED");
+				4224.05, 88, "2 high-value withdrawals (>= RM 2,000) • Total outflow RM 14,300.00", "2026-11-20 14:30", "FLAGGED");
 		r1.getExplanations().add("[+45 pts] Velocity Anomaly: 4 consecutive bank withdrawals attempted within 10 minutes.");
 		r1.getExplanations().add("[+30 pts] Structuring Pattern: Amounts clustered at RM 4,900.00 just under RM 5,000 cap.");
 		r1.getExplanations().add("[+13 pts] New Device Fingerprint: Login initiated from an unrecognized IP in Johor Bahru.");

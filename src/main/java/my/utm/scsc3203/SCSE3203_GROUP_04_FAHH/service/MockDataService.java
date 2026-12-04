@@ -245,4 +245,23 @@ public class MockDataService {
 	}
 
 	private static LocalDate d(int y, int m, int day) { return LocalDate.of(y, m, day); }
+
+	public synchronized void syncWalletStatusFromCompliance(String walletId, String email, boolean freeze, String remarks, String officerName) {
+		wallets.stream()
+				.filter(w -> w.getId().equalsIgnoreCase(walletId) || w.getEmail().equalsIgnoreCase(email))
+				.findFirst()
+				.ifPresent(w -> w.changeStatus(
+						freeze ? WalletStatus.FROZEN : WalletStatus.ACTIVE,
+						LocalDate.of(2026, 11, 30),
+						freeze ? "Wallet frozen by Compliance" : "Wallet cleared by Compliance",
+						remarks.isBlank() ? "Updated by Compliance Officer." : remarks,
+						officerName));
+	}
+
+	public synchronized Optional<Wallet> findByEmail(String email) {
+		if (email == null) return Optional.empty();
+		return wallets.stream()
+				.filter(w -> w.getEmail().equalsIgnoreCase(email.trim()))
+				.findFirst();
+	}
 }

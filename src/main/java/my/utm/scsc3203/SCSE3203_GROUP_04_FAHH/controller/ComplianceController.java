@@ -14,15 +14,21 @@ import jakarta.servlet.http.HttpSession;
 import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.model.RiskAlert;
 import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.model.User;
 import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.service.DataStore;
+import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.service.MockDataService;
+import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.domain.Transaction;
+import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.domain.TransactionType;
+import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.model.RiskTransaction;
 
 @Controller
 @RequestMapping("/compliance")
 public class ComplianceController {
 
     private final DataStore store;
+    private final MockDataService mockData;
 
-    public ComplianceController(DataStore store) {
+    public ComplianceController(DataStore store, MockDataService mockData) {
         this.store = store;
+        this.mockData = mockData;
     }
 
     // M8: Compliance Dashboard and Analytics
@@ -131,6 +137,62 @@ public class ComplianceController {
         }
 
         model.addAttribute("currentUser", u);
+
+        // Sync transactions, balance, risk score, and explanations with MockDataService
+        mockData.findByEmail(alert.getCustomerEmail()).ifPresent(wallet -> {
+            alert.getTransactions().clear();
+            alert.getExplanations().clear();
+
+            int idx = 1;
+            int highWithdrawalCount = 0;
+            double totalOutflow = 0.0;
+
+            for (Transaction tx : wallet.getTransactions()) {
+                double amt = tx.getAmount().doubleValue();
+                boolean isSuspicious = tx.getType() == TransactionType.WITHDRAWAL && amt >= 2000.00;
+                if (isSuspicious) {
+                    highWithdrawalCount++;
+                }
+                if (tx.getType() != TransactionType.PAYOUT) {
+                    totalOutflow += amt;
+                }
+                alert.getTransactions().add(new RiskTransaction(
+                        "TX-" + String.format("%04d", idx++),
+                        tx.getDate().toString(),
+                        tx.getType().name(),
+                        amt,
+                        tx.getDescription(),
+                        isSuspicious
+                ));
+            }
+
+            // Recompute score & explanations from actual wallet activity
+            int computedScore = 25; // baseline behavioral score
+            if (highWithdrawalCount >= 2) {
+                computedScore += 35;
+                alert.getExplanations().add("[+35 pts] High-Value Outflow Pattern: " + highWithdrawalCount
+                        + " bank withdrawals >= RM 2,000.00 detected to linked account.");
+            } else if (highWithdrawalCount == 1) {
+                computedScore += 20;
+                alert.getExplanations().add("[+20 pts] Single Large Withdrawal: 1 bank withdrawal >= RM 2,000.00 recorded.");
+            }
+
+            if (totalOutflow >= 10000.00) {
+                computedScore += 20;
+                alert.getExplanations().add(String.format("[+20 pts] Cumulative Outflow Volume: RM %,.2f total outbound movement across wallet lifecycle.", totalOutflow));
+            }
+
+            if (wallet.getTransactions().size() >= 10) {
+                computedScore += 8;
+                alert.getExplanations().add("[+8 pts] High Transaction Frequency: " + wallet.getTransactions().size() + " recorded ledger entries.");
+            }
+
+            alert.setWalletBalance(wallet.getBalance().doubleValue());
+            alert.setRiskScore(Math.min(computedScore, 100));
+            alert.setTriggerSummary(highWithdrawalCount + " high-value withdrawals (>= RM 2,000) • Total outflow RM "
+                    + String.format("%,.2f", totalOutflow));
+        });
+
         model.addAttribute("alert", alert);
         return "compliance/alerts-detail";
     }
@@ -144,6 +206,13 @@ public class ComplianceController {
         if (u == null) return "redirect:/login";
 
         store.decideAlert(walletId, decision, remarks);
+
+        RiskAlert alert = store.findAlertByWallet(walletId);
+        if (alert != null) {
+            mockData.syncWalletStatusFromCompliance(
+                    walletId, alert.getCustomerEmail(), "FROZEN".equals(decision), remarks, u.getName());
+        }
+
         ra.addFlashAttribute("success", "Account " + walletId + " has been marked as " + decision + ".");
         return "redirect:/compliance/alerts/" + walletId;
     }
