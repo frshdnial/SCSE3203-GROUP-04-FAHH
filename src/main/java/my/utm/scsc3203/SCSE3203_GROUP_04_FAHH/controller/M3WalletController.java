@@ -1,11 +1,14 @@
 package my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.controller;
 
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.SessionAttribute;
 
+import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.model.User;
 import my.utm.scsc3203.SCSE3203_GROUP_04_FAHH.service.WalletService;
 
+/** M3 customer pages: withdrawal, reinvestment and donation demo screens. */
 @Controller
 public class M3WalletController {
 
