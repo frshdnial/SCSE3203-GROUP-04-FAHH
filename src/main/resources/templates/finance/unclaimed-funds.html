@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/m6 :: head('Unclaimed funds')}"></head>
+<body><th:block th:replace="~{fragments/icons :: sprite}"></th:block><div class="app">
+<aside th:replace="~{fragments/layout :: side('fin-unclaimed')}"></aside>
+<main class="main" id="main">
+<header th:replace="~{fragments/m1m5 :: topbar('Unclaimed funds register', 'Monitor customer money that remains unpaid, untouched or awaiting a valid claim.')}"></header>
+<nav class="pills m6-tabs"><a href="/finance/reconciliation">Overview</a><a href="/finance/reconciliation/transactions">Transaction matching</a><a href="/finance/reconciliation/unclaimed" aria-current="page">Unclaimed funds</a></nav>
+<section class="kpis k4 m7-kpis">
+<article class="kpi warn"><span>Unclaimed value</span><b class="num" th:text="${total}">RM 0.00</b><small class="muted">Excludes claim initiated / review status</small></article>
+<article class="kpi"><span>All fund records</span><b class="num" th:text="${#lists.size(rows)}">180</b><small class="muted">Current filtered view</small></article>
+<article class="kpi"><span>Longest aging band</span><b class="num">365+ days</b><small class="muted">Prioritise due diligence</small></article>
+<article class="kpi"><span>Review workflow</span><b class="num">3 statuses</b><small class="muted">Unclaimed · Initiated · Review</small></article>
+</section>
+<section class="card mt">
+<div class="m7-section-head"><div><span class="m7-eyebrow">AGING REGISTER</span><h2>Customer funds requiring follow-up</h2><p>Sort order: longest outstanding first</p></div><a class="m1-btn ghost" href="/finance/reconciliation/export">Export reconciliation CSV</a></div>
+<nav class="pills" aria-label="Filter by aging">
+<a href="/finance/reconciliation/unclaimed?age=ALL" th:aria-current="${age == 'ALL'} ? 'page' : null">All</a>
+<a href="/finance/reconciliation/unclaimed?age=0-30" th:aria-current="${age == '0-30'} ? 'page' : null">0–30 days</a>
+<a href="/finance/reconciliation/unclaimed?age=31-90" th:aria-current="${age == '31-90'} ? 'page' : null">31–90 days</a>
+<a href="/finance/reconciliation/unclaimed?age=91-180" th:aria-current="${age == '91-180'} ? 'page' : null">91–180 days</a>
+<a href="/finance/reconciliation/unclaimed?age=181-365" th:aria-current="${age == '181-365'} ? 'page' : null">181–365 days</a>
+<a href="/finance/reconciliation/unclaimed?age=365%2B" th:aria-current="${age == '365+'} ? 'page' : null">Over 365 days</a>
+</nav>
+<div class="m1-tbl scroll m7-scroll-panel"><table><thead><tr><th>Fund ID</th><th>Customer</th><th>Wallet</th><th>Fund type</th><th>Payable since</th><th class="r">Days</th><th class="r">Amount</th><th>Status</th></tr></thead>
+<tbody><tr th:each="f : ${rows}"><td><b th:text="${f.id}">UF-00001</b></td><td th:text="${f.customer}">Customer</td><td th:text="${f.wallet}">W001</td><td th:text="${f.reason}">Maturity benefit</td><td class="nowrap" th:text="${f.sinceText}">date</td><td class="r num" th:text="${f.daysOutstanding}">100</td><td class="r num" th:text="${f.amountText}">RM 0.00</td><td><span class="chip" th:classappend="${f.status == 'UNCLAIMED' ? 'pending' : 'approved'}" th:text="${f.statusLabel}">Unclaimed</span></td></tr>
+<tr th:if="${#lists.isEmpty(rows)}"><td colspan="8" class="empty">No funds in this aging band.</td></tr></tbody></table></div>
+<p class="m7-footnote">Aging starts from the synthetic payable date. Actual unclaimed-money classification, dormancy periods and statutory remittance must follow current Malaysian law and Etiqa's approved compliance procedures; this prototype does not determine legal status.</p>
+</section><footer th:replace="~{fragments/layout :: footer}"></footer>
+</main></div><th:block th:replace="~{fragments/layout :: scripts}"></th:block></body></html>

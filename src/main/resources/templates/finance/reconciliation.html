@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/m6 :: head('Reconciliation & unclaimed funds')}"></head>
+<body>
+<th:block th:replace="~{fragments/icons :: sprite}"></th:block>
+<div class="app">
+ <aside th:replace="~{fragments/layout :: side('fin-reconciliation')}"></aside>
+ <main class="main" id="main">
+  <header th:replace="~{fragments/m1m5 :: topbar('Reconciliation & unclaimed funds', 'Daily financial control centre for eWallet-to-bank matching and outstanding customer funds.')}"></header>
+  <nav class="pills m6-tabs" aria-label="Module 7 sections">
+   <a href="/finance/reconciliation" aria-current="page">Overview</a>
+   <a href="/finance/reconciliation/transactions">Transaction matching</a>
+   <a href="/finance/reconciliation/unclaimed">Unclaimed funds</a>
+  </nav>
+  <div class="flash ok" th:if="${success}" th:text="${success}" role="status"></div>
+  <section class="m7-run card">
+   <div><span class="m7-eyebrow">BATCH RECONCILIATION</span><h2>Daily matching engine</h2>
+    <p>Compare eWallet transaction references and amounts with the imported bank statement feed. Exceptions are sent to the review queue.</p>
+    <small th:text="'Latest demo batch #' + ${summary.batch} + ' · ' + ${recordCount} + ' eWallet records'">Batch information</small>
+   </div>
+   <div class="m7-actions">
+    <form method="post" action="/finance/reconciliation/run"><button class="m1-btn m1-dark" type="submit">Run reconciliation</button></form>
+    <a class="m1-btn ghost" href="/finance/reconciliation/export">Export audit CSV</a>
+   </div>
+  </section>
+  <section class="kpis k4 m7-kpis" aria-label="Reconciliation key metrics">
+   <article class="kpi"><span>Transactions processed</span><b class="num" th:text="${summary.total}">3,000</b><small class="muted">Synthetic demo batch</small></article>
+   <article class="kpi good"><span>Successfully matched</span><b class="num" th:text="${summary.matched}">2,820</b><small class="muted">Reference and amount aligned</small></article>
+   <article class="kpi warn"><span>Exceptions to review</span><b class="num" th:text="${summary.exceptions}">180</b><small class="muted">Missing, bank-only or mismatch</small></article>
+   <article class="kpi"><span>Match rate</span><b class="num" th:text="${#numbers.formatDecimal(summary.matchRate,1,1)} + '%'">94.0%</b><small class="muted">Matched / total eWallet rows</small></article>
+  </section>
+  <div class="m7-grid">
+   <section class="card">
+    <div class="m7-section-head"><div><span class="m7-eyebrow">RECONCILIATION CONTROL</span><h2>Value comparison</h2><p>Aggregate values in the current synthetic batch</p></div></div>
+    <div class="m7-value-row"><span>eWallet feed total</span><b th:text="${summary.ewalletTotal}">RM 0.00</b></div>
+    <div class="m7-value-row"><span>Bank statement total</span><b th:text="${summary.bankTotal}">RM 0.00</b></div>
+    <div class="m7-value-row emphasis"><span>Absolute value difference</span><b th:text="${summary.difference}">RM 0.00</b></div>
+    <p class="m7-footnote">A value difference is an investigation indicator. It is not automatically a confirmed financial loss.</p>
+   </section>
+   <section class="card">
+    <div class="m7-section-head"><div><span class="m7-eyebrow">CUSTOMER MONEY</span><h2>Unclaimed funds exposure</h2><p>Funds currently labelled as unclaimed in the demo dataset</p></div></div>
+    <b class="m7-big-total" th:text="${unclaimedTotal}">RM 0.00</b>
+    <a class="m1-btn m1-dark m1-sm" href="/finance/reconciliation/unclaimed">Review unclaimed funds</a>
+    <div class="m7-mini-note"><b>180</b> synthetic unclaimed-fund records are available for review.</div>
+   </section>
+  </div>
+  <section class="card mt">
+   <div class="m7-section-head"><div><span class="m7-eyebrow">AGING ANALYTICS</span><h2>Unclaimed funds aging profile</h2><p>Outstanding balances grouped by elapsed days since becoming payable</p></div><a class="link" href="/finance/reconciliation/unclaimed">View all funds</a></div>
+   <div class="m7-aging-list">
+    <div class="m7-aging-row" th:each="bucket : ${aging}">
+     <div><b th:text="${bucket.label}">0–30 days</b><small th:text="${bucket.count} + ' records'">0 records</small></div>
+     <div class="m7-aging-track"><span th:class="'m7-aging-fill ' + ${bucket.css}" th:style="'width:' + (${bucket.count} * 100.0 / 180.0) + '%'"></span></div>
+     <b class="m7-aging-amount" th:text="${bucket.amountText}">RM 0.00</b>
+    </div>
+   </div>
+   <p class="m7-footnote">These aging bands are configurable demonstration categories, not a statement of statutory BNM deadlines. Confirm applicable reporting and treatment with the organisation's compliance policy.</p>
+  </section>
+  <section class="card mt">
+   <div class="m7-section-head"><div><span class="m7-eyebrow">EXCEPTION MONITOR</span><h2>Latest reconciliation exceptions</h2><p>Items requiring Finance Officer investigation</p></div><a class="link" href="/finance/reconciliation/transactions?status=MISSING_BANK">Open exception queue</a></div>
+   <div class="m1-tbl scroll m7-scroll-panel"><table><thead><tr><th>eWallet reference</th><th>Customer</th><th>Bank</th><th>eWallet amount</th><th>Bank amount</th><th>Result</th></tr></thead>
+    <tbody><tr th:each="r : ${recentExceptions}"><td><b th:text="${r.ewalletRef}">EW0001</b></td><td th:text="${r.customer}">Customer</td><td th:text="${r.bank}">Bank</td><td class="num" th:text="${r.ewalletAmountText}">RM 0</td><td class="num" th:text="${r.bankAmountText}">—</td><td><span class="chip rejected" th:text="${r.statusLabel}">Mismatch</span></td></tr></tbody>
+   </table></div>
+  </section>
+  <footer th:replace="~{fragments/layout :: footer}"></footer>
+ </main>
+</div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body></html>

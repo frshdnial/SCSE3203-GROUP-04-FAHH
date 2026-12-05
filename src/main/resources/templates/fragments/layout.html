@@ -147,6 +147,15 @@
                 <a href="/finance/disbursements/failed" th:classappend="${active == 'fin-failed'} ? 'on'"><svg class="i">
                         <use href="#alert" />
                     </svg><span>Failed queue</span></a>
+                <a href="/finance/reconciliation" th:classappend="${active == 'fin-reconciliation'} ? 'on'"><svg class="i">
+                        <use href="#chart" />
+                    </svg><span>Reconciliation</span></a>
+                <a href="/finance/reconciliation/transactions" th:classappend="${active == 'fin-recon-transactions'} ? 'on'"><svg class="i">
+                        <use href="#card" />
+                    </svg><span>Transaction matching</span></a>
+                <a href="/finance/reconciliation/unclaimed" th:classappend="${active == 'fin-unclaimed'} ? 'on'"><svg class="i">
+                        <use href="#folder" />
+                    </svg><span>Unclaimed funds</span></a>
             </th:block>
 
             <a href="/logout" class="out"><svg class="i">
