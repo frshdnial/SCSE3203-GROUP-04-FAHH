@@ -15,7 +15,7 @@ public enum ProfileField {
 			RegistrationService.MOBILE_PATTERN,
 			"Enter a Malaysian mobile number, e.g. 012-345 6789.",
 			"Payout alerts and PIN reset codes are sent to this number.", false),
-	ADDRESS("address", "Address", "pin", "Home address", "text", "street-address", "text",
+	ADDRESS("address", "Address", "map-pin", "Home address", "text", "street-address", "text",
 			"^[\\s\\S]{10,200}$",
 			"Enter your full address, between 10 and 200 characters.",
 			"Letters about your policies and wallet are posted here.", true),

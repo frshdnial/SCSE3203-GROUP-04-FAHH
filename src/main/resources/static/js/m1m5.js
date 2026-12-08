@@ -51,7 +51,7 @@
         if (ok && value && field.dataset.max && value > field.dataset.max) ok = false;
         if (ok && value && field.dataset.min && value < field.dataset.min) ok = false;
         if (ok && field.dataset.match) {
-            var other = document.getElementById(field.dataset.match);
+            var other = field.form.elements.namedItem(field.dataset.match);
             if (other && other.value !== field.value) ok = false;
         }
         var err = errorFor(field);
@@ -91,6 +91,8 @@
             var form = field.form;
             if (!form || !form.classList.contains('checked') || !field.matches(CHECKED)) return;
             checkField(field);
+            /* a field that must equal this one (Confirm PIN) needs checking again too */
+            if (field.id) form.querySelectorAll('[data-match="' + field.id + '"]').forEach(checkField);
         });
     });
 
@@ -163,6 +165,17 @@
     /* ---------- clicks: dialogs and "coming soon" ---------- */
 
     document.addEventListener('click', function (e) {
+        /* <button type="button" data-fill-demo> copies each field's data-demo value into it */
+        var demo = e.target.closest('[data-fill-demo]');
+        if (demo && demo.form) {
+            demo.form.querySelectorAll('[data-demo]').forEach(function (field) {
+                if (field.type === 'checkbox') field.checked = true;
+                else field.value = field.dataset.demo;
+                field.dispatchEvent(new Event('input', { bubbles: true }));
+            });
+            return;
+        }
+
         var toggle = e.target.closest('[data-status-toggle]');
         if (toggle && statusDlg) {
             e.preventDefault();
